@@ -49,11 +49,14 @@ final class Settings {
 	public static function defaults(): array {
 		return array(
 			'delete_data'      => 0,
+			'runs_retention_days' => 90,
 			'default_provider' => '',
 			'pause_ai'         => 0,
 			'monthly_budget'   => '',
 			'keyword_limit'    => '',
 			'seo_write'        => 1,
+			'content_category' => 0,
+			'content_excerpt'  => 0,
 			'skin'             => 'mint',
 			'image_source'     => '',
 			'image_webp'       => 1,
@@ -83,6 +86,14 @@ final class Settings {
 			'rev_adsense_on'   => 0,
 			'rev_adsense_label' => 1,
 			'rev_adsense_hide_editors' => 1,
+			'leads_form_on'    => 0,
+			'leads_ask_name'   => 0,
+			'leads_heading'    => __( 'Get new articles by email', 'autopotamus' ),
+			'leads_button'     => __( 'Subscribe', 'autopotamus' ),
+			'leads_thanks'     => __( 'Thanks! You are on the list.', 'autopotamus' ),
+			'leads_consent_text' => __( 'I agree to receive emails from this site. I can unsubscribe at any time.', 'autopotamus' ),
+			'leads_privacy_url' => '',
+			'leads_retention_days' => 0,
 		);
 	}
 
@@ -145,9 +156,19 @@ final class Settings {
 		// A key missing from the submitted form keeps its stored value, so one form never resets another form's setting.
 		$out['delete_data'] = array_key_exists( 'delete_data', $raw ) ? ( empty( $raw['delete_data'] ) ? 0 : 1 ) : (int) $old['delete_data'];
 
+		$out['runs_retention_days'] = array_key_exists( 'runs_retention_days', $raw ) ? min( 3650, absint( $raw['runs_retention_days'] ) ) : (int) $old['runs_retention_days'];
+
 		$out['pause_ai'] = array_key_exists( 'pause_ai', $raw ) ? ( empty( $raw['pause_ai'] ) ? 0 : 1 ) : (int) $old['pause_ai'];
 
 		$out['seo_write'] = array_key_exists( 'seo_write', $raw ) ? ( empty( $raw['seo_write'] ) ? 0 : 1 ) : (int) $old['seo_write'];
+
+		$out['content_excerpt'] = array_key_exists( 'content_excerpt', $raw ) ? ( empty( $raw['content_excerpt'] ) ? 0 : 1 ) : (int) $old['content_excerpt'];
+		$category               = array_key_exists( 'content_category', $raw ) ? absint( $raw['content_category'] ) : (int) $old['content_category'];
+		if ( $category > 0 && ! ( get_term( $category, 'category' ) instanceof \WP_Term ) ) {
+			add_settings_error( self::OPTION, 'autopotamus_content_category', __( 'That category does not exist, so the old choice was kept.', 'autopotamus' ) );
+			$category = (int) $old['content_category'];
+		}
+		$out['content_category'] = $category;
 
 		// Skin: a registered pack id; anything else, or a pack that is gone, falls back to the default.
 		$skin        = array_key_exists( 'skin', $raw ) ? sanitize_key( (string) $raw['skin'] ) : (string) $old['skin'];
@@ -218,6 +239,28 @@ final class Settings {
 		}
 
 		$out['monthly_budget'] = array_key_exists( 'monthly_budget', $raw ) ? self::number( $raw['monthly_budget'], 1000000 ) : (string) $old['monthly_budget'];
+
+		// Leads: a key missing from the submitted form keeps its stored value.
+		foreach ( array( 'leads_form_on', 'leads_ask_name' ) as $lead_flag ) {
+			$out[ $lead_flag ] = array_key_exists( $lead_flag, $raw ) ? ( empty( $raw[ $lead_flag ] ) ? 0 : 1 ) : (int) $old[ $lead_flag ];
+		}
+		$lead_defaults = self::defaults();
+		foreach ( array( 'leads_heading' => 120, 'leads_button' => 40, 'leads_thanks' => 200, 'leads_consent_text' => 300 ) as $lead_key => $lead_max ) {
+			$typed = array_key_exists( $lead_key, $raw ) ? trim( sanitize_text_field( (string) $raw[ $lead_key ] ) ) : (string) $old[ $lead_key ];
+			$typed = function_exists( 'mb_substr' ) ? mb_substr( $typed, 0, $lead_max ) : substr( $typed, 0, $lead_max );
+			$out[ $lead_key ] = '' !== $typed ? $typed : $lead_defaults[ $lead_key ];
+		}
+		$privacy = array_key_exists( 'leads_privacy_url', $raw ) ? trim( (string) $raw['leads_privacy_url'] ) : (string) $old['leads_privacy_url'];
+		if ( '' !== $privacy ) {
+			$clean_privacy = esc_url_raw( $privacy, array( 'http', 'https' ) );
+			if ( '' === $clean_privacy || strlen( $clean_privacy ) > 500 ) {
+				add_settings_error( self::OPTION, 'autopotamus_leads_privacy_url', __( 'That privacy page address is not valid, so the old one was kept.', 'autopotamus' ) );
+				$clean_privacy = (string) $old['leads_privacy_url'];
+			}
+			$privacy = $clean_privacy;
+		}
+		$out['leads_privacy_url'] = $privacy;
+		$out['leads_retention_days'] = array_key_exists( 'leads_retention_days', $raw ) ? min( 3650, absint( $raw['leads_retention_days'] ) ) : (int) $old['leads_retention_days'];
 
 		// Most active keywords (empty or 0 means no limit).
 		$limit                = array_key_exists( 'keyword_limit', $raw ) ? self::number( $raw['keyword_limit'], 100000 ) : (string) $old['keyword_limit'];

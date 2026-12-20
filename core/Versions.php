@@ -104,16 +104,21 @@ final class Versions {
 	 */
 	public static function create_draft( string $title, string $content, array $meta ) {
 		global $wpdb;
-		$post_id = wp_insert_post(
-			array(
-				'post_type'    => 'post',
-				'post_status'  => 'draft',
-				'post_title'   => $title,
-				'post_content' => $content,
-				'post_author'  => get_current_user_id(),
-			),
-			true
+		$args     = array(
+			'post_type'    => 'post',
+			'post_status'  => 'draft',
+			'post_title'   => $title,
+			'post_content' => $content,
+			'post_author'  => get_current_user_id(),
 		);
+		$category = (int) Settings::get( 'content_category' );
+		if ( $category > 0 && get_term( $category, 'category' ) instanceof \WP_Term ) {
+			$args['post_category'] = array( $category );
+		}
+		if ( Settings::get( 'content_excerpt' ) ) {
+			$args['post_excerpt'] = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $content ) ), 30, '…' );
+		}
+		$post_id = wp_insert_post( $args, true );
 		if ( is_wp_error( $post_id ) || ! $post_id ) {
 			return new \WP_Error( 'autopotamus_version_post', __( 'The draft could not be created.', 'autopotamus' ) );
 		}

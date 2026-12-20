@@ -57,6 +57,9 @@ final class Runs {
 			'error'       => substr( sanitize_text_field( (string) ( $row['error'] ?? '' ) ), 0, 255 ),
 		);
 		$ok     = $wpdb->insert( Db::table( 'runs' ), $data, array( '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%d', '%d', '%d', '%d', '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- own table.
+		if ( 'ok' !== $status && 'pending_approval' !== $status ) {
+			Log::add( 'error' === $status ? 'error' : 'warning', 'ai', ( '' !== $data['ability'] ? $data['ability'] : 'run' ) . ': ' . ( '' !== $data['error'] ? $data['error'] : $status ) );
+		}
 		return $ok ? (int) $wpdb->insert_id : 0;
 	}
 
@@ -216,11 +219,11 @@ final class Runs {
 	}
 
 	/**
-	 * Delete rows older than the retention period (default 90 days; 0 or less keeps everything).
+	 * Delete rows older than the retention period (Settings > Data and Privacy, default 90 days; 0 keeps everything).
 	 */
 	public static function prune(): void {
 		global $wpdb;
-		$days = (int) apply_filters( 'autopotamus_runs_retention_days', 90 );
+		$days = (int) apply_filters( 'autopotamus_runs_retention_days', (int) Settings::get( 'runs_retention_days' ) );
 		if ( $days < 1 ) {
 			return;
 		}

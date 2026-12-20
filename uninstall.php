@@ -10,6 +10,9 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 wp_clear_scheduled_hook( 'autopotamus_autopilot' );
 wp_clear_scheduled_hook( 'autopotamus_weekly_email' );
 wp_clear_scheduled_hook( 'autopotamus_gsc_daily' );
+wp_clear_scheduled_hook( 'autopotamus_leads_prune' );
+wp_clear_scheduled_hook( 'autopotamus_mail_tick' );
+wp_clear_scheduled_hook( 'autopotamus_social_tick' );
 
 $autopotamus_settings = get_option( 'autopotamus_settings' );
 if ( ! is_array( $autopotamus_settings ) || empty( $autopotamus_settings['delete_data'] ) ) {
@@ -28,6 +31,21 @@ $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopo
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_approvals' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_keywords' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_offers' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_leads' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_terms' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_term_map' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_mail' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_sends' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+delete_option( 'autopotamus_mailer' );
+delete_option( 'autopotamus_mail_errors' );
+delete_option( 'autopotamus_mail_next' );
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_welcome' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+delete_option( 'autopotamus_welcome' );
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_social' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+delete_option( 'autopotamus_social' );
+delete_option( 'autopotamus_social_accounts' );
+delete_option( 'autopotamus_lead_fields' );
+delete_option( 'autopotamus_segments' );
 delete_option( 'autopotamus_scratch' );
 delete_option( 'autopotamus_autopilot_state' );
 delete_option( 'autopotamus_weekly_email_state' );
@@ -41,6 +59,8 @@ delete_option( 'autopotamus_adsense' );
 delete_option( 'autopotamus_calendar' );
 delete_option( 'autopotamus_gsc' );
 delete_option( 'autopotamus_rankings' );
+delete_option( 'autopotamus_gsc_pages' );
+delete_option( 'autopotamus_debug_log' );
 wp_clear_scheduled_hook( 'autopotamus_bulk_tick' );
 delete_option( 'autopotamus_profile' );
 delete_metadata( 'user', 0, 'autopotamus_nav_closed', '', true ); // Left over from the old in-page sidebar (removed in 0.0.1 development).

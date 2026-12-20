@@ -15,10 +15,12 @@ use Autopotamus\Core\ContentHealth;
 use Autopotamus\Core\Dashboard;
 use Autopotamus\Core\Drafts;
 use Autopotamus\Core\Keywords;
+use Autopotamus\Core\Leads;
 use Autopotamus\Core\Networks;
 use Autopotamus\Core\Offers;
 use Autopotamus\Core\Secrets;
 use Autopotamus\Core\Settings;
+use Autopotamus\Core\Social;
 use Autopotamus\Core\WeeklyReview;
 
 defined( 'ABSPATH' ) || exit;
@@ -43,8 +45,10 @@ final class ModulePage {
 			self::ai();
 		} elseif ( 'revenue' === $group ) {
 			self::revenue();
-		} elseif ( in_array( $group, array( 'social', 'leads' ), true ) ) {
-			PlaceholderPage::analytics( $group );
+		} elseif ( 'leads' === $group ) {
+			self::leads();
+		} elseif ( 'social' === $group ) {
+			self::social();
 		} else {
 			self::links( $group );
 		}
@@ -270,6 +274,152 @@ final class ModulePage {
 	 * @param array<int,array{0:string,1:string}> $tiles Label and value pairs.
 	 * @param string                         $url   Optional address for the title.
 	 */
+	private static function social(): void {
+		$days = isset( $_GET['days'] ) ? absint( wp_unslash( $_GET['days'] ) ) : 30; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of period.
+		$days = in_array( $days, array( 7, 30, 90 ), true ) ? $days : 30;
+		$counts = Social::counts();
+		if ( 0 === array_sum( $counts ) && ! Social::accounts() ) {
+			echo '<div class="ap-card">';
+			Ui::card_head( __( 'No account yet', 'autopotamus' ), '', 'info' );
+			echo '<p class="ap-muted">' . esc_html__( 'Connect a Facebook Page, an Instagram account or an X account first. Counts appear here once posts exist.', 'autopotamus' ) . '</p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( Menu::url( 'social_accounts' ) ) . '">' . esc_html__( 'Connect an account', 'autopotamus' ) . '</a></p></div>';
+			return;
+		}
+		self::tiles(
+			'',
+			array(
+				array( __( 'Waiting for approval', 'autopotamus' ), number_format_i18n( $counts['approval'] ) ),
+				array( __( 'Scheduled', 'autopotamus' ), number_format_i18n( $counts['scheduled'] ) ),
+				array( __( 'Drafts', 'autopotamus' ), number_format_i18n( $counts['draft'] ) ),
+				array( __( 'Failed', 'autopotamus' ), number_format_i18n( $counts['failed'] ) ),
+			)
+		);
+		$tabs = array();
+		foreach ( array( 7, 30, 90 ) as $period ) {
+			/* translators: %d: number of days. */
+			$tabs[ (string) $period ] = array( sprintf( _n( 'Last %d day', 'Last %d days', $period, 'autopotamus' ), $period ), add_query_arg( 'days', (string) $period, remove_query_arg( 'days' ) ) );
+		}
+		Ui::sub_tabs(
+			$tabs,
+			(string) $days,
+			static function () use ( $days ): void {
+				$stats = Social::stats( $days );
+				echo '<div class="ap-card">';
+				Ui::card_head( __( 'Posts by account', 'autopotamus' ), '', 'info' );
+				if ( ! Social::accounts() ) {
+					echo '<p class="ap-muted">' . esc_html__( 'No account is connected.', 'autopotamus' ) . '</p></div>';
+				} else {
+					echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Account', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Network', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Published', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Failed', 'autopotamus' ) . '</th></tr></thead><tbody>';
+					foreach ( Social::accounts() as $acc ) {
+						$row = $stats[ $acc['id'] ] ?? array( 'published' => 0, 'failed' => 0 );
+						echo '<tr><td>' . esc_html( $acc['name'] ) . '</td><td>' . esc_html( Social::network_label( (string) $acc['network'] ) ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( $row['published'] ) ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( $row['failed'] ) ) . '</td></tr>';
+					}
+					echo '</tbody></table></div>';
+				}
+				$leads = Social::visitor_leads( $days );
+				echo '<div class="ap-card">';
+				Ui::card_head( __( 'Sign-ups from your social links', 'autopotamus' ), number_format_i18n( array_sum( $leads ) ), 'info' );
+				if ( ! $leads ) {
+					echo '<p class="ap-muted">' . esc_html__( 'No sign-up came through a tagged social link in this period. Link tags are added to posts that have a link while "Add link tags" is on in Settings.', 'autopotamus' ) . '</p></div>';
+				} else {
+					echo '<table class="ap-table"><tbody>';
+					foreach ( $leads as $net => $count ) {
+						echo '<tr><th scope="row">' . esc_html( Social::network_label( (string) $net ) ) . '</th><td class="ap-num">' . esc_html( number_format_i18n( $count ) ) . '</td></tr>';
+					}
+					echo '</tbody></table></div>';
+				}
+				echo '<p class="ap-muted">' . esc_html__( 'Likes, reach and clicks on the networks are not read yet; Autopotamus counts only what it posted and the sign-ups it can see on your own site.', 'autopotamus' ) . '</p>';
+			},
+			__( 'Period', 'autopotamus' )
+		);
+	}
+
+	/**
+	 * Leads Analytics tab.
+	 */
+	private static function leads(): void {
+		$days = isset( $_GET['days'] ) ? absint( wp_unslash( $_GET['days'] ) ) : 30; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of period.
+		$days = in_array( $days, array( 7, 30, 90 ), true ) ? $days : 30;
+		$counts = Leads::counts();
+		$total  = array_sum( $counts );
+		self::tiles(
+			'',
+			array(
+				array( __( 'Leads in total', 'autopotamus' ), number_format_i18n( $total ) ),
+				array( __( 'New, not yet contacted', 'autopotamus' ), number_format_i18n( (int) ( $counts['new'] ?? 0 ) ) ),
+				array( __( 'Won', 'autopotamus' ), number_format_i18n( (int) ( $counts['won'] ?? 0 ) ) ),
+				array( __( 'Lost', 'autopotamus' ), number_format_i18n( (int) ( $counts['lost'] ?? 0 ) ) ),
+			)
+		);
+		if ( 0 === $total ) {
+			echo '<div class="ap-card">';
+			Ui::card_head( __( 'No leads yet', 'autopotamus' ), '', 'info' );
+			echo '<p class="ap-muted">' . esc_html__( 'Leads appear here once visitors use your sign-up form. Switch the form on in Lead Capture, or place it yourself with a shortcode.', 'autopotamus' ) . '</p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( Menu::url( 'leads_capture' ) ) . '">' . esc_html__( 'Set up the form', 'autopotamus' ) . '</a></p></div>';
+			return;
+		}
+		$tabs = array();
+		foreach ( array( 7, 30, 90 ) as $period ) {
+			/* translators: %d: number of days. */
+			$tabs[ (string) $period ] = array( sprintf( _n( 'Last %d day', 'Last %d days', $period, 'autopotamus' ), $period ), add_query_arg( 'days', (string) $period, remove_query_arg( 'days' ) ) );
+		}
+		Ui::sub_tabs(
+			$tabs,
+			(string) $days,
+			static function () use ( $days ): void {
+				self::lead_tables( $days );
+			},
+			__( 'Period', 'autopotamus' )
+		);
+	}
+
+	/**
+	 * The period tables of Leads Analytics: by day, top articles, top keywords.
+	 *
+	 * @param int $days 7, 30 or 90.
+	 */
+	public static function lead_tables( int $days ): void {
+		$daily = Leads::daily( $days );
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Leads by day', 'autopotamus' ), number_format_i18n( array_sum( $daily ) ), 'info' );
+		if ( ! $daily ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No new leads in this period.', 'autopotamus' ) . '</p></div>';
+		} else {
+			echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Day (UTC)', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Leads', 'autopotamus' ) . '</th></tr></thead><tbody>';
+			foreach ( $daily as $day => $count ) {
+				echo '<tr><td>' . esc_html( (string) $day ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( $count ) ) . '</td></tr>';
+			}
+			echo '</tbody></table></div>';
+		}
+		echo '<div class="ap-split"><div class="ap-split__main"><div class="ap-card">';
+		Ui::card_head( __( 'Top articles', 'autopotamus' ), '', 'info' );
+		$posts = Leads::top_posts( $days, 5 );
+		if ( ! $posts ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No lead came from an article in this period.', 'autopotamus' ) . '</p>';
+		} else {
+			echo '<table class="ap-table"><tbody>';
+			foreach ( $posts as $row ) {
+				$title = get_the_title( $row['post_id'] );
+				$title = '' !== $title ? $title : __( '(deleted post)', 'autopotamus' );
+				echo '<tr><td>' . esc_html( $title ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( $row['count'] ) ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
+		echo '</div></div><div class="ap-split__side"><div class="ap-card">';
+		Ui::card_head( __( 'Top keywords', 'autopotamus' ), '', 'info' );
+		$words = Leads::top_keywords( $days, 5 );
+		if ( ! $words ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No lead carries a keyword in this period.', 'autopotamus' ) . '</p>';
+		} else {
+			echo '<table class="ap-table"><tbody>';
+			foreach ( $words as $row ) {
+				echo '<tr><td>' . esc_html( $row['keyword'] ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( $row['count'] ) ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
+		echo '</div></div></div>';
+	}
+
 	private static function tiles( string $title, array $tiles, string $url = '' ): void {
 		echo '<div class="ap-card">';
 		if ( '' !== $title ) {

@@ -775,3 +775,101 @@
 	white-space: pre-wrap;
 	word-break: break-word;
 }
+
+/* Dashboard rebuild (P084, step 9a). Tokens only. */
+.ap-dash-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: calc(var(--wee-space) * 3);
+	margin-bottom: calc(var(--wee-space) * 4);
+}
+
+.ap-dash-bar .ap-filters,
+.ap-dash-bar .ap-dash-chips {
+	margin: 0;
+}
+
+.ap-dash-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--wee-space) * 2);
+}
+
+.ap-page .ap-dash-chips a.ap-badge {
+	text-decoration: none;
+}
+
+.ap-page a.ap-stat--link {
+	text-decoration: none;
+}
+
+.ap-page a.ap-stat--link:hover {
+	border-color: var(--wee-color-primary);
+}
+
+.ap-page a.ap-stat--link:focus-visible {
+	outline: 2px solid var(--wee-color-primary);
+	outline-offset: 2px;
+}
+
+.ap-modules {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(calc(var(--wee-stat-min-w) * 1.5), 1fr));
+	gap: calc(var(--wee-space) * 4);
+	margin-bottom: calc(var(--wee-space) * 4);
+}
+
+.ap-modules .ap-card {
+	margin-bottom: 0;
+}
+
+/* Module accent colours (P086, step 9c). The default is the skin's primary colour; each module sets its own token. Tokens only. */
+.ap-admin {
+	--wee-module-accent: var(--wee-color-primary);
+}
+
+[data-module="dashboard"] {
+	--wee-module-accent: var(--wee-color-module-dashboard);
+}
+
+[data-module="content"] {
+	--wee-module-accent: var(--wee-color-module-content);
+}
+
+[data-module="social"] {
+	--wee-module-accent: var(--wee-color-module-social);
+}
+
+[data-module="revenue"] {
+	--wee-module-accent: var(--wee-color-module-revenue);
+}
+
+[data-module="seo"] {
+	--wee-module-accent: var(--wee-color-module-seo);
+}
+
+[data-module="autopilot"] {
+	--wee-module-accent: var(--wee-color-module-autopilot);
+}
+
+[data-module="leads"] {
+	--wee-module-accent: var(--wee-color-module-leads);
+}
+
+[data-module="ai"] {
+	--wee-module-accent: var(--wee-color-module-ai);
+}
+
+[data-module="settings"] {
+	--wee-module-accent: var(--wee-color-module-settings);
+}
+
+.ap-page .ap-tabs a.ap-tabs__link.is-current {
+	box-shadow: inset calc(var(--wee-space) * 1) 0 0 var(--wee-module-accent);
+}
+
+.ap-modules .ap-card {
+	border-top: calc(var(--wee-space) * 1) solid var(--wee-module-accent);
+}

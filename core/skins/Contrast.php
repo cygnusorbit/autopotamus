@@ -70,6 +70,10 @@ final class Contrast {
 			/* translators: %d: chart colour number, 1 to 6. */
 			$pairs[] = array( 'chart-' . $i, 'card', self::MIN_UI, true, sprintf( __( 'Chart colour %d against the card', 'autopotamus' ), $i ) );
 		}
+		foreach ( array( 'dashboard', 'content', 'social', 'revenue', 'seo', 'autopilot', 'leads', 'ai', 'settings' ) as $module ) {
+			/* translators: %s: module id, for example seo. */
+			$pairs[] = array( 'module-' . $module, 'card', self::MIN_UI, false, sprintf( __( 'Module colour (%s) against the card', 'autopotamus' ), $module ) );
+		}
 		$pairs[] = array( 'input', 'background', self::MIN_UI, false, __( 'Form field border', 'autopotamus' ) );
 		$pairs[] = array( 'ring', 'background', self::MIN_UI, false, __( 'Focus ring', 'autopotamus' ) );
 		return $pairs;

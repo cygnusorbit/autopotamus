@@ -15,6 +15,7 @@ final class SearchConsole {
 
 	public const OPTION   = 'autopotamus_gsc';
 	public const RANKINGS = 'autopotamus_rankings';
+	public const PAGES    = 'autopotamus_gsc_pages';
 	public const SECRET   = 'gsc_service_key';
 	public const HOOK     = 'autopotamus_gsc_daily';
 	public const SCOPE    = 'https://www.googleapis.com/auth/webmasters.readonly';
@@ -199,14 +200,15 @@ final class SearchConsole {
 	}
 
 	/**
-	 * Search queries for one window, grouped by query only (the cheapest kind of request for Google).
+	 * Search data for one window, grouped by query (the default) or by page address. One dimension at a time keeps the request cheap for Google.
 	 *
 	 * @param string $token  Access token.
 	 * @param string $site   Property.
 	 * @param array  $window Start and end date.
+	 * @param string $dimension query or page.
 	 * @return array<int,array>|\WP_Error
 	 */
-	public static function fetch( string $token, string $site, array $window ) {
+	public static function fetch( string $token, string $site, array $window, string $dimension = 'query' ) {
 		$res = wp_safe_remote_post(
 			self::API . rawurlencode( $site ) . '/searchAnalytics/query',
 			array(
@@ -219,7 +221,7 @@ final class SearchConsole {
 					array(
 						'startDate'  => $window[0],
 						'endDate'    => $window[1],
-						'dimensions' => array( 'query' ),
+						'dimensions' => array( 'page' === $dimension ? 'page' : 'query' ),
 						'rowLimit'   => 25000,
 					)
 				),
@@ -281,6 +283,60 @@ final class SearchConsole {
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * One row per page address from the two windows, the busiest 200 by impressions.
+	 *
+	 * @param array<int,array> $cur  Rows of the latest window (keys[0] is the page address).
+	 * @param array<int,array> $prev Rows of the window before.
+	 * @return array<int,array{url:string,clicks:int,impr:int,ctr:float,pos:float,prev_clicks:?int,prev_pos:?float}>
+	 */
+	public static function merge_pages( array $cur, array $prev ): array {
+		$before = array();
+		foreach ( $prev as $row ) {
+			$url = (string) ( $row['keys'][0] ?? '' );
+			if ( '' !== $url ) {
+				$before[ $url ] = $row;
+			}
+		}
+		$out = array();
+		foreach ( $cur as $row ) {
+			$url = (string) ( $row['keys'][0] ?? '' );
+			if ( '' === $url ) {
+				continue;
+			}
+			$old   = $before[ $url ] ?? null;
+			$out[] = array(
+				'url'         => esc_url_raw( $url ),
+				'clicks'      => (int) ( $row['clicks'] ?? 0 ),
+				'impr'        => (int) ( $row['impressions'] ?? 0 ),
+				'ctr'         => round( (float) ( $row['ctr'] ?? 0 ), 4 ),
+				'pos'         => round( (float) ( $row['position'] ?? 0 ), 1 ),
+				'prev_clicks' => $old ? (int) ( $old['clicks'] ?? 0 ) : null,
+				'prev_pos'    => $old ? round( (float) ( $old['position'] ?? 0 ), 1 ) : null,
+			);
+		}
+		usort(
+			$out,
+			static function ( array $a, array $b ): int {
+				return array( $b['impr'], $a['url'] ) <=> array( $a['impr'], $b['url'] );
+			}
+		);
+		return array_slice( $out, 0, 200 );
+	}
+
+	/**
+	 * Stored page rows.
+	 *
+	 * @return array{updated:int,rows:array<int,array>}
+	 */
+	public static function pages(): array {
+		$raw = get_option( self::PAGES, array() );
+		return array(
+			'updated' => is_array( $raw ) ? (int) ( $raw['updated'] ?? 0 ) : 0,
+			'rows'    => is_array( $raw ) && is_array( $raw['rows'] ?? null ) ? $raw['rows'] : array(),
+		);
 	}
 
 	/**
@@ -348,8 +404,23 @@ final class SearchConsole {
 			),
 			false
 		);
+		$note      = '';
+		$page_cur  = self::fetch( $token, $site, $win['cur'], 'page' );
+		$page_prev = is_wp_error( $page_cur ) ? $page_cur : self::fetch( $token, $site, $win['prev'], 'page' );
+		if ( is_wp_error( $page_cur ) || is_wp_error( $page_prev ) ) {
+			$note = ' ' . __( 'Page data could not be fetched this time.', 'autopotamus' );
+		} else {
+			update_option(
+				self::PAGES,
+				array(
+					'updated' => time(),
+					'rows'    => self::merge_pages( $page_cur, $page_prev ),
+				),
+				false
+			);
+		}
 		/* translators: 1: keywords with data, 2: active keywords. */
-		return array( 'ok' => true, 'message' => sprintf( __( 'Fetched. %1$d of %2$d active keywords have data.', 'autopotamus' ), count( $rows ), count( $kw ) ) );
+		return array( 'ok' => true, 'message' => sprintf( __( 'Fetched. %1$d of %2$d active keywords have data.', 'autopotamus' ), count( $rows ), count( $kw ) ) . $note );
 	}
 
 	/**
@@ -373,6 +444,7 @@ final class SearchConsole {
 		Secrets::delete( self::SECRET );
 		delete_option( self::OPTION );
 		delete_option( self::RANKINGS );
+		delete_option( self::PAGES );
 		wp_clear_scheduled_hook( self::HOOK );
 	}
 }

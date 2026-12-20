@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Db {
 
-	public const VERSION = 5;
+	public const VERSION = 12;
 	public const OPTION  = 'autopotamus_db_version';
 
 	/**
@@ -136,6 +136,122 @@ final class Db {
   PRIMARY KEY  (id),
   KEY status (status),
   KEY kind (kind)
+) {$charset};"
+		);
+		$leads = self::table( 'leads' );
+		dbDelta(
+			"CREATE TABLE {$leads} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  created_at datetime NOT NULL,
+  email varchar(190) NOT NULL,
+  name varchar(80) NOT NULL DEFAULT '',
+  status varchar(16) NOT NULL DEFAULT 'new',
+  sub_status varchar(16) NOT NULL DEFAULT 'subscribed',
+  post_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  keyword varchar(191) NOT NULL DEFAULT '',
+  utm_source varchar(100) NOT NULL DEFAULT '',
+  utm_medium varchar(100) NOT NULL DEFAULT '',
+  utm_campaign varchar(100) NOT NULL DEFAULT '',
+  device varchar(10) NOT NULL DEFAULT '',
+  offer_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  consent_text varchar(300) NOT NULL DEFAULT '',
+  consent_at datetime NULL DEFAULT NULL,
+  notes text NOT NULL,
+  fields longtext NOT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY email (email),
+  KEY status (status),
+  KEY created_at (created_at),
+  KEY post_id (post_id)
+) {$charset};"
+		);
+		$terms = self::table( 'terms' );
+		dbDelta(
+			"CREATE TABLE {$terms} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  created_at datetime NOT NULL,
+  kind varchar(8) NOT NULL,
+  name varchar(60) NOT NULL,
+  description varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY  (id),
+  UNIQUE KEY kind_name (kind,name),
+  KEY kind (kind)
+) {$charset};"
+		);
+		$term_map = self::table( 'term_map' );
+		dbDelta(
+			"CREATE TABLE {$term_map} (
+  lead_id bigint(20) unsigned NOT NULL,
+  term_id bigint(20) unsigned NOT NULL,
+  PRIMARY KEY  (lead_id,term_id),
+  KEY term_id (term_id)
+) {$charset};"
+		);
+		$mail = self::table( 'mail' );
+		dbDelta(
+			"CREATE TABLE {$mail} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  created_at datetime NOT NULL,
+  updated_at datetime NOT NULL,
+  kind varchar(10) NOT NULL,
+  name varchar(120) NOT NULL,
+  category varchar(20) NOT NULL DEFAULT 'general',
+  subject varchar(190) NOT NULL DEFAULT '',
+  preheader varchar(190) NOT NULL DEFAULT '',
+  body longtext NOT NULL,
+  status varchar(12) NOT NULL DEFAULT 'draft',
+  audience varchar(40) NOT NULL DEFAULT 'all',
+  PRIMARY KEY  (id),
+  KEY kind_status (kind,status)
+) {$charset};"
+		);
+		$sends = self::table( 'sends' );
+		dbDelta(
+			"CREATE TABLE {$sends} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  campaign_id bigint(20) unsigned NOT NULL,
+  lead_id bigint(20) unsigned NOT NULL,
+  status varchar(10) NOT NULL DEFAULT 'queued',
+  error varchar(190) NOT NULL DEFAULT '',
+  sent_at datetime NULL DEFAULT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY campaign_lead (campaign_id,lead_id),
+  KEY campaign_status (campaign_id,status)
+) {$charset};"
+		);
+		$welcome = self::table( 'welcome' );
+		dbDelta(
+			"CREATE TABLE {$welcome} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  lead_id bigint(20) unsigned NOT NULL,
+  step_no smallint(5) unsigned NOT NULL,
+  due_at datetime NOT NULL,
+  status varchar(10) NOT NULL DEFAULT 'queued',
+  error varchar(190) NOT NULL DEFAULT '',
+  sent_at datetime NULL DEFAULT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY lead_step (lead_id,step_no),
+  KEY status_due (status,due_at)
+) {$charset};"
+		);
+		$social = self::table( 'social' );
+		dbDelta(
+			"CREATE TABLE {$social} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  created_at datetime NOT NULL,
+  updated_at datetime NOT NULL,
+  account_id varchar(20) NOT NULL DEFAULT '',
+  content text NOT NULL,
+  hashtags varchar(300) NOT NULL DEFAULT '',
+  link varchar(500) NOT NULL DEFAULT '',
+  image_url varchar(500) NOT NULL DEFAULT '',
+  status varchar(12) NOT NULL DEFAULT 'draft',
+  scheduled_at datetime NULL DEFAULT NULL,
+  published_at datetime NULL DEFAULT NULL,
+  remote_id varchar(80) NOT NULL DEFAULT '',
+  error varchar(190) NOT NULL DEFAULT '',
+  PRIMARY KEY  (id),
+  KEY status_sched (status,scheduled_at)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION, false );

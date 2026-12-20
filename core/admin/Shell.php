@@ -95,7 +95,7 @@ final class Shell {
 	 * @param callable $body      Prints the screen.
 	 */
 	private static function frame( string $group, string $current, string $bar_label, string $title, callable $body ): void {
-		echo '<div class="wrap ap-wrap"><div class="ap-admin ap-shell" data-scheme="' . esc_attr( AppearancePage::scheme() ) . '">';
+		echo '<div class="wrap ap-wrap"><div class="ap-admin ap-shell" data-scheme="' . esc_attr( AppearancePage::scheme() ) . '"' . ( '' !== $group ? ' data-module="' . esc_attr( $group ) . '"' : '' ) . '>';
 		echo '<header class="ap-bar"><span class="ap-bar__logo" aria-hidden="true"></span><span class="ap-bar__name">' . esc_html__( 'Autopotamus', 'autopotamus' ) . '</span>';
 		echo '<span class="ap-bar__version">' . esc_html( AUTOPOTAMUS_VERSION ) . '</span><span class="ap-bar__sep" aria-hidden="true">/</span>';
 		echo '<span class="ap-bar__screen">' . esc_html( $bar_label ) . '</span></header>';

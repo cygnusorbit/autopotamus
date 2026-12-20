@@ -34,6 +34,13 @@ final class Plugin {
 		Adverts::init();
 		AdSense::init();
 		SearchConsole::init();
+		Privacy::init();
+		Sender::init();
+		Social::init();
+		SocialAi::init();
+		EmailAi::init();
+		Leads::init();
+		LeadForm::init();
 		WeeklyEmail::init();
 		Rest::init();
 		if ( is_admin() ) {
@@ -50,6 +57,24 @@ final class Plugin {
 			Admin\AdSensePage::init();
 			Admin\ContentCalendarPage::init();
 			Admin\SearchConsolePage::init();
+			Admin\LeadInboxPage::init();
+			Admin\ContactsPage::init();
+			Admin\TermsPage::init();
+			Admin\FieldsPage::init();
+			Admin\ImportPage::init();
+			Admin\MailTemplatesPage::init();
+			Admin\SendingPage::init();
+			Admin\SocialAccountsPage::init();
+			Admin\SocialPostsPage::init();
+			Admin\SocialRepurposePage::init();
+			Admin\ReportExportPage::init();
+			Admin\SettingsIoPage::init();
+			Admin\DebugLogPage::init();
+			Admin\BrandVoicePage::init();
+			Admin\SocialSettingsPage::init();
+			Admin\AutomationsPage::init();
+			Admin\AiToolsPage::init();
+			Admin\CampaignsPage::init();
 			Admin\BulkPage::init();
 			Admin\AutopilotPage::init();
 			Admin\WeeklyReviewPage::init();

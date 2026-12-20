@@ -180,7 +180,7 @@ final class WizardPage {
 	 *
 	 * @param string $step Step id.
 	 */
-	private static function profile_fields( string $step ): void {
+	public static function profile_fields( string $step ): void {
 		$values = SiteProfile::get();
 		foreach ( SiteProfile::fields()[ $step ] as $id => $def ) {
 			$name  = 'profile[' . $id . ']';

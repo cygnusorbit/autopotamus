@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Dashboard {
 
-	public const DAYS = 14;
+	public const DAYS   = 14;
+	public const RANGES = array( 7, 30, 90 );
 
 	/**
 	 * One entry per day for the last $days days (today last), zeros for days without rows.
@@ -108,7 +109,7 @@ final class Dashboard {
 	 *
 	 * @return array<string,mixed>
 	 */
-	public static function snapshot(): array {
+	public static function snapshot( int $days = self::DAYS ): array {
 		$now    = time();
 		$counts = Drafts::counts( Drafts::all() );
 		$cap    = Budget::cap_micro();
@@ -124,8 +125,76 @@ final class Dashboard {
 			'spent'      => $spent,
 			'percent'    => self::percent( $spent, $cap ),
 			'ai_calls'   => Runs::count_ai_since( gmdate( 'Y-m-01 00:00:00' ) ),
-			'days'       => self::fill_days( Runs::daily( self::DAYS, $now ), self::DAYS, $now ),
+			'days'       => self::fill_days( Runs::daily( $days, $now ), $days, $now ),
 			'recent'     => Runs::page( 1, 5 ),
+			'social_failed' => (int) ( Social::counts()['failed'] ?? 0 ),
+			'mail_errors'   => self::recent_mail_errors( 7 ),
 		);
+	}
+
+	/**
+	 * The period chosen with the 7, 30 or 90 day switch (read-only query value; 30 when missing or unknown).
+	 */
+	public static function range(): int {
+		$days = isset( $_GET['range'] ) ? absint( wp_unslash( $_GET['range'] ) ) : 30; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of period.
+		return in_array( $days, self::RANGES, true ) ? $days : 30;
+	}
+
+	/**
+	 * Email problems logged in the last N days (the log keeps the latest 50).
+	 *
+	 * @param int $days Period.
+	 */
+	public static function recent_mail_errors( int $days ): int {
+		$since = Leads::since( $days );
+		$count = 0;
+		foreach ( Mailer::errors() as $error ) {
+			if ( is_array( $error ) && (string) ( $error['at'] ?? '' ) >= $since ) {
+				++$count;
+			}
+		}
+		return $count;
+	}
+
+	/**
+	 * Published posts in the last N days.
+	 *
+	 * @param int $days Period.
+	 */
+	public static function published_posts( int $days ): int {
+		$query = new \WP_Query(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'date_query'     => array(
+					array(
+						'column'    => 'post_date_gmt',
+						'after'     => gmdate( 'Y-m-d H:i:s', time() - max( 1, $days ) * DAY_IN_SECONDS ),
+						'inclusive' => true,
+					),
+				),
+			)
+		);
+		return (int) $query->found_posts;
+	}
+
+	/**
+	 * Space between chart bars so a long period still fits the plot.
+	 *
+	 * @param int $count Number of bars.
+	 */
+	public static function chart_gap( int $count ): int {
+		return $count > 45 ? 1 : ( $count > 20 ? 3 : 6 );
+	}
+
+	/**
+	 * Print a date label under every Nth bar.
+	 *
+	 * @param int $count Number of bars.
+	 */
+	public static function label_step( int $count ): int {
+		return $count > 45 ? 15 : ( $count > 20 ? 5 : 2 );
 	}
 }
