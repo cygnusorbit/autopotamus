@@ -8,6 +8,8 @@
 namespace Autopotamus\Core\Admin;
 
 use Autopotamus\Core\Keywords;
+use Autopotamus\Core\SearchConsole;
+use Autopotamus\Core\TopicMap;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,6 +25,8 @@ final class KeywordVaultPage {
 		$status = isset( $_GET['status'] ) && 'archived' === sanitize_key( wp_unslash( $_GET['status'] ) ) ? 'archived' : 'active'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$intent = isset( $_GET['intent'] ) ? sanitize_key( wp_unslash( $_GET['intent'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$intent = isset( Keywords::intents()[ $intent ] ) ? $intent : '';
+		$stage  = isset( $_GET['stage'] ) ? sanitize_key( wp_unslash( $_GET['stage'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
+		$stage  = isset( Keywords::stages()[ $stage ] ) ? $stage : '';
 		$search = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 120 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only paging.
 		$base   = Menu::url( 'seo_vault' );
@@ -39,10 +43,33 @@ final class KeywordVaultPage {
 		echo '<p><label for="ap-vault-status">' . esc_html__( 'Status', 'autopotamus' ) . '</label><br /><select id="ap-vault-status" name="status">';
 		echo '<option value="active"' . selected( $status, 'active', false ) . '>' . esc_html__( 'Active', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'active' ) ) . ')</option>';
 		echo '<option value="archived"' . selected( $status, 'archived', false ) . '>' . esc_html__( 'Archived', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'archived' ) ) . ')</option>';
+		echo '</select></p>';
+		echo '<p><label for="ap-vault-stage">' . esc_html__( 'Stage (active keywords)', 'autopotamus' ) . '</label><br /><select id="ap-vault-stage" name="stage"><option value="">' . esc_html__( 'Any stage', 'autopotamus' ) . '</option>';
+		foreach ( Keywords::stages() as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $stage, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
 		echo '</select></p><p><button type="submit" class="button">' . esc_html__( 'Show keywords', 'autopotamus' ) . '</button></p></form>';
 
-		$total = Keywords::count( $status, $intent, $search );
-		$rows  = Keywords::query( $status, $intent, $search, $page, self::PER_PAGE );
+		$posts    = 'active' === $status ? TopicMap::posts() : array();
+		$ranks    = 'active' === $status ? SearchConsole::rankings()['rows'] : array();
+		$stage_of = static function ( array $row ) use ( $posts, $ranks ): string {
+			return Keywords::stage( null !== TopicMap::cover( $row, $posts ), $ranks[ (int) $row['id'] ] ?? null );
+		};
+		if ( '' !== $stage && 'active' === $status ) {
+			$matching = array_values(
+				array_filter(
+					Keywords::query( $status, $intent, $search, 1, 500 ),
+					static function ( array $row ) use ( $stage_of, $stage ): bool {
+						return $stage_of( $row ) === $stage;
+					}
+				)
+			);
+			$total    = count( $matching );
+			$rows     = array_slice( $matching, ( $page - 1 ) * self::PER_PAGE, self::PER_PAGE );
+		} else {
+			$total = Keywords::count( $status, $intent, $search );
+			$rows  = Keywords::query( $status, $intent, $search, $page, self::PER_PAGE );
+		}
 		if ( ! $rows ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No keywords match.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'keywords' ) ) . '">' . esc_html__( 'Add keywords in Keyword Research', 'autopotamus' ) . '</a></p>';
 			return;
@@ -50,12 +77,14 @@ final class KeywordVaultPage {
 		echo '<div class="ap-card">';
 		Ui::card_head( 'active' === $status ? __( 'Active', 'autopotamus' ) : __( 'Archived', 'autopotamus' ), number_format_i18n( $total ) );
 		echo '<table class="ap-table"><thead><tr>';
-		foreach ( array( __( 'Keyword', 'autopotamus' ), __( 'Intent', 'autopotamus' ), __( 'Action', 'autopotamus' ) ) as $head ) {
+		foreach ( array( __( 'Keyword', 'autopotamus' ), __( 'Stage', 'autopotamus' ), __( 'Intent', 'autopotamus' ), __( 'Action', 'autopotamus' ) ) as $head ) {
 			echo '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $rows as $row ) {
-			echo '<tr><td>' . esc_html( $row['keyword'] ) . '</td><td>';
+			$row_stage = 'active' === $status ? $stage_of( $row ) : '';
+			$badge     = array( 'researched' => 'info', 'targeted' => 'warn', 'ranking' => 'ok' );
+			echo '<tr><td>' . esc_html( $row['keyword'] ) . '</td><td>' . ( '' !== $row_stage ? '<span class="ap-badge ap-badge--' . esc_attr( $badge[ $row_stage ] ) . '">' . esc_html( Keywords::stages()[ $row_stage ] ) . '</span>' : '<span class="ap-muted">' . esc_html__( 'Archived', 'autopotamus' ) . '</span>' ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both branches escaped.
 			KeywordsPage::form_open( 'ap-inline', 'seo_vault' );
 			echo '<input type="hidden" name="id" value="' . esc_attr( $row['id'] ) . '" />';
 			KeywordsPage::intent_select( 'intent', $row['intent'], 'ap-kw-intent-' . $row['id'] );
@@ -73,6 +102,7 @@ final class KeywordVaultPage {
 					array(
 						'status' => $status,
 						'intent' => $intent,
+						'stage'  => $stage,
 						'q'      => $search,
 						'paged'  => '%#%',
 					),

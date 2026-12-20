@@ -78,6 +78,32 @@ final class Keywords {
 	}
 
 	/**
+	 * Stages of an active keyword, worked out from the site each time.
+	 *
+	 * @return array<string,string> Stage id => label.
+	 */
+	public static function stages(): array {
+		return array(
+			'researched' => __( 'Researched', 'autopotamus' ),
+			'targeted'   => __( 'Targeted', 'autopotamus' ),
+			'ranking'    => __( 'Ranking', 'autopotamus' ),
+		);
+	}
+
+	/**
+	 * The stage of a keyword: Ranking when Search Console shows impressions for it, Targeted when a post covers it, otherwise Researched.
+	 *
+	 * @param bool       $covered A post covers the keyword.
+	 * @param array|null $rank    The keyword's stored Search Console row (impr key), or null.
+	 */
+	public static function stage( bool $covered, ?array $rank ): string {
+		if ( null !== $rank && (int) ( $rank['impr'] ?? 0 ) > 0 ) {
+			return 'ranking';
+		}
+		return $covered ? 'targeted' : 'researched';
+	}
+
+	/**
 	 * Most active keywords allowed; 0 means no limit. The owner sets it in Settings; Pro can override with the filter.
 	 */
 	public static function limit(): int {

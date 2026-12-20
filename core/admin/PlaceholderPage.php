@@ -71,7 +71,6 @@ final class PlaceholderPage {
 			// Leads.
 			// AI Settings.
 			// Settings.
-			'set_images'        => self::row( __( 'Images and Stock Photos', 'autopotamus' ), 'settings', 10, 9, __( 'Stock photo keys and the default source.', 'autopotamus' ) ),
 			'set_mcp'           => self::row( __( 'MCP and Abilities', 'autopotamus' ), 'settings', 14, 9, __( 'What other tools may ask this plugin to do.', 'autopotamus' ) ),
 			'set_api'           => self::row( __( 'API and Webhooks', 'autopotamus' ), 'settings', 16, 9, __( 'An API key and webhooks for other tools.', 'autopotamus' ) ),
 		);

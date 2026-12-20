@@ -40,6 +40,7 @@ final class Plugin {
 		SocialAi::init();
 		EmailAi::init();
 		Leads::init();
+		Redirects::init();
 		LeadForm::init();
 		WeeklyEmail::init();
 		Rest::init();
@@ -71,6 +72,7 @@ final class Plugin {
 			Admin\SettingsIoPage::init();
 			Admin\DebugLogPage::init();
 			Admin\BrandVoicePage::init();
+			Admin\RedirectsPage::init();
 			Admin\SocialSettingsPage::init();
 			Admin\AutomationsPage::init();
 			Admin\AiToolsPage::init();

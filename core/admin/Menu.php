@@ -95,6 +95,7 @@ final class Menu {
 			'seo_ranking'    => array( __( 'Ranking Health', 'autopotamus' ), array( RankHealthPage::class, 'render' ), 'seo', 50, '' ),
 			'seo_rank_tracker' => array( __( 'Rank Tracker', 'autopotamus' ), array( RankTrackerPage::class, 'render' ), 'seo', 85, '' ),
 			'seo_calendar'   => array( __( 'Content Calendar', 'autopotamus' ), array( ContentCalendarPage::class, 'render' ), 'seo', 70, '' ),
+			'seo_redirects'  => array( __( 'Redirects', 'autopotamus' ), array( RedirectsPage::class, 'render' ), 'seo', 75, '' ),
 			'seo_links'      => array( __( 'Link Building', 'autopotamus' ), array( LinkBuildingPage::class, 'render' ), 'seo', 80, '' ),
 			'seo_settings'   => array( __( 'Settings', 'autopotamus' ), array( SeoSettingsPage::class, 'render' ), 'seo', 90, '' ),
 			'brand_voice'    => array( __( 'Brand Voice', 'autopotamus' ), array( BrandVoicePage::class, 'render' ), 'content', 60, '' ),

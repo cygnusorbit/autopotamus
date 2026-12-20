@@ -61,6 +61,7 @@ delete_option( 'autopotamus_gsc' );
 delete_option( 'autopotamus_rankings' );
 delete_option( 'autopotamus_gsc_pages' );
 delete_option( 'autopotamus_debug_log' );
+delete_option( 'autopotamus_redirects' );
 wp_clear_scheduled_hook( 'autopotamus_bulk_tick' );
 delete_option( 'autopotamus_profile' );
 delete_metadata( 'user', 0, 'autopotamus_nav_closed', '', true ); // Left over from the old in-page sidebar (removed in 0.0.1 development).
