@@ -47,6 +47,13 @@ final class Placement {
 	}
 
 	/**
+	 * How many tests may run at once. One by default; an add-on can raise it with the autopotamus_placement_max_tests filter.
+	 */
+	public static function max_tests(): int {
+		return max( 1, (int) apply_filters( 'autopotamus_placement_max_tests', 1 ) );
+	}
+
+	/**
 	 * Is a test running for this slot?
 	 *
 	 * @param string $slot Slot id.
@@ -73,6 +80,9 @@ final class Placement {
 	 * @return true|\WP_Error
 	 */
 	public static function start( string $slot, int $para_b ) {
+		if ( count( self::tests() ) >= self::max_tests() && ! isset( self::tests()[ $slot ] ) ) {
+			return new \WP_Error( 'autopotamus_placement', __( 'This site runs one test at a time. Stop or finish the running test first.', 'autopotamus' ) );
+		}
 		$slots = Adverts::slots();
 		if ( ! isset( $slots[ $slot ] ) || 'after_paragraph' !== $slots[ $slot ]['place'] ) {
 			return new \WP_Error( 'autopotamus_placement', __( 'Choose a slot that shows after a paragraph.', 'autopotamus' ) );
@@ -124,7 +134,8 @@ final class Placement {
 		if ( ! isset( $tests[ $slot ] ) ) {
 			return new \WP_Error( 'autopotamus_placement', __( 'That test no longer exists.', 'autopotamus' ) );
 		}
-		$res = self::result( $slot );
+		$res    = self::result( $slot );
+		$para_a = (int) ( Adverts::slots()[ $slot ]['para'] ?? 0 );
 		if ( 'winner' !== $res['status'] ) {
 			return new \WP_Error( 'autopotamus_placement', __( 'There is no clear winner yet.', 'autopotamus' ) );
 		}
@@ -144,7 +155,9 @@ final class Placement {
 				return $saved;
 			}
 		}
+		$test = $tests[ $slot ];
 		self::stop( $slot );
+		do_action( 'autopotamus_placement_applied', $slot, $res, $test, $para_a );
 		return $res['winner'];
 	}
 

@@ -76,6 +76,7 @@ final class PlacementPage {
 			self::test_card( (string) $id, $test, $slots[ $id ] );
 		}
 		self::start_card( $slots, $tests );
+		do_action( 'autopotamus_placement_page' );
 	}
 
 	/**
@@ -140,13 +141,18 @@ final class PlacementPage {
 	 */
 	private static function start_card( array $slots, array $tests ): void {
 		$free = array();
+		$full = count( $tests ) >= Placement::max_tests();
 		foreach ( $slots as $id => $slot ) {
-			if ( 'after_paragraph' === $slot['place'] && ! isset( $tests[ $id ] ) ) {
+			if ( ! $full && 'after_paragraph' === $slot['place'] && ! isset( $tests[ $id ] ) ) {
 				$free[ (string) $id ] = $slot;
 			}
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
 		Ui::card_head( __( 'New test', 'autopotamus' ) );
+		if ( $full ) {
+			echo '<p class="ap-muted">' . esc_html__( 'A test is running. This site runs one test at a time, so stop or finish it before you start another.', 'autopotamus' ) . '</p></form>';
+			return;
+		}
 		if ( ! $free ) {
 			echo '<p class="ap-muted">' . esc_html__( 'You need a slot that shows after a paragraph, with no test running. Make one in Advert Manager.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'rev_adverts' ) ) . '">' . esc_html__( 'Open Advert Manager', 'autopotamus' ) . '</a></p></form>';
 			return;

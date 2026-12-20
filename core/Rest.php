@@ -18,6 +18,7 @@ final class Rest {
 	public static function init(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_action( 'rest_api_init', array( AdvertStats::class, 'routes' ) );
+		add_action( 'rest_api_init', array( Api::class, 'routes' ) );
 	}
 
 	/**

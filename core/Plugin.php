@@ -96,6 +96,7 @@ final class Plugin {
 			Admin\RedirectsPage::init();
 			Admin\ModulesPage::init();
 			Admin\McpPage::init();
+			Admin\ApiPage::init();
 			Admin\CompetitorPage::init();
 			Admin\AffigatoPage::init();
 			Admin\SocialSettingsPage::init();

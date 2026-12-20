@@ -87,6 +87,7 @@ final class Menu {
 			'appearance'     => array( __( 'Appearance', 'autopotamus' ), array( AppearancePage::class, 'render' ), 'settings', 18, '' ),
 			'status'         => array( __( 'Status', 'autopotamus' ), array( StatusPage::class, 'render' ), 'settings', 20, '' ),
 			'set_mcp'        => array( __( 'MCP and Abilities', 'autopotamus' ), array( McpPage::class, 'render' ), 'settings', 14, '' ),
+			'set_api'        => array( __( 'API and Webhooks', 'autopotamus' ), array( ApiPage::class, 'render' ), 'settings', 16, '' ),
 			'set_modules'    => array( __( 'Modules', 'autopotamus' ), array( ModulesPage::class, 'render' ), 'settings', 6, '' ),
 			'set_performance' => array( __( 'Performance', 'autopotamus' ), array( PerformancePage::class, 'render' ), 'settings', 8, '' ),
 			'set_languages'  => array( __( 'Languages', 'autopotamus' ), array( LanguagesPage::class, 'render' ), 'settings', 12, '' ),

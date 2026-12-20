@@ -67,7 +67,6 @@ final class PlaceholderPage {
 			// Leads.
 			// AI Settings.
 			// Settings.
-			'set_api'           => self::row( __( 'API and Webhooks', 'autopotamus' ), 'settings', 16, 9, __( 'An API key and webhooks for other tools.', 'autopotamus' ) ),
 		);
 	}
 

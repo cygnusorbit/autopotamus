@@ -9,6 +9,7 @@ namespace Autopotamus\Core\Admin;
 
 use Autopotamus\Core\Caps;
 use Autopotamus\Core\CoreModules;
+use Autopotamus\Core\Modules;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,6 +40,10 @@ final class ModulesPage {
 			}
 		}
 		CoreModules::save( $on );
+		$addon = isset( $_POST['addon'] ) && is_array( $_POST['addon'] ) ? wp_unslash( $_POST['addon'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only the value 1 of registered ids is read below.
+		foreach ( Modules::ids() as $id ) {
+			Modules::set_enabled( $id, isset( $addon[ $id ] ) && '1' === (string) $addon[ $id ] );
+		}
 		Notices::flash( 'success', __( 'Modules saved.', 'autopotamus' ) );
 		wp_safe_redirect( Menu::url( 'set_modules' ) );
 		exit;
@@ -56,6 +61,15 @@ final class ModulesPage {
 		echo '<p class="ap-muted">' . esc_html__( 'Turn off a module you do not use. Its screens leave the menu and its public or scheduled work stops. Nothing is deleted, so turning it on again brings everything back. Dashboard, Content Generation, AI Settings and Settings are always on.', 'autopotamus' ) . '</p>';
 		foreach ( CoreModules::switchable() as $id => $def ) {
 			Ui::toggle( 'mod[' . $id . ']', CoreModules::is_on( $id ), $def['name'], $def['desc'] );
+		}
+		$addons = Modules::all();
+		if ( $addons ) {
+			echo '<hr /><h3>' . esc_html__( 'Add-on modules', 'autopotamus' ) . '</h3>';
+			echo '<p class="ap-muted">' . esc_html__( 'Modules that an add-on plugin brings. Each one is off until you switch it on.', 'autopotamus' ) . '</p>';
+			foreach ( $addons as $id => $def ) {
+				$note = isset( $def['note'] ) && is_callable( $def['note'] ) ? (string) call_user_func( $def['note'] ) : '';
+				Ui::toggle( 'addon[' . $id . ']', Modules::is_enabled( (string) $id ), (string) $def['name'], '' !== $note ? $note : (string) ( $def['desc'] ?? '' ) );
+			}
 		}
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save modules', 'autopotamus' ) . '</button></p></form>';
 	}

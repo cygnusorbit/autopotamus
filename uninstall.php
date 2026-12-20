@@ -48,6 +48,8 @@ delete_option( 'autopotamus_social_accounts' );
 delete_option( 'autopotamus_placement_tests' );
 delete_option( 'autopotamus_engine_values' );
 delete_transient( 'autopotamus_eng_stats' );
+delete_option( 'autopotamus_api' );
+delete_transient( 'autopotamus_api_once' );
 delete_option( 'autopotamus_lead_fields' );
 delete_option( 'autopotamus_segments' );
 delete_option( 'autopotamus_scratch' );

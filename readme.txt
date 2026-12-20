@@ -61,6 +61,9 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 == Changelog ==
 
 = 0.0.4 =
+* API and Webhooks: new Settings screen. Switch the API on (off by default) and make a key (shown once; only a fingerprint is stored). Other tools send it in a header, never in the address, to read the status or to add a lead (the sender must supply the consent wording). Autopotamus makes no outgoing call for this.
+* Smart Placement: runs one test at a time. Add-ons can raise that limit and react when a winner is used.
+* Settings, Modules: when an add-on plugin brings modules of its own, they are listed under "Add-on modules" with a Toggle-Slide each, off by default.
 * Settings, Modules: Toggle-Slide switches to turn Social Media, Revenue Manager, SEO Manager, Autopilot and Leads on or off. Everything is on by default. Off hides the module's screens and stops its public or scheduled work; nothing is deleted, so switching it on again restores it. Leads keeps its email send queue and unsubscribe page working while off.
 * Settings, MCP and Abilities: lists what AI agents could ask Autopotamus to do. Every action is private until you switch it on. An agent connects through the free WordPress MCP Adapter plugin (not installed by Autopotamus) and always acts as the signed-in user, so it can never do more than that user may. Medium and high risk actions wait in the Approval Queue for you. Nothing is sent anywhere by Autopotamus itself.
 * SEO Manager, Competitor Check: type up to 3 competitor page addresses (and optionally pick one of your own posts) and compare word count, headings, images, links and FAQ markup, with a list of competitor headings your post does not seem to cover. It reads only the pages you type, one request each, when you press the button.
