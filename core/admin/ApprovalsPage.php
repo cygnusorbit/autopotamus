@@ -140,18 +140,25 @@ final class ApprovalsPage {
 		Notices::show();
 		$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view switch.
 		$view = in_array( $view, array( 'drafts', 'refreshes' ), true ) ? $view : 'requests';
-		echo '<p class="ap-filters"><a href="' . esc_url( Menu::url( 'approvals' ) ) . '"' . ( 'requests' === $view ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Requests', 'autopotamus' ) . '</a> ';
-		echo '<a href="' . esc_url( self::drafts_url( '', 0, 0 ) ) . '"' . ( 'drafts' === $view ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Drafts', 'autopotamus' ) . '</a> ';
-		echo '<a href="' . esc_url( add_query_arg( 'view', 'refreshes', Menu::url( 'approvals' ) ) ) . '"' . ( 'refreshes' === $view ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Refresh proposals', 'autopotamus' ) . '</a></p>';
-		if ( 'refreshes' === $view ) {
-			self::render_refreshes();
-			return;
-		}
-		if ( 'drafts' === $view ) {
-			self::render_drafts();
-			return;
-		}
-		self::render_requests();
+		$tabs = array(
+			'requests'  => array( __( 'Requests', 'autopotamus' ), Menu::url( 'approvals' ) ),
+			'drafts'    => array( __( 'Drafts', 'autopotamus' ), self::drafts_url( '', 0, 0 ) ),
+			'refreshes' => array( __( 'Refresh proposals', 'autopotamus' ), add_query_arg( 'view', 'refreshes', Menu::url( 'approvals' ) ) ),
+		);
+		Ui::sub_tabs(
+			$tabs,
+			$view,
+			static function () use ( $view ): void {
+				if ( 'refreshes' === $view ) {
+					self::render_refreshes();
+				} elseif ( 'drafts' === $view ) {
+					self::render_drafts();
+				} else {
+					self::render_requests();
+				}
+			},
+			__( 'Approval Queue', 'autopotamus' )
+		);
 	}
 
 	/**
@@ -179,7 +186,8 @@ final class ApprovalsPage {
 			++$shown;
 			$state = Refresh::status( $p, Versions::post_hash( $post ) );
 			$edit  = get_edit_post_link( (int) $post->ID, 'raw' );
-			echo '<div class="ap-card"><h2 class="ap-subtitle">' . ( $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $post->post_title ) . '</a>' : esc_html( $post->post_title ) ) . '</h2>';
+			echo '<div class="ap-card">';
+			Ui::card_head( $post->post_title, '', 'info', (string) $edit );
 			$old_words = count( ContentScore::words( $post->post_content ) );
 			$score_a   = isset( $p['score_before'] ) && null !== $p['score_before'] ? (string) (int) $p['score_before'] : __( 'not rated', 'autopotamus' );
 			$score_b   = isset( $p['score_after'] ) && null !== $p['score_after'] ? (string) (int) $p['score_after'] : __( 'not rated', 'autopotamus' );
@@ -273,7 +281,7 @@ final class ApprovalsPage {
 			echo '<a href="' . esc_url( self::drafts_url( (string) $key, $kw, $min ) ) . '"' . ( (string) $key === $status ? ' aria-current="true"' : '' ) . '>' . esc_html( $label ) . ' (' . esc_html( (string) $count ) . ')</a> ';
 		}
 		echo '</p>';
-		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-inline">';
+		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-toolbar">';
 		echo '<input type="hidden" name="page" value="' . esc_attr( Menu::page_slug( 'approvals' ) ) . '" /><input type="hidden" name="view" value="drafts" /><input type="hidden" name="status" value="' . esc_attr( $status ) . '" />';
 		echo '<label for="ap-draft-kw">' . esc_html__( 'Keyword', 'autopotamus' ) . '</label> <select id="ap-draft-kw" name="keyword_id"><option value="0">' . esc_html__( 'All keywords', 'autopotamus' ) . '</option>';
 		foreach ( $keywords as $id => $text ) {
@@ -302,9 +310,19 @@ final class ApprovalsPage {
 		$total = count( $rows );
 		$rows  = array_slice( $rows, ( $page - 1 ) * self::PER_PAGE, self::PER_PAGE );
 
-		echo '<div class="ap-card"><table class="ap-table"><thead><tr>';
-		foreach ( array( __( 'Draft', 'autopotamus' ), __( 'Keyword', 'autopotamus' ), __( 'Words', 'autopotamus' ), __( 'Content Score', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Decision', 'autopotamus' ) ) as $head ) {
-			echo '<th scope="col">' . esc_html( $head ) . '</th>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Drafts', 'autopotamus' ), number_format_i18n( $total ) );
+		echo '<table class="ap-table"><thead><tr>';
+		$heads = array(
+			__( 'Draft', 'autopotamus' )         => false,
+			__( 'Keyword', 'autopotamus' )       => false,
+			__( 'Words', 'autopotamus' )         => true,
+			__( 'Content Score', 'autopotamus' ) => false,
+			__( 'Status', 'autopotamus' )        => false,
+			__( 'Decision', 'autopotamus' )      => false,
+		);
+		foreach ( $heads as $head => $is_number ) {
+			echo '<th scope="col"' . ( $is_number ? ' class="ap-num"' : '' ) . '>' . esc_html( $head ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $rows as $post ) {
@@ -314,7 +332,7 @@ final class ApprovalsPage {
 			$title = '' !== $post->post_title ? $post->post_title : __( '(no title)', 'autopotamus' );
 			echo '<tr><td>' . ( '' !== $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) ) . wp_kses_post( Images::credit_html( (int) $post->ID ) ) . '</td>';
 			echo '<td>' . esc_html( (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true ) ) . '</td>';
-			echo '<td>' . esc_html( (string) $score['words'] ) . '</td><td>';
+			echo '<td class="ap-num">' . esc_html( number_format_i18n( (int) $score['words'] ) ) . '</td><td class="ap-nowrap">';
 			if ( $score['rated'] ) {
 				echo '<details><summary><span class="ap-badge ' . ( $score['good'] ? 'ap-badge--ok' : 'ap-badge--bad' ) . '">' . esc_html( (string) $score['score'] ) . '</span> ' . esc_html__( 'estimate', 'autopotamus' ) . '</summary><ul>';
 				foreach ( $score['checks'] as $c ) {
@@ -331,7 +349,7 @@ final class ApprovalsPage {
 			} else {
 				echo esc_html__( 'Not rated', 'autopotamus' );
 			}
-			echo '</td><td>' . esc_html( $labels[ $state ] ) . '</td><td>';
+			echo '</td><td class="ap-nowrap">' . esc_html( $labels[ $state ] ) . '</td><td>';
 			if ( ( 'review' === $state || 'edited' === $state ) && Images::ready() && ! has_post_thumbnail( $post->ID ) ) {
 				self::draft_button( 'fetch_image', __( 'Add image', 'autopotamus' ), (int) $post->ID, false, $status, $kw, $min );
 			}
@@ -392,7 +410,9 @@ final class ApprovalsPage {
 			return;
 		}
 		$abilities = Abilities::all();
-		echo '<div class="ap-card"><table class="ap-table"><thead><tr>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Requests', 'autopotamus' ), number_format_i18n( Approvals::total( $status ) ) );
+		echo '<table class="ap-table"><thead><tr>';
 		foreach ( array( __( 'Time', 'autopotamus' ), __( 'Request', 'autopotamus' ), __( 'From', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Change', 'autopotamus' ), __( 'Decision', 'autopotamus' ) ) as $head ) {
 			echo '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
@@ -400,10 +420,10 @@ final class ApprovalsPage {
 		foreach ( $rows as $row ) {
 			$user  = (int) $row['user_id'] ? get_userdata( (int) $row['user_id'] ) : false;
 			$label = isset( $abilities[ $row['ability'] ] ) ? $abilities[ $row['ability'] ]['label'] : $row['ability'];
-			echo '<tr><td>' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) ) . '</td>';
+			echo '<tr><td class="ap-nowrap">' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) ) . '</td>';
 			echo '<td>' . esc_html( $label ) . ' (#' . esc_html( $row['id'] ) . ')</td>';
 			echo '<td>' . esc_html( $row['source'] ) . ( $user ? ', ' . esc_html( $user->display_name ) : '' ) . '</td>';
-			echo '<td>' . esc_html( $labels[ $row['status'] ] ?? $row['status'] ) . '</td><td>';
+			echo '<td>' . esc_html( $labels[ $row['status'] ] ?? $row['status'] ) . '</td><td class="ap-change">';
 			if ( '' !== $row['preview_before'] || '' !== $row['preview_after'] ) {
 				echo esc_html__( 'Now:', 'autopotamus' ) . ' <code>' . esc_html( $row['preview_before'] ) . '</code><br />' . esc_html__( 'After:', 'autopotamus' ) . ' <code>' . esc_html( $row['preview_after'] ) . '</code>';
 			}

@@ -143,6 +143,7 @@ final class ConnectionsPage {
 
 		$providers = Registry::all();
 		echo '<form method="post" action="options.php" class="ap-card">';
+		Ui::card_head( __( 'Connections', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
 		echo '<p><label for="ap-default-provider">' . esc_html__( 'Default provider', 'autopotamus' ) . '</label><br />';
 		echo '<select id="ap-default-provider" name="' . esc_attr( Settings::OPTION ) . '[default_provider]"><option value="">' . esc_html__( 'None', 'autopotamus' ) . '</option>';
@@ -184,14 +185,19 @@ final class ConnectionsPage {
 				'unreadable' => __( 'A key is stored but cannot be read (the encryption key changed). Enter it again.', 'autopotamus' ),
 			);
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-			echo '<h2 class="ap-subtitle">' . esc_html( $provider->name() ) . '</h2>';
-			echo '<p class="ap-muted">' . esc_html( $words[ $state ] ) . '</p>';
+			Ui::card_head( $provider->name(), 'ok' === $state ? __( 'Key saved', 'autopotamus' ) : ( 'missing' === $state ? __( 'No key saved', 'autopotamus' ) : __( 'Needs attention', 'autopotamus' ) ), 'ok' === $state ? 'ok' : ( 'missing' === $state ? 'warn' : 'bad' ) );
+			if ( 'unreadable' === $state ) {
+				echo '<p class="ap-muted">' . esc_html( $words[ $state ] ) . '</p>';
+			}
 			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="provider" value="' . esc_attr( $id ) . '" />';
 			wp_nonce_field( self::ACTION );
 			echo '<p><label for="ap-key-' . esc_attr( $id ) . '">' . esc_html__( 'API key', 'autopotamus' ) . '</label><br />';
 			echo '<input type="password" class="regular-text" id="ap-key-' . esc_attr( $id ) . '" name="key" value="" autocomplete="new-password" spellcheck="false" /></p>';
 			/* translators: %s: provider name. */
 			echo '<p class="ap-muted">' . esc_html( sprintf( __( 'Test connection sends your key to %s, from this site, once.', 'autopotamus' ), $provider->name() ) ) . '</p>';
+			if ( '' !== Registry::key_url( $id ) ) {
+				echo '<p><a href="' . esc_url( Registry::key_url( $id ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Get an API key (opens the provider\'s page)', 'autopotamus' ) . '</a></p>';
+			}
 			echo '<p><button type="submit" class="button button-primary" name="op" value="save">' . esc_html__( 'Save key', 'autopotamus' ) . '</button> ';
 			if ( 'missing' !== $state ) {
 				echo '<button type="submit" class="button" name="op" value="test">' . esc_html__( 'Test connection', 'autopotamus' ) . '</button> ';
@@ -212,12 +218,17 @@ final class ConnectionsPage {
 			'unreadable' => __( 'A key is stored but cannot be read (the encryption key changed). Enter it again.', 'autopotamus' ),
 		);
 		foreach ( ImageSources::all() as $id => $source ) {
+			if ( ! empty( $source['uses_provider'] ) ) {
+				continue;
+			}
 			$id    = (string) $id;
 			$name  = (string) ( $source['name'] ?? $id );
 			$state = Secrets::status( ImageSources::secret_id( $id ) );
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-			echo '<h2 class="ap-subtitle">' . esc_html( $name ) . ' ' . esc_html__( '(images)', 'autopotamus' ) . '</h2>';
-			echo '<p class="ap-muted">' . esc_html( $words[ $state ] ) . '</p>';
+			Ui::card_head( $name . ' ' . __( '(images)', 'autopotamus' ), 'ok' === $state ? __( 'Key saved', 'autopotamus' ) : ( 'missing' === $state ? __( 'No key saved', 'autopotamus' ) : __( 'Needs attention', 'autopotamus' ) ), 'ok' === $state ? 'ok' : ( 'missing' === $state ? 'warn' : 'bad' ) );
+			if ( 'unreadable' === $state ) {
+				echo '<p class="ap-muted">' . esc_html( $words[ $state ] ) . '</p>';
+			}
 			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_IMAGE ) . '" /><input type="hidden" name="source" value="' . esc_attr( $id ) . '" />';
 			wp_nonce_field( self::ACTION_IMAGE );
 			echo '<p><label for="ap-imgkey-' . esc_attr( $id ) . '">' . esc_html__( 'API key', 'autopotamus' ) . '</label><br />';

@@ -86,14 +86,12 @@ final class ContentHealthPage {
 		}
 		echo '</div></div>';
 
-		echo '<p>';
-		$links = array( '' => __( 'All', 'autopotamus' ) ) + $labels;
-		$out   = array();
-		foreach ( $links as $key => $label ) {
-			$url   = '' === $key ? Menu::url( 'content_health' ) : add_query_arg( 'flag', $key, Menu::url( 'content_health' ) );
-			$out[] = $key === $filter ? '<strong>' . esc_html( $label ) . '</strong>' : '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+		echo '<p class="ap-filters">';
+		foreach ( array( '' => __( 'All', 'autopotamus' ) ) + $labels as $key => $label ) {
+			$url = '' === $key ? Menu::url( 'content_health' ) : add_query_arg( 'flag', $key, Menu::url( 'content_health' ) );
+			echo '<a href="' . esc_url( $url ) . '"' . ( (string) $key === $filter ? ' aria-current="true"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
-		echo wp_kses_post( implode( ' | ', $out ) ) . '</p>';
+		echo '</p>';
 
 		$shown = array_values(
 			array_filter(
@@ -104,6 +102,7 @@ final class ContentHealthPage {
 			)
 		);
 		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Published posts', 'autopotamus' ), number_format_i18n( count( $shown ) ) );
 		if ( ! $shown ) {
 			echo '<p class="ap-muted">' . esc_html( $rows ? __( 'No post has this flag.', 'autopotamus' ) : __( 'No published posts yet.', 'autopotamus' ) ) . '</p></div>';
 		} else {
@@ -124,11 +123,11 @@ final class ContentHealthPage {
 					echo '<td><span class="ap-badge ' . esc_attr( $class ) . '">' . esc_html( (string) $row['score'] ) . '</span></td>';
 				}
 				echo '<td>' . esc_html( wp_date( 'Y-m-d', (int) $row['modified'] ) ) . '</td>';
-				$names = array();
+				echo '<td>';
 				foreach ( $row['flags'] as $flag ) {
-					$names[] = $labels[ $flag ] ?? $flag;
+					echo '<span class="ap-badge ' . esc_attr( 'low' === $flag ? 'ap-badge--bad' : 'ap-badge--warn' ) . '">' . esc_html( $labels[ $flag ] ?? $flag ) . '</span> ';
 				}
-				echo '<td>' . esc_html( $names ? implode( ', ', $names ) : '-' ) . '</td>';
+				echo esc_html( $row['flags'] ? '' : '-' ) . '</td>';
 				echo '<td>' . esc_html( $row['fixes'] ? implode( '; ', $row['fixes'] ) : '-' ) . '</td>';
 				echo '<td>';
 				if ( 'ready' === $row['proposal'] ) {
@@ -151,11 +150,12 @@ final class ContentHealthPage {
 		}
 
 		echo '<form method="post" action="options.php" class="ap-card">';
+		Ui::card_head( __( 'Limits', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
-		echo '<p><label for="ap-health-low">' . esc_html__( 'Flag a post as Low score when its score is under', 'autopotamus' ) . '</label><br />';
+		echo '<div class="ap-limit-fields"><p class="ap-limit-field"><label for="ap-health-low">' . esc_html__( 'Flag a post as Low score when its score is under', 'autopotamus' ) . '</label>';
 		echo '<input type="number" min="1" max="100" class="small-text" id="ap-health-low" name="' . esc_attr( Settings::OPTION ) . '[health_low_score]" value="' . esc_attr( (string) $limits['low_score'] ) . '" /></p>';
-		echo '<p><label for="ap-health-stale">' . esc_html__( 'Flag a post as Stale when it was not updated for this many months', 'autopotamus' ) . '</label><br />';
-		echo '<input type="number" min="1" max="120" class="small-text" id="ap-health-stale" name="' . esc_attr( Settings::OPTION ) . '[health_stale_months]" value="' . esc_attr( (string) $limits['stale_months'] ) . '" /></p>';
+		echo '<p class="ap-limit-field"><label for="ap-health-stale">' . esc_html__( 'Flag a post as Stale when it was not updated for this many months', 'autopotamus' ) . '</label>';
+		echo '<input type="number" min="1" max="120" class="small-text" id="ap-health-stale" name="' . esc_attr( Settings::OPTION ) . '[health_stale_months]" value="' . esc_attr( (string) $limits['stale_months'] ) . '" /></p></div>';
 		echo '<p class="ap-muted">' . esc_html__( 'Thin uses the minimum words in your Site Profile (Setup Wizard, Content rules).', 'autopotamus' ) . '</p>';
 		submit_button();
 		echo '</form>';

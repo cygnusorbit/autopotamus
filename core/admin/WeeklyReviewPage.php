@@ -64,9 +64,10 @@ final class WeeklyReviewPage {
 		}
 		echo '</div></div>';
 
-		DashboardPage::needs_you( Dashboard::snapshot() );
+		DashboardPage::needs_you( Dashboard::snapshot(), true );
 
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Fixing now', 'autopotamus' ) . '</h2><div class="ap-card">';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Fixing now', 'autopotamus' ) );
 		if ( Settings::get( 'autopilot_on' ) ) {
 			$next = wp_next_scheduled( Autopilot::HOOK );
 			/* translators: 1: next run time, 2: requests this week, 3: weekly limit. */
@@ -77,7 +78,8 @@ final class WeeklyReviewPage {
 
 		self::email_card();
 
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Already fixed', 'autopotamus' ) . '</h2><div class="ap-card">';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Already fixed', 'autopotamus' ) );
 		$rows = WeeklyReview::changes( 20, $now );
 		if ( ! $rows ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No changes in the last 7 days.', 'autopotamus' ) . '</p></div>';
@@ -90,7 +92,7 @@ final class WeeklyReviewPage {
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $rows as $row ) {
-			echo '<tr><td>' . esc_html( get_date_from_gmt( (string) $row['created_at'], 'Y-m-d H:i' ) ) . '</td><td>' . esc_html( (string) $row['summary'] ) . '</td><td>';
+			echo '<tr><td class="ap-nowrap">' . esc_html( get_date_from_gmt( (string) $row['created_at'], 'Y-m-d H:i' ) ) . '</td><td>' . esc_html( (string) $row['summary'] ) . '</td><td>';
 			$version = $versions[ (int) $row['id'] ] ?? null;
 			if ( $version && 'applied' === $version['status'] ) {
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -118,8 +120,8 @@ final class WeeklyReviewPage {
 		$state = WeeklyEmail::state();
 		$to    = WeeklyEmail::recipient();
 
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Weekly email', 'autopotamus' ) . '</h2>';
 		echo '<form method="post" action="options.php" class="ap-card">';
+		Ui::card_head( __( 'Weekly email', 'autopotamus' ), $on ? __( 'On', 'autopotamus' ) : __( 'Off', 'autopotamus' ), $on ? 'ok' : 'info' );
 		settings_fields( Settings::GROUP );
 		Ui::toggle( $name . '[weekly_email_on]', $on, __( 'Email the Weekly Review', 'autopotamus' ), __( 'Off by default. Sends a plain-text copy of this screen once a week through this site\'s own WordPress mail. Nothing is sent to any other service, and a week with nothing to report is skipped.', 'autopotamus' ) );
 		echo '<p><label for="ap-weekly-email-to">' . esc_html__( 'Send to', 'autopotamus' ) . '</label><br />';

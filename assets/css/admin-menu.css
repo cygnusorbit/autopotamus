@@ -1,0 +1,7 @@
+/**
+ * Hidden rows in the Autopotamus submenu. Each module's screens stay registered as submenu rows (so WordPress keeps the menu open and the page
+ * title right) but are reached from the module's left column, so the row is not shown. Loaded on every admin page because WordPress prints the menu there. No colours.
+ */
+#adminmenu .wp-submenu li.ap-menu-hidden {
+	display: none;
+}

@@ -20,6 +20,7 @@ final class SettingsPage {
 	public static function render(): void {
 		settings_errors();
 		echo '<form method="post" action="options.php" class="ap-card">';
+		Ui::card_head( __( 'Settings', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
 		Ui::toggle(
 			Settings::OPTION . '[delete_data]',
@@ -33,8 +34,6 @@ final class SettingsPage {
 			__( 'Pause all AI', 'autopotamus' ),
 			__( 'While on, abilities that use AI do not run.', 'autopotamus' )
 		);
-		echo '<p><label for="ap-keyword-limit">' . esc_html__( 'Keyword limit', 'autopotamus' ) . '</label><br /><input type="number" min="1" step="1" class="small-text" id="ap-keyword-limit" name="' . esc_attr( Settings::OPTION . '[keyword_limit]' ) . '" value="' . esc_attr( (string) Settings::get( 'keyword_limit' ) ) . '" /></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'Most active keywords. Leave empty for no limit.', 'autopotamus' ) . '</p>';
 		submit_button();
 		echo '</form>';
 	}

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class Runs {
 
 	public const CRON     = 'autopotamus_prune_runs';
-	public const SOURCES  = array( 'admin', 'rest', 'mcp', 'cron' );
+	public const SOURCES  = array( 'admin', 'rest', 'mcp', 'cron', 'bulk' );
 	public const STATUSES = array( 'ok', 'error', 'denied', 'pending_approval' );
 
 	/**
@@ -90,6 +90,75 @@ final class Runs {
 	public static function cost_since( string $since ): int {
 		global $wpdb;
 		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COALESCE(SUM(cost_micro),0) FROM %i WHERE created_at >= %s', Db::table( 'runs' ), $since ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, budget check.
+	}
+
+	/**
+	 * Sum of recorded cost (micro-dollars) of one action for rows created at or after a time.
+	 *
+	 * @param string $since   UTC datetime, Y-m-d H:i:s.
+	 * @param string $ability Action id.
+	 */
+	public static function cost_since_ability( string $since, string $ability ): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COALESCE(SUM(cost_micro),0) FROM %i WHERE created_at >= %s AND ability = %s', Db::table( 'runs' ), $since, $ability ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, module cap check.
+	}
+
+	/**
+	 * AI calls (rows with a provider) grouped by provider since a time: calls, tokens and cost.
+	 *
+	 * @param string $since UTC datetime, Y-m-d H:i:s.
+	 * @return array<int,array<string,string>> Rows with provider, calls, tokens_in, tokens_out, cost.
+	 */
+	public static function usage_by_provider( string $since ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT provider, COUNT(*) AS calls, COALESCE(SUM(tokens_in),0) AS tokens_in, COALESCE(SUM(tokens_out),0) AS tokens_out, COALESCE(SUM(cost_micro),0) AS cost FROM %i WHERE created_at >= %s AND provider <> '' GROUP BY provider ORDER BY cost DESC", Db::table( 'runs' ), $since ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, usage report.
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * AI calls (rows with a provider) grouped by action since a time: calls, tokens and cost.
+	 *
+	 * @param string $since UTC datetime, Y-m-d H:i:s.
+	 * @return array<int,array<string,string>> Rows with ability, calls, tokens_in, tokens_out, cost.
+	 */
+	public static function usage_by_ability( string $since ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ability, COUNT(*) AS calls, COALESCE(SUM(tokens_in),0) AS tokens_in, COALESCE(SUM(tokens_out),0) AS tokens_out, COALESCE(SUM(cost_micro),0) AS cost FROM %i WHERE created_at >= %s AND provider <> '' GROUP BY ability ORDER BY cost DESC", Db::table( 'runs' ), $since ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, usage report.
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * The latest AI calls (rows with a provider), newest first.
+	 *
+	 * @param int $limit Most rows.
+	 * @return array<int,array<string,string>>
+	 */
+	public static function ai_recent( int $limit ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE provider <> '' ORDER BY id DESC LIMIT %d", Db::table( 'runs' ), max( 1, $limit ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, usage report.
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * One page of writing runs (AI Writer and Refresh), newest first.
+	 *
+	 * @param int $page     Page number from 1.
+	 * @param int $per_page Rows per page.
+	 * @return array<int,array<string,string>>
+	 */
+	public static function page_writing( int $page, int $per_page ): array {
+		global $wpdb;
+		$offset = max( 0, ( max( 1, $page ) - 1 ) * $per_page );
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ability IN ('generate_article','refresh_propose') ORDER BY id DESC LIMIT %d OFFSET %d", Db::table( 'runs' ), $per_page, $offset ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Number of writing runs (AI Writer and Refresh).
+	 */
+	public static function total_writing(): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ability IN ('generate_article','refresh_propose')", Db::table( 'runs' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
 	}
 
 	/**

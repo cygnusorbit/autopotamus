@@ -1,0 +1,93 @@
+<?php
+/**
+ * Keyword Vault: every saved keyword with a search box, an intent filter and an Active or Archived filter. Actions use the forms of KeywordsPage.
+ *
+ * @package Autopotamus
+ */
+
+namespace Autopotamus\Core\Admin;
+
+use Autopotamus\Core\Keywords;
+
+defined( 'ABSPATH' ) || exit;
+
+final class KeywordVaultPage {
+
+	private const PER_PAGE = 50;
+
+	/**
+	 * Render the screen.
+	 */
+	public static function render(): void {
+		Notices::show();
+		$status = isset( $_GET['status'] ) && 'archived' === sanitize_key( wp_unslash( $_GET['status'] ) ) ? 'archived' : 'active'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
+		$intent = isset( $_GET['intent'] ) ? sanitize_key( wp_unslash( $_GET['intent'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
+		$intent = isset( Keywords::intents()[ $intent ] ) ? $intent : '';
+		$search = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 120 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
+		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only paging.
+		$base   = Menu::url( 'seo_vault' );
+
+		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-card">';
+		Ui::card_head( __( 'Find keywords', 'autopotamus' ) );
+		echo '<input type="hidden" name="page" value="' . esc_attr( Menu::page_slug( 'seo_vault' ) ) . '" />';
+		echo '<p><label for="ap-vault-q">' . esc_html__( 'Search', 'autopotamus' ) . '</label><br /><input type="search" class="regular-text" maxlength="120" id="ap-vault-q" name="q" value="' . esc_attr( $search ) . '" /></p>';
+		echo '<p><label for="ap-vault-intent">' . esc_html__( 'Intent', 'autopotamus' ) . '</label><br /><select id="ap-vault-intent" name="intent"><option value="">' . esc_html__( 'Any intent', 'autopotamus' ) . '</option>';
+		foreach ( Keywords::intents() as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $intent, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p><label for="ap-vault-status">' . esc_html__( 'Status', 'autopotamus' ) . '</label><br /><select id="ap-vault-status" name="status">';
+		echo '<option value="active"' . selected( $status, 'active', false ) . '>' . esc_html__( 'Active', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'active' ) ) . ')</option>';
+		echo '<option value="archived"' . selected( $status, 'archived', false ) . '>' . esc_html__( 'Archived', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'archived' ) ) . ')</option>';
+		echo '</select></p><p><button type="submit" class="button">' . esc_html__( 'Show keywords', 'autopotamus' ) . '</button></p></form>';
+
+		$total = Keywords::count( $status, $intent, $search );
+		$rows  = Keywords::query( $status, $intent, $search, $page, self::PER_PAGE );
+		if ( ! $rows ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No keywords match.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'keywords' ) ) . '">' . esc_html__( 'Add keywords in Keyword Research', 'autopotamus' ) . '</a></p>';
+			return;
+		}
+		echo '<div class="ap-card">';
+		Ui::card_head( 'active' === $status ? __( 'Active', 'autopotamus' ) : __( 'Archived', 'autopotamus' ), number_format_i18n( $total ) );
+		echo '<table class="ap-table"><thead><tr>';
+		foreach ( array( __( 'Keyword', 'autopotamus' ), __( 'Intent', 'autopotamus' ), __( 'Action', 'autopotamus' ) ) as $head ) {
+			echo '<th scope="col">' . esc_html( $head ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			echo '<tr><td>' . esc_html( $row['keyword'] ) . '</td><td>';
+			KeywordsPage::form_open( 'ap-inline', 'seo_vault' );
+			echo '<input type="hidden" name="id" value="' . esc_attr( $row['id'] ) . '" />';
+			KeywordsPage::intent_select( 'intent', $row['intent'], 'ap-kw-intent-' . $row['id'] );
+			echo ' <button type="submit" class="button" name="op" value="intent">' . esc_html__( 'Save', 'autopotamus' ) . '</button></form></td><td>';
+			KeywordsPage::form_open( 'ap-inline', 'seo_vault' );
+			echo '<input type="hidden" name="id" value="' . esc_attr( $row['id'] ) . '" />';
+			echo '<button type="submit" class="button" name="op" value="' . esc_attr( 'active' === $status ? 'archive' : 'restore' ) . '">' . esc_html( 'active' === $status ? __( 'Archive', 'autopotamus' ) : __( 'Restore', 'autopotamus' ) ) . '</button></form>';
+			echo '</td></tr>';
+		}
+		echo '</tbody></table></div>';
+
+		$links = paginate_links(
+			array(
+				'base'      => add_query_arg(
+					array(
+						'status' => $status,
+						'intent' => $intent,
+						'q'      => $search,
+						'paged'  => '%#%',
+					),
+					$base
+				),
+				'format'    => '',
+				'current'   => $page,
+				'total'     => (int) ceil( $total / self::PER_PAGE ),
+				'type'      => 'plain',
+				'prev_text' => '&laquo;',
+				'next_text' => '&raquo;',
+			)
+		);
+		if ( $links ) {
+			echo '<p class="ap-pagination">' . wp_kses_post( $links ) . '</p>';
+		}
+	}
+}

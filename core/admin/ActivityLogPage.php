@@ -150,7 +150,9 @@ final class ActivityLogPage {
 			'denied'           => __( 'Denied', 'autopotamus' ),
 			'pending_approval' => __( 'Waiting for approval', 'autopotamus' ),
 		);
-		echo '<div class="ap-card"><table class="ap-table"><thead><tr>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Recent activity', 'autopotamus' ), number_format_i18n( $total ) );
+		echo '<table class="ap-table"><thead><tr>';
 		foreach ( array( __( 'Time', 'autopotamus' ), __( 'Ability', 'autopotamus' ), __( 'Source', 'autopotamus' ), __( 'User', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Details', 'autopotamus' ), __( 'Undo', 'autopotamus' ) ) as $head ) {
 			echo '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
@@ -158,10 +160,16 @@ final class ActivityLogPage {
 		foreach ( $rows as $row ) {
 			$user    = (int) $row['user_id'] ? get_userdata( (int) $row['user_id'] ) : false;
 			$details = '' !== $row['error'] ? $row['error'] : $row['summary'];
-			echo '<tr><td>' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) ) . '</td>';
+			echo '<tr><td class="ap-nowrap">' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) ) . '</td>';
 			echo '<td>' . esc_html( $row['ability'] ) . '</td><td>' . esc_html( $row['source'] ) . '</td>';
 			echo '<td>' . esc_html( $user ? $user->display_name : __( 'System', 'autopotamus' ) ) . '</td>';
-			echo '<td>' . esc_html( $labels[ $row['status'] ] ?? $row['status'] ) . '</td>';
+			$looks = array(
+				'ok'               => 'ap-badge--ok',
+				'error'            => 'ap-badge--bad',
+				'denied'           => 'ap-badge--bad',
+				'pending_approval' => 'ap-badge--warn',
+			);
+			echo '<td class="ap-nowrap"><span class="ap-badge ' . esc_attr( $looks[ $row['status'] ] ?? 'ap-badge--info' ) . '">' . esc_html( $labels[ $row['status'] ] ?? $row['status'] ) . '</span></td>';
 			echo '<td>' . esc_html( $details ) . '</td><td>';
 			$version = $versions[ (int) $row['id'] ] ?? null;
 			if ( $version && 'applied' === $version['status'] ) {

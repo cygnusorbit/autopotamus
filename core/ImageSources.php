@@ -24,6 +24,10 @@ final class ImageSources {
 				'name' => 'Pixabay',
 				'test' => array( self::class, 'test_pixabay' ),
 			),
+			'ai_openai' => array(
+				'name'          => __( 'AI-generated (OpenAI)', 'autopotamus' ),
+				'uses_provider' => 'openai',
+			),
 		);
 		$custom = apply_filters( 'autopotamus_image_sources', $all );
 		return is_array( $custom ) ? $custom : $all;
@@ -36,6 +40,48 @@ final class ImageSources {
 	 */
 	public static function secret_id( string $id ): string {
 		return 'image_' . $id;
+	}
+
+	/**
+	 * Turn an OpenAI image reply into picture bytes. Pure, so it can be tested without a network. GPT image models return the picture as base64.
+	 *
+	 * @param int    $code HTTP status.
+	 * @param string $body Reply body.
+	 * @return array{ok:bool,message:string,data:string,ext:string}
+	 */
+	public static function interpret_ai_image( int $code, string $body ): array {
+		$fail = static function ( string $message ): array {
+			return array( 'ok' => false, 'message' => $message, 'data' => '', 'ext' => '' );
+		};
+		if ( in_array( $code, array( 401, 403 ), true ) ) {
+			return $fail( __( 'OpenAI did not accept the key for images.', 'autopotamus' ) );
+		}
+		if ( 429 === $code ) {
+			return $fail( __( 'OpenAI says too many requests were sent or the limit is reached. Try again later.', 'autopotamus' ) );
+		}
+		if ( 200 !== $code ) {
+			/* translators: %d: HTTP status number. */
+			return $fail( sprintf( __( 'OpenAI answered the image request with HTTP %d. Check the image model name.', 'autopotamus' ), $code ) );
+		}
+		$json = json_decode( $body, true );
+		$b64  = is_array( $json ) && isset( $json['data'][0]['b64_json'] ) && is_string( $json['data'][0]['b64_json'] ) ? $json['data'][0]['b64_json'] : '';
+		if ( '' === $b64 ) {
+			return $fail( __( 'OpenAI sent no picture. Use a GPT image model: other models answer with a web address, which Autopotamus does not fetch.', 'autopotamus' ) );
+		}
+		$data = base64_decode( $b64, true );
+		if ( false === $data || strlen( $data ) < 100 || strlen( $data ) > 15 * 1024 * 1024 ) {
+			return $fail( __( 'The picture from OpenAI could not be read.', 'autopotamus' ) );
+		}
+		$info = getimagesizefromstring( $data );
+		$map  = array(
+			IMAGETYPE_PNG  => 'png',
+			IMAGETYPE_JPEG => 'jpg',
+			IMAGETYPE_WEBP => 'webp',
+		);
+		if ( ! is_array( $info ) || ! isset( $map[ $info[2] ] ) ) {
+			return $fail( __( 'The picture from OpenAI is not a PNG, JPEG or WebP file.', 'autopotamus' ) );
+		}
+		return array( 'ok' => true, 'message' => '', 'data' => $data, 'ext' => $map[ $info[2] ] );
 	}
 
 	/**

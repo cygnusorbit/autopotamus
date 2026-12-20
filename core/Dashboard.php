@@ -42,15 +42,16 @@ final class Dashboard {
 	 * @param int   $width  Chart width.
 	 * @param int   $height Chart height.
 	 * @param int   $gap    Space between bars.
+	 * @param int   $scale_max Value that fills the full height; null uses the largest value.
 	 * @return array<int,array{x:int,y:int,w:int,h:int}>
 	 */
-	public static function bars( array $values, int $width, int $height, int $gap = 4 ): array {
+	public static function bars( array $values, int $width, int $height, int $gap = 4, ?int $scale_max = null ): array {
 		$values = array_values( $values );
 		$count  = count( $values );
 		if ( $count < 1 ) {
 			return array();
 		}
-		$max = max( $values );
+		$max = null !== $scale_max ? max( $scale_max, max( $values ) ) : max( $values );
 		$bw  = max( 1, (int) floor( ( $width - $gap * ( $count - 1 ) ) / $count ) );
 		$out = array();
 		foreach ( $values as $i => $value ) {
@@ -64,6 +65,30 @@ final class Dashboard {
 				'w' => $bw,
 				'h' => $h,
 			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Round axis values for a chart: 0 and steps of 1, 2 or 5 times a power of ten, up to the first one that covers $max.
+	 *
+	 * @param int $max       Largest value.
+	 * @param int $intervals Wanted number of steps (the real number can differ).
+	 * @return int[] Ascending, starts at 0.
+	 */
+	public static function ticks( int $max, int $intervals = 3 ): array {
+		if ( $max < 1 ) {
+			return array( 0 );
+		}
+		$raw  = (int) ceil( $max / max( 1, $intervals ) );
+		$mag  = 10 ** (int) floor( log10( $raw ) );
+		$norm = $raw / $mag;
+		$step = (int) ( ( $norm <= 1 ? 1 : ( $norm <= 2 ? 2 : ( $norm <= 5 ? 5 : 10 ) ) ) * $mag );
+		$out  = array( 0 );
+		$tick = 0;
+		while ( $tick < $max ) {
+			$tick += $step;
+			$out[] = $tick;
 		}
 		return $out;
 	}

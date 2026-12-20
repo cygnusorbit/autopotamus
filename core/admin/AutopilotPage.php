@@ -57,13 +57,16 @@ final class AutopilotPage {
 			array( __( 'Requests in the last 7 days', 'autopotamus' ), sprintf( __( '%1$d of %2$d', 'autopotamus' ), Autopilot::used_this_week( time() ), $limit ) ),
 			array( __( 'Last run', 'autopotamus' ), ! empty( $state['time'] ) ? wp_date( 'Y-m-d H:i', (int) $state['time'] ) . ': ' . (string) ( $state['message'] ?? '' ) : __( 'Never', 'autopotamus' ) ),
 		);
-		echo '<div class="ap-card"><table class="ap-table"><tbody>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Status', 'autopotamus' ), $on ? __( 'On', 'autopotamus' ) : __( 'Off', 'autopotamus' ), $on ? 'ok' : 'info' );
+		echo '<table class="ap-table"><tbody>';
 		foreach ( $rows as $row ) {
 			echo '<tr><th scope="row">' . esc_html( $row[0] ) . '</th><td>' . esc_html( (string) $row[1] ) . '</td></tr>';
 		}
 		echo '</tbody></table></div>';
 
 		echo '<form method="post" action="options.php" class="ap-card">';
+		Ui::card_head( __( 'Settings', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
 		Ui::toggle( Settings::OPTION . '[autopilot_on]', $on, __( 'Switch Autopilot on', 'autopotamus' ), __( 'Off by default. It uses the account that switches it on, and that account must keep administrator rights.', 'autopotamus' ) );
 		Ui::toggle( Settings::OPTION . '[autopilot_balanced]', $bal, __( 'Balanced: write drafts without asking first', 'autopotamus' ), __( 'Off by default (Careful). When on, the daily run writes the draft and spends AI budget straight away. It still never publishes, approves or rejects. Unattended AI content can fall under Google\'s spam policy on scaled content, so review every draft.', 'autopotamus' ) );
@@ -80,6 +83,7 @@ final class AutopilotPage {
 		echo '</form>';
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+		Ui::card_head( __( 'Run once now', 'autopotamus' ) );
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
 		wp_nonce_field( self::ACTION );
 		echo '<p class="ap-muted">' . esc_html__( 'Runs the same checks now and, if they pass, adds one request to the Approval Queue. It does not skip the weekly limit.', 'autopotamus' ) . '</p>';

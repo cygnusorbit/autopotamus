@@ -239,6 +239,7 @@ final class WizardPage {
 			echo '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '" />';
 		}
 		echo '<div class="ap-card">';
+		Ui::card_head( (string) $steps[ $id ]['title'] );
 		if ( 'environment' === $id ) {
 			$rows = StatusPage::checks();
 			$bad  = 0;

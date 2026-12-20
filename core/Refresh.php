@@ -174,7 +174,8 @@ final class Refresh {
 					'body'    => $post->post_content,
 				)
 			),
-			min( $cap, max( 400, (int) ceil( $max * $ratio ) + 200 ) )
+			min( $cap, max( 400, (int) ceil( $max * $ratio ) + 200 ) ),
+			'content'
 		);
 		if ( is_wp_error( $reply ) ) {
 			return $reply;

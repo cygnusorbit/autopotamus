@@ -16,14 +16,80 @@ defined( 'ABSPATH' ) || exit;
 final class Generator {
 
 	/**
-	 * Send one prompt to the default provider.
+	 * Modules that call AI, with the actions that belong to each (used for the provider choice and the per-module cap).
+	 *
+	 * @return array<string,array{title:string,abilities:string[]}>
+	 */
+	public static function modules(): array {
+		$all = array(
+			'content' => array(
+				'title'     => __( 'Content Generation', 'autopotamus' ),
+				'abilities' => array( 'generate_article', 'refresh_propose', 'fetch_image' ),
+			),
+			'seo'     => array(
+				'title'     => __( 'SEO Manager', 'autopotamus' ),
+				'abilities' => array( 'keyword_suggest' ),
+			),
+		);
+		$custom = apply_filters( 'autopotamus_ai_modules', $all );
+		return is_array( $custom ) ? $custom : $all;
+	}
+
+	/**
+	 * Can this provider be used right now: it exists, its key can be read, and its model and both prices are set.
+	 *
+	 * @param string $id Provider id.
+	 */
+	public static function usable( string $id ): bool {
+		if ( '' === $id || ! Registry::get( $id ) || null === Secrets::get( ConnectionsPage::secret_id( $id ) ) ) {
+			return false;
+		}
+		$cfg = Settings::provider_cfg( $id );
+		return '' !== $cfg['model'] && '' !== $cfg['price_in'] && '' !== $cfg['price_out'];
+	}
+
+	/**
+	 * The provider a module uses: the one chosen for it when that one is usable, otherwise the default provider.
+	 *
+	 * @param string $module Module id, or an empty string for the default.
+	 */
+	public static function provider_for( string $module ): string {
+		$map  = Settings::get( 'module_provider' );
+		$pick = is_array( $map ) && '' !== $module && isset( $map[ $module ] ) ? (string) $map[ $module ] : '';
+		return ( '' !== $pick && self::usable( $pick ) ) ? $pick : (string) Settings::get( 'default_provider' );
+	}
+
+	/**
+	 * Budget checks shared by every AI call: an overall monthly budget must be set and not used up, and the module's own cap must not be reached.
+	 *
+	 * @param string $module Module id (see modules()), or an empty string.
+	 * @return \WP_Error|null Error, or null when the call may go ahead.
+	 */
+	public static function check_budget( string $module ): ?\WP_Error {
+		$cap = Budget::cap_micro();
+		if ( $cap < 1 ) {
+			return new \WP_Error( 'autopotamus_budget', __( 'Set a monthly budget on the Connections screen first. AI does not run without one.', 'autopotamus' ) );
+		}
+		if ( Budget::spent_micro() >= $cap ) {
+			return new \WP_Error( 'autopotamus_budget', __( 'The monthly budget is used up. Raise it on the Connections screen to continue.', 'autopotamus' ) );
+		}
+		$module_cap = '' !== $module ? Budget::module_cap_micro( $module ) : 0;
+		if ( $module_cap > 0 && Budget::module_spent_micro( $module ) >= $module_cap ) {
+			return new \WP_Error( 'autopotamus_budget', __( 'This module has used its monthly cap. Raise it on the Budget and Limits screen in AI Settings to continue.', 'autopotamus' ) );
+		}
+		return null;
+	}
+
+	/**
+	 * Send one prompt to the provider for a module (the default provider when no module is given or the chosen one cannot be used).
 	 *
 	 * @param string $prompt     Prompt text.
 	 * @param int    $max_tokens Most tokens the reply may use.
+	 * @param string $module     Module id (see modules()), or an empty string.
 	 * @return array{text:string,summary:string,log:array<string,mixed>}|\WP_Error
 	 */
-	public static function complete( string $prompt, int $max_tokens ) {
-		$id       = (string) Settings::get( 'default_provider' );
+	public static function complete( string $prompt, int $max_tokens, string $module = '' ) {
+		$id       = self::provider_for( $module );
 		$provider = '' !== $id ? Registry::get( $id ) : null;
 		if ( ! $provider ) {
 			return new \WP_Error( 'autopotamus_provider', __( 'Choose a default provider on the Connections screen first.', 'autopotamus' ) );
@@ -36,12 +102,9 @@ final class Generator {
 		if ( '' === $cfg['model'] || '' === $cfg['price_in'] || '' === $cfg['price_out'] ) {
 			return new \WP_Error( 'autopotamus_cfg', __( 'Enter the model name and both prices for the default provider on the Connections screen first.', 'autopotamus' ) );
 		}
-		$cap = Budget::cap_micro();
-		if ( $cap < 1 ) {
-			return new \WP_Error( 'autopotamus_budget', __( 'Set a monthly budget on the Connections screen first. AI does not run without one.', 'autopotamus' ) );
-		}
-		if ( Budget::spent_micro() >= $cap ) {
-			return new \WP_Error( 'autopotamus_budget', __( 'The monthly budget is used up. Raise it on the Connections screen to continue.', 'autopotamus' ) );
+		$guard = self::check_budget( $module );
+		if ( $guard ) {
+			return $guard;
 		}
 		$reply = $provider->generate( $key, $cfg['model'], $prompt, $max_tokens );
 		if ( ! $reply['ok'] ) {

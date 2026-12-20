@@ -102,6 +102,26 @@ final class Writer {
 	}
 
 	/**
+	 * Keyword ids that already have an AI draft (any state) or a request waiting in the Approval Queue.
+	 *
+	 * @return array{0:int[],1:int[]} Used ids, then waiting ids.
+	 */
+	public static function busy_ids(): array {
+		$used = array();
+		foreach ( Drafts::all() as $post ) {
+			$used[] = (int) get_post_meta( $post->ID, self::META_KW_ID, true );
+		}
+		$pending = array();
+		foreach ( Approvals::page( 'pending', 1, 200 ) as $request ) {
+			if ( 'generate_article' === $request['ability'] ) {
+				$input     = json_decode( (string) $request['input'], true );
+				$pending[] = is_array( $input ) ? (int) ( $input['keyword_id'] ?? 0 ) : 0;
+			}
+		}
+		return array( $used, $pending );
+	}
+
+	/**
 	 * Split an AI reply into a title (first non-empty line) and an HTML body (the rest). Pure text handling.
 	 *
 	 * @param string $text Reply text.
@@ -164,6 +184,14 @@ final class Writer {
 		}
 		$facts = SiteProfile::facts( array( 'niche', 'country', 'language', 'audience', 'tone', 'reading_level', 'avoid_words' ) );
 		$facts = $facts ? implode( '. ', $facts ) . '.' : '';
+		$template = isset( $input['template_id'] ) ? sanitize_key( (string) $input['template_id'] ) : '';
+		if ( '' !== $template ) {
+			$extra = Templates::prompt_part( $template );
+			if ( '' === $extra ) {
+				return new \WP_Error( 'autopotamus_template', __( 'That template no longer exists. Choose another or none.', 'autopotamus' ) );
+			}
+			$facts = trim( $facts . ' ' . $extra );
+		}
 		$intent = '' !== $kw['intent'] ? ' ' . sprintf( /* translators: %s: search intent. */ __( 'The search intent is %s.', 'autopotamus' ), strtolower( Keywords::intents()[ $kw['intent'] ] ?? $kw['intent'] ) ) : '';
 
 		$outline = Generator::complete(
@@ -173,7 +201,8 @@ final class Writer {
 				$facts,
 				$intent
 			),
-			max( 100, (int) apply_filters( 'autopotamus_outline_max_tokens', 600 ) )
+			max( 100, (int) apply_filters( 'autopotamus_outline_max_tokens', 600 ) ),
+			'content'
 		);
 		if ( is_wp_error( $outline ) ) {
 			return $outline;
@@ -190,7 +219,8 @@ final class Writer {
 				$max,
 				$outline['text']
 			),
-			min( $cap, max( 400, (int) ceil( $max * $ratio ) + 200 ) )
+			min( $cap, max( 400, (int) ceil( $max * $ratio ) + 200 ) ),
+			'content'
 		);
 		$log = $outline['log'];
 		if ( is_wp_error( $draft ) ) {
@@ -238,6 +268,7 @@ final class Writer {
 				$summary .= ' ' . sprintf( __( 'No image added: %s', 'autopotamus' ), $added->get_error_message() );
 			} else {
 				$summary .= ' ' . $added['summary'];
+				$log['cost_micro'] += isset( $added['log']['cost_micro'] ) ? (int) $added['log']['cost_micro'] : 0;
 				$versions = array_merge( $versions, $added['versions'] );
 			}
 		}

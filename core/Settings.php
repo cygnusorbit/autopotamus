@@ -54,6 +54,7 @@ final class Settings {
 			'monthly_budget'   => '',
 			'keyword_limit'    => '',
 			'seo_write'        => 1,
+			'skin'             => 'mint',
 			'image_source'     => '',
 			'image_webp'       => 1,
 			'image_auto'       => 0,
@@ -68,7 +69,20 @@ final class Settings {
 			'weekly_email_hour' => 8,
 			'health_stale_months' => 12,
 			'health_low_score' => 60,
+			'audit_min_words'  => 300,
+			'module_provider'  => array(),
+			'ai_image_model'   => '',
+			'ai_image_price'   => '',
+			'module_budget'    => array(),
+			'ai_timeout'       => 60,
 			'provider_cfg'     => array(),
+			'rev_disclosure'   => Networks::default_disclosure(),
+			'rev_networks'     => array(),
+			'rev_adverts_on'   => 0,
+			'rev_max_per_page' => 3,
+			'rev_adsense_on'   => 0,
+			'rev_adsense_label' => 1,
+			'rev_adsense_hide_editors' => 1,
 		);
 	}
 
@@ -135,6 +149,10 @@ final class Settings {
 
 		$out['seo_write'] = array_key_exists( 'seo_write', $raw ) ? ( empty( $raw['seo_write'] ) ? 0 : 1 ) : (int) $old['seo_write'];
 
+		// Skin: a registered pack id; anything else, or a pack that is gone, falls back to the default.
+		$skin        = array_key_exists( 'skin', $raw ) ? sanitize_key( (string) $raw['skin'] ) : (string) $old['skin'];
+		$out['skin'] = ( '' !== $skin && null !== \Autopotamus\Core\Skins\Packs::get( $skin ) ) ? $skin : \Autopotamus\Core\Skins\Packs::DEFAULT;
+
 		$source               = array_key_exists( 'image_source', $raw ) ? sanitize_key( (string) $raw['image_source'] ) : (string) $old['image_source'];
 		$out['image_source'] = ( '' !== $source && isset( ImageSources::all()[ $source ] ) ) ? $source : '';
 
@@ -164,6 +182,34 @@ final class Settings {
 		$out['health_stale_months'] = $months > 0 ? min( 120, $months ) : (int) $old['health_stale_months'];
 		$low = array_key_exists( 'health_low_score', $raw ) ? absint( $raw['health_low_score'] ) : 0;
 		$out['health_low_score'] = $low > 0 ? min( 100, $low ) : (int) $old['health_low_score'];
+		$audit_words = array_key_exists( 'audit_min_words', $raw ) ? absint( $raw['audit_min_words'] ) : 0;
+		$out['audit_min_words'] = $audit_words > 0 ? min( 5000, $audit_words ) : (int) $old['audit_min_words'];
+		$image_model = array_key_exists( 'ai_image_model', $raw ) ? trim( (string) $raw['ai_image_model'] ) : (string) $old['ai_image_model'];
+		$out['ai_image_model'] = preg_match( '/^[A-Za-z0-9._-]{1,80}$/', $image_model ) ? $image_model : '';
+		$out['ai_image_price'] = array_key_exists( 'ai_image_price', $raw ) ? self::number( $raw['ai_image_price'], 1000 ) : (string) $old['ai_image_price'];
+		$timeout = array_key_exists( 'ai_timeout', $raw ) ? absint( $raw['ai_timeout'] ) : 0;
+		$out['ai_timeout'] = $timeout > 0 ? max( 10, min( 180, $timeout ) ) : (int) $old['ai_timeout'];
+		// Provider and monthly cap per module. A module missing from the submitted form keeps its stored value.
+		$module_ids       = array_keys( Generator::modules() );
+		$providers_known  = \Autopotamus\Core\Providers\Registry::all();
+		$out['module_provider'] = array();
+		$out['module_budget']   = array();
+		foreach ( $module_ids as $module_id ) {
+			$pick = isset( $old['module_provider'][ $module_id ] ) ? (string) $old['module_provider'][ $module_id ] : '';
+			if ( isset( $raw['module_provider'] ) && is_array( $raw['module_provider'] ) && array_key_exists( $module_id, $raw['module_provider'] ) ) {
+				$pick = sanitize_key( (string) $raw['module_provider'][ $module_id ] );
+			}
+			if ( '' !== $pick && isset( $providers_known[ $pick ] ) ) {
+				$out['module_provider'][ $module_id ] = $pick;
+			}
+			$cap = isset( $old['module_budget'][ $module_id ] ) ? (string) $old['module_budget'][ $module_id ] : '';
+			if ( isset( $raw['module_budget'] ) && is_array( $raw['module_budget'] ) && array_key_exists( $module_id, $raw['module_budget'] ) ) {
+				$cap = self::number( $raw['module_budget'][ $module_id ], 1000000 );
+			}
+			if ( '' !== $cap && (float) $cap > 0 ) {
+				$out['module_budget'][ $module_id ] = $cap;
+			}
+		}
 		// The run acts as the person who switched it on; switching it off forgets the person.
 		if ( $out['autopilot_on'] ) {
 			$out['autopilot_user'] = ( $old['autopilot_on'] && (int) $old['autopilot_user'] > 0 ) ? (int) $old['autopilot_user'] : get_current_user_id();
@@ -192,6 +238,24 @@ final class Settings {
 			);
 		}
 		$out['provider_cfg'] = array_intersect_key( $cfg, $known );
+
+		// Revenue Manager: the default disclosure text, and which networks the owner uses. A key missing from the submitted form keeps its stored value.
+		$disclosure = array_key_exists( 'rev_disclosure', $raw ) ? trim( mb_substr( sanitize_textarea_field( (string) $raw['rev_disclosure'] ), 0, Networks::DISCLOSURE_MAX ) ) : (string) $old['rev_disclosure'];
+		$out['rev_disclosure'] = '' !== $disclosure ? $disclosure : Networks::default_disclosure();
+		$nets_known = Networks::catalog();
+		$nets_on    = is_array( $old['rev_networks'] ) ? $old['rev_networks'] : array();
+		foreach ( array_keys( $nets_known ) as $net_id ) {
+			if ( isset( $raw['rev_networks'] ) && is_array( $raw['rev_networks'] ) && array_key_exists( $net_id, $raw['rev_networks'] ) ) {
+				$nets_on[ $net_id ] = empty( $raw['rev_networks'][ $net_id ] ) ? 0 : 1;
+			}
+		}
+		$out['rev_networks'] = array_map( 'intval', array_intersect_key( $nets_on, $nets_known ) );
+		$out['rev_adverts_on'] = array_key_exists( 'rev_adverts_on', $raw ) ? ( empty( $raw['rev_adverts_on'] ) ? 0 : 1 ) : (int) $old['rev_adverts_on'];
+		$max_adverts = array_key_exists( 'rev_max_per_page', $raw ) ? absint( $raw['rev_max_per_page'] ) : 0;
+		$out['rev_max_per_page'] = $max_adverts > 0 ? min( 10, $max_adverts ) : (int) $old['rev_max_per_page'];
+		foreach ( array( 'rev_adsense_on', 'rev_adsense_label', 'rev_adsense_hide_editors' ) as $adsense_key ) {
+			$out[ $adsense_key ] = array_key_exists( $adsense_key, $raw ) ? ( empty( $raw[ $adsense_key ] ) ? 0 : 1 ) : (int) $old[ $adsense_key ];
+		}
 
 		$provider = array_key_exists( 'default_provider', $raw ) ? sanitize_key( (string) $raw['default_provider'] ) : (string) $old['default_provider'];
 		$out['default_provider'] = ( '' !== $provider && \Autopotamus\Core\Providers\Registry::get( $provider ) ) ? $provider : '';

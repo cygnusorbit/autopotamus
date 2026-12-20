@@ -203,17 +203,7 @@ final class Autopilot {
 		if ( ! $user || ! user_can( $user, Caps::required( 'admin' ) ) ) {
 			return self::result( 'skipped', __( 'Skipped: the user who switched Autopilot on no longer has permission. Switch it off and on again.', 'autopotamus' ) );
 		}
-		$used = array();
-		foreach ( Drafts::all() as $post ) {
-			$used[] = (int) get_post_meta( $post->ID, Writer::META_KW_ID, true );
-		}
-		$pending = array();
-		foreach ( Approvals::page( 'pending', 1, 200 ) as $request ) {
-			if ( 'generate_article' === $request['ability'] ) {
-				$input     = json_decode( (string) $request['input'], true );
-				$pending[] = is_array( $input ) ? (int) ( $input['keyword_id'] ?? 0 ) : 0;
-			}
-		}
+		list( $used, $pending ) = Writer::busy_ids();
 		$keyword = self::pick_keyword( array_reverse( Keywords::page( 'active', 1, 200 ) ), $used, $pending );
 		if ( ! $keyword ) {
 			return self::result( 'skipped', __( 'Skipped: every active keyword already has a draft or a waiting request.', 'autopotamus' ) );

@@ -104,6 +104,23 @@ final class SeoAdapters {
 	}
 
 	/**
+	 * Read one field (focus or desc) of a post from the first active SEO plugin that has a value. Empty when none has.
+	 *
+	 * @param int    $post_id Post id.
+	 * @param string $field   focus or desc.
+	 */
+	public static function read( int $post_id, string $field ): string {
+		foreach ( self::active() as $adapter ) {
+			$key   = is_array( $adapter['keys'] ?? null ) && isset( $adapter['keys'][ $field ] ) ? (string) $adapter['keys'][ $field ] : '';
+			$value = '' !== $key ? trim( (string) get_post_meta( $post_id, $key, true ) ) : '';
+			if ( '' !== $value ) {
+				return $value;
+			}
+		}
+		return '';
+	}
+
+	/**
 	 * Fill the focus keyword and meta description of a new draft for every active SEO plugin. Existing values are kept.
 	 *
 	 * @param int    $post_id Post id.

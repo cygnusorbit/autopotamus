@@ -1,6 +1,6 @@
 <?php
 /**
- * Images: ability fetch_image adds one licensed Pixabay image to an AI draft. Never publishes anything.
+ * Images: ability fetch_image adds one licensed Pixabay image, or one AI-generated image (OpenAI), to an AI draft. Never publishes anything.
  * The image is downloaded to the Media Library (Pixabay forbids permanent hotlinking) and becomes the featured image.
  *
  * @package Autopotamus
@@ -52,7 +52,7 @@ final class Images {
 		return array(
 			'before' => '',
 			/* translators: %s: draft title. */
-			'after'  => $post ? sprintf( __( 'Add a Pixabay image to "%s"', 'autopotamus' ), $post->post_title ) : '',
+			'after'  => $post ? sprintf( __( 'Add an image to "%s"', 'autopotamus' ), $post->post_title ) : '',
 		);
 	}
 
@@ -61,6 +61,9 @@ final class Images {
 	 */
 	public static function ready(): bool {
 		$id = (string) Settings::get( 'image_source' );
+		if ( 'ai_openai' === $id ) {
+			return null !== Secrets::get( ConnectionsPage::secret_id( 'openai' ) ) && '' !== (string) Settings::get( 'ai_image_model' ) && '' !== (string) Settings::get( 'ai_image_price' );
+		}
 		return 'pixabay' === $id && 'ok' === Secrets::status( ImageSources::secret_id( $id ) );
 	}
 
@@ -246,6 +249,9 @@ final class Images {
 		if ( ! self::ready() ) {
 			return new \WP_Error( 'autopotamus_image', __( 'Choose an image source and save its key on the Connections screen first.', 'autopotamus' ) );
 		}
+		if ( 'ai_openai' === (string) Settings::get( 'image_source' ) ) {
+			return self::generate_ai( $post );
+		}
 		$keyword = (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true );
 		$key     = Secrets::get( ImageSources::secret_id( 'pixabay' ) );
 		if ( '' === $keyword || null === $key ) {
@@ -272,7 +278,48 @@ final class Images {
 			/* translators: %s: error text from WordPress. */
 			return new \WP_Error( 'autopotamus_image', sprintf( __( 'The image could not be downloaded: %s', 'autopotamus' ), $tmp->get_error_message() ) );
 		}
-		$ext  = $pick['ext'];
+		$attached = self::attach(
+			$post,
+			$tmp,
+			$pick['ext'],
+			'pixabay-' . $pick['id'],
+			self::alt_text( $pick['tags'], $keyword ),
+			array(
+				self::META_SOURCE => 'pixabay',
+				self::META_ID     => (string) $pick['id'],
+				self::META_PAGE   => esc_url_raw( $pick['page'] ),
+				self::META_USER   => sanitize_text_field( $pick['user'] ),
+			)
+		);
+		if ( is_wp_error( $attached ) ) {
+			return $attached;
+		}
+		return array(
+			'post_id'  => $post->ID,
+			/* translators: %s: draft title. */
+			'summary'  => sprintf( __( 'Added a Pixabay image to "%s". It is the featured image.', 'autopotamus' ), mb_substr( $post->post_title, 0, 80 ) ) . ( $attached['webp'] ? ' ' . __( 'Converted to WebP.', 'autopotamus' ) : '' ),
+			'versions' => array( $attached['version'] ),
+		);
+	}
+
+	/**
+	 * Save a downloaded or generated file as the featured image of a draft, with its alt text and meta, and record the change so it can be undone.
+	 * The temporary file is always used up (moved into the Media Library or deleted).
+	 *
+	 * @param \WP_Post $post      Draft.
+	 * @param string   $tmp       Temporary file.
+	 * @param string   $ext       File extension.
+	 * @param string   $base      File name without extension.
+	 * @param string   $alt       Alt text.
+	 * @param array    $meta      Attachment meta, key => value.
+	 * @return array{version:int,webp:bool}|\WP_Error
+	 */
+	private static function attach( \WP_Post $post, string $tmp, string $ext, string $base, string $alt, array $meta ) {
+		if ( ! function_exists( 'media_handle_sideload' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+		}
 		$webp = false;
 		$conv = self::convert_webp( $tmp, $ext );
 		if ( null !== $conv ) {
@@ -282,7 +329,7 @@ final class Images {
 		}
 		$attachment = media_handle_sideload(
 			array(
-				'name'     => sanitize_file_name( 'pixabay-' . $pick['id'] . '.' . $ext ),
+				'name'     => sanitize_file_name( $base . '.' . $ext ),
 				'tmp_name' => $tmp,
 			),
 			$post->ID
@@ -292,11 +339,10 @@ final class Images {
 			return new \WP_Error( 'autopotamus_image', $attachment->get_error_message() );
 		}
 		$attachment = (int) $attachment;
-		update_post_meta( $attachment, '_wp_attachment_image_alt', sanitize_text_field( self::alt_text( $pick['tags'], $keyword ) ) );
-		update_post_meta( $attachment, self::META_SOURCE, 'pixabay' );
-		update_post_meta( $attachment, self::META_ID, (string) $pick['id'] );
-		update_post_meta( $attachment, self::META_PAGE, esc_url_raw( $pick['page'] ) );
-		update_post_meta( $attachment, self::META_USER, sanitize_text_field( $pick['user'] ) );
+		update_post_meta( $attachment, '_wp_attachment_image_alt', sanitize_text_field( $alt ) );
+		foreach ( $meta as $meta_key => $meta_value ) {
+			update_post_meta( $attachment, (string) $meta_key, $meta_value );
+		}
 		if ( ! set_post_thumbnail( $post->ID, $attachment ) ) {
 			wp_delete_attachment( $attachment, true );
 			return new \WP_Error( 'autopotamus_image', __( 'The image could not be set as the featured image, so it was removed.', 'autopotamus' ) );
@@ -308,10 +354,83 @@ final class Images {
 			return $version;
 		}
 		return array(
+			'version' => (int) $version,
+			'webp'    => $webp,
+		);
+	}
+
+	/**
+	 * Make one landscape image for a draft with OpenAI and save it as the featured image. Sends the article title to OpenAI. Costs the price per image the owner entered.
+	 *
+	 * @param \WP_Post $post Draft.
+	 * @return array|\WP_Error
+	 */
+	private static function generate_ai( \WP_Post $post ) {
+		$guard = Generator::check_budget( 'content' );
+		if ( $guard ) {
+			return $guard;
+		}
+		$key   = Secrets::get( ConnectionsPage::secret_id( 'openai' ) );
+		$model = (string) Settings::get( 'ai_image_model' );
+		$price = (string) Settings::get( 'ai_image_price' );
+		if ( null === $key || '' === $model || '' === $price ) {
+			return new \WP_Error( 'autopotamus_image', __( 'Save your OpenAI key on Connections and enter the image model and the price per image on the Images screen first.', 'autopotamus' ) );
+		}
+		$response = wp_remote_post(
+			'https://api.openai.com/v1/images/generations',
+			array(
+				'timeout'     => max( 60, (int) Settings::get( 'ai_timeout' ) ),
+				'redirection' => 0,
+				'headers'     => array(
+					'Authorization' => 'Bearer ' . $key,
+					'Content-Type'  => 'application/json',
+				),
+				'body'        => wp_json_encode(
+					array(
+						'model'  => $model,
+						'prompt' => sprintf( 'A clean, realistic landscape featured image for a blog article titled "%s". No text, no watermarks, no logos.', mb_substr( wp_strip_all_tags( $post->post_title ), 0, 150 ) ),
+						'n'      => 1,
+						'size'   => '1536x1024',
+					)
+				),
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			/* translators: %s: error text from WordPress. */
+			return new \WP_Error( 'autopotamus_image', sprintf( __( 'Could not reach OpenAI: %s', 'autopotamus' ), $response->get_error_message() ) );
+		}
+		$picture = ImageSources::interpret_ai_image( (int) wp_remote_retrieve_response_code( $response ), (string) wp_remote_retrieve_body( $response ) );
+		if ( ! $picture['ok'] ) {
+			return new \WP_Error( 'autopotamus_image', $picture['message'] );
+		}
+		$cost = array(
+			'provider'   => 'openai',
+			'tokens_in'  => 0,
+			'tokens_out' => 0,
+			'cost_micro' => (int) round( (float) $price * 1000000 ),
+		);
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		global $wp_filesystem;
+		if ( ! $wp_filesystem ) {
+			WP_Filesystem();
+		}
+		$tmp = wp_tempnam( 'ai-image.' . $picture['ext'] );
+		if ( ! $wp_filesystem || ! $tmp || ! $wp_filesystem->put_contents( $tmp, $picture['data'] ) ) {
+			return new \WP_Error( 'autopotamus_image', __( 'The picture could not be saved on this server. The image was still charged by OpenAI.', 'autopotamus' ), array( 'log' => $cost ) );
+		}
+		$keyword  = (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true );
+		$attached = self::attach( $post, $tmp, $picture['ext'], 'ai-' . $post->ID . '-' . time(), '' !== $keyword ? $keyword : $post->post_title, array( self::META_SOURCE => 'ai_openai' ) );
+		if ( is_wp_error( $attached ) ) {
+			return new \WP_Error( $attached->get_error_code(), $attached->get_error_message(), array( 'log' => $cost ) );
+		}
+		return array(
 			'post_id'  => $post->ID,
 			/* translators: %s: draft title. */
-			'summary'  => sprintf( __( 'Added a Pixabay image to "%s". It is the featured image.', 'autopotamus' ), mb_substr( $post->post_title, 0, 80 ) ) . ( $webp ? ' ' . __( 'Converted to WebP.', 'autopotamus' ) : '' ),
-			'versions' => array( $version ),
+			'summary'  => sprintf( __( 'Made an AI image for "%s". It is the featured image.', 'autopotamus' ), mb_substr( $post->post_title, 0, 80 ) ) . ( $attached['webp'] ? ' ' . __( 'Converted to WebP.', 'autopotamus' ) : '' ),
+			'versions' => array( $attached['version'] ),
+			'log'      => $cost,
 		);
 	}
 
@@ -322,12 +441,16 @@ final class Images {
 	 */
 	public static function credit_html( int $post_id ): string {
 		$thumb = (int) get_post_thumbnail_id( $post_id );
-		if ( $thumb < 1 || 'pixabay' !== (string) get_post_meta( $thumb, self::META_SOURCE, true ) ) {
+		$source = (string) get_post_meta( $thumb, self::META_SOURCE, true );
+		if ( $thumb < 1 || ! in_array( $source, array( 'pixabay', 'ai_openai' ), true ) ) {
 			return '';
 		}
 		$page = (string) get_post_meta( $thumb, self::META_PAGE, true );
 		$user = (string) get_post_meta( $thumb, self::META_USER, true );
 		$img  = (string) wp_get_attachment_image( $thumb, array( 64, 64 ), false, array( 'style' => 'display:block;margin-top:6px;height:auto;max-width:64px;' ) );
+		if ( 'ai_openai' === $source ) {
+			return $img . '<small>' . esc_html__( 'AI-generated image', 'autopotamus' ) . '</small>';
+		}
 		/* translators: %s: photographer name. */
 		$text = '' !== $user ? sprintf( __( 'Image by %s on Pixabay', 'autopotamus' ), $user ) : __( 'Image from Pixabay', 'autopotamus' );
 		return $img . '<small>' . ( self::valid_host( $page ) ? '<a href="' . esc_url( $page ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $text ) . '</a>' : esc_html( $text ) ) . '</small>';

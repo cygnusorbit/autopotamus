@@ -20,8 +20,9 @@ final class SeoAdaptersPage {
 	 */
 	public static function render(): void {
 		settings_errors();
-		echo '<div class="ap-card"><h2 class="ap-subtitle">' . esc_html__( 'SEO plugins found', 'autopotamus' ) . '</h2>';
-		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Plugin', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Status', 'autopotamus' ) . '</th></tr></thead><tbody>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'SEO plugins found', 'autopotamus' ) );
+		echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Plugin', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Status', 'autopotamus' ) . '</th></tr></thead><tbody>';
 		foreach ( SeoAdapters::adapters() as $adapter ) {
 			if ( ! is_array( $adapter ) ) {
 				continue;
@@ -33,6 +34,7 @@ final class SeoAdaptersPage {
 		echo '<p class="ap-muted">' . esc_html__( 'All in One SEO is not supported yet: it keeps its fields in its own database table, not in post fields.', 'autopotamus' ) . '</p></div>';
 
 		echo '<form method="post" action="options.php" class="ap-card">';
+		Ui::card_head( __( 'Settings', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
 		Ui::toggle(
 			Settings::OPTION . '[seo_write]',

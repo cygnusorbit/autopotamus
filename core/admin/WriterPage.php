@@ -10,6 +10,7 @@ namespace Autopotamus\Core\Admin;
 use Autopotamus\Core\Abilities;
 use Autopotamus\Core\Caps;
 use Autopotamus\Core\Keywords;
+use Autopotamus\Core\Templates;
 use Autopotamus\Core\Writer;
 
 defined( 'ABSPATH' ) || exit;
@@ -39,6 +40,7 @@ final class WriterPage {
 			array(
 				'keyword_id' => isset( $_POST['keyword_id'] ) ? absint( $_POST['keyword_id'] ) : 0,
 				'force'      => ! empty( $_POST['force'] ),
+				'template_id' => isset( $_POST['template_id'] ) ? sanitize_key( wp_unslash( $_POST['template_id'] ) ) : '',
 				'image'      => in_array( $image, array( '0', '1' ), true ) ? $image : '',
 			),
 			'admin'
@@ -62,13 +64,23 @@ final class WriterPage {
 			echo '<p class="ap-muted">' . esc_html__( 'Add a keyword first.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'keywords' ) ) . '">' . esc_html__( 'Open Keywords and Topics', 'autopotamus' ) . '</a></p>';
 		} else {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+			Ui::card_head( __( 'AI Writer', 'autopotamus' ) );
 			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
 			echo '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '" />';
 			echo '<p><label for="ap-writer-kw">' . esc_html__( 'Keyword', 'autopotamus' ) . '</label><br /><select id="ap-writer-kw" name="keyword_id">';
+			$want = isset( $_GET['keyword_id'] ) ? absint( $_GET['keyword_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of the keyword to preselect.
 			foreach ( $keywords as $row ) {
-				echo '<option value="' . esc_attr( $row['id'] ) . '">' . esc_html( $row['keyword'] ) . '</option>';
+				echo '<option value="' . esc_attr( $row['id'] ) . '"' . selected( $want, (int) $row['id'], false ) . '>' . esc_html( $row['keyword'] ) . '</option>';
 			}
 			echo '</select></p>';
+			$templates = Templates::all();
+			if ( $templates ) {
+				echo '<p><label for="ap-writer-template">' . esc_html__( 'Template', 'autopotamus' ) . '</label><br /><select id="ap-writer-template" name="template_id"><option value="">' . esc_html__( 'No template', 'autopotamus' ) . '</option>';
+				foreach ( $templates as $tid => $tpl ) {
+					echo '<option value="' . esc_attr( (string) $tid ) . '">' . esc_html( $tpl['name'] ) . '</option>';
+				}
+				echo '</select></p>';
+			}
 			echo '<p><label for="ap-writer-image">' . esc_html__( 'Image', 'autopotamus' ) . '</label><br /><select id="ap-writer-image" name="image">';
 			echo '<option value="">' . esc_html__( 'Use the site setting', 'autopotamus' ) . '</option><option value="1">' . esc_html__( 'Add an image', 'autopotamus' ) . '</option><option value="0">' . esc_html__( 'No image', 'autopotamus' ) . '</option></select></p>';
 			Ui::toggle( 'force', false, __( 'Write it even if a similar post exists', 'autopotamus' ), __( 'Off stops when your site already has a post on this keyword.', 'autopotamus' ) );
@@ -88,12 +100,13 @@ final class WriterPage {
 				'order'          => 'DESC',
 			)
 		);
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Recent AI drafts', 'autopotamus' ) . '</h2>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Recent AI drafts', 'autopotamus' ), number_format_i18n( count( $posts ) ) );
 		if ( ! $posts ) {
-			echo '<p class="ap-muted">' . esc_html__( 'No AI drafts yet.', 'autopotamus' ) . '</p>';
+			echo '<p class="ap-muted">' . esc_html__( 'No AI drafts yet.', 'autopotamus' ) . '</p></div>';
 			return;
 		}
-		echo '<div class="ap-card"><table class="ap-table"><thead><tr>';
+		echo '<table class="ap-table"><thead><tr>';
 		foreach ( array( __( 'Title', 'autopotamus' ), __( 'Keyword', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Date', 'autopotamus' ) ) as $head ) {
 			echo '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
@@ -104,7 +117,7 @@ final class WriterPage {
 			echo '<tr><td>' . ( $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $post->post_title ) . '</a>' : esc_html( $post->post_title ) ) . '</td>';
 			echo '<td>' . esc_html( (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true ) ) . '</td>';
 			echo '<td>' . esc_html( $status ? $status->label : $post->post_status ) . '</td>';
-			echo '<td>' . esc_html( get_the_date( 'Y-m-d H:i', $post ) ) . '</td></tr>';
+			echo '<td class="ap-nowrap">' . esc_html( get_the_date( 'Y-m-d H:i', $post ) ) . '</td></tr>';
 		}
 		echo '</tbody></table></div>';
 	}

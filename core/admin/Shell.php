@@ -1,6 +1,7 @@
 <?php
 /**
- * Page frame: sidebar with collapsible groups, then the page. Output is escaped here; page callbacks escape their own.
+ * Page frame: a header bar (name, version, module), then the page. Inside a module the left column lists the module's screens with Analytics first.
+ * The menu is WordPress's own submenu (see Menu). Output is escaped here; page callbacks escape their own.
  *
  * @package Autopotamus
  */
@@ -14,73 +15,60 @@ defined( 'ABSPATH' ) || exit;
 final class Shell {
 
 	/**
-	 * Render one page inside the frame.
+	 * Render one screen inside the frame.
 	 *
 	 * @param string $slug Page id.
 	 */
 	public static function render( string $slug ): void {
 		$pages = Menu::pages();
 		if ( ! isset( $pages[ $slug ] ) || ! Caps::can( 'admin' ) ) {
-			wp_die( esc_html__( 'You do not have permission to view this page.', 'autopotamus' ), '', array( 'response' => 403 ) );
+			self::deny();
 		}
-		echo '<div class="wrap ap-wrap"><div class="ap-admin ap-shell" data-scheme="light">';
-		echo '<button type="button" class="ap-drawer-toggle" data-ap-drawer aria-expanded="false" aria-controls="ap-side">' . esc_html__( 'Menu', 'autopotamus' ) . '</button>';
-		self::render_sidebar( $slug, $pages );
-		echo '<main class="ap-main" id="ap-main"><h1 class="ap-main__title">' . esc_html( $pages[ $slug ]['title'] ) . '</h1><hr class="wp-header-end" />';
-		call_user_func( $pages[ $slug ]['cb'] );
-		echo '</main></div></div>';
+		$page   = $pages[ $slug ];
+		$group  = Menu::group_of( $slug );
+		$groups = Menu::groups();
+		$pills = Menu::pills( $slug );
+		self::frame(
+			$group,
+			Menu::tab_of( $slug ),
+			'' !== $group ? (string) $groups[ $group ] : (string) $page['title'],
+			(string) $page['title'],
+			static function () use ( $page, $pills, $slug ): void {
+				if ( $pills ) {
+					Ui::sub_tabs(
+						$pills,
+						$slug,
+						static function () use ( $page ): void {
+							call_user_func( $page['cb'] );
+						}
+					);
+					return;
+				}
+				call_user_func( $page['cb'] );
+			}
+		);
 	}
 
 	/**
-	 * Sidebar: standalone pages first, then each group that has pages. Groups use <details open>, so they collapse without JavaScript.
+	 * Render a module's Analytics tab.
 	 *
-	 * @param string $current Current page id.
-	 * @param array  $pages   Visible pages.
+	 * @param string $group Group id.
 	 */
-	private static function render_sidebar( string $current, array $pages ): void {
-		echo '<nav class="ap-side" id="ap-side" aria-label="' . esc_attr__( 'Autopotamus', 'autopotamus' ) . '">';
-		$standalone = array();
-		$grouped    = array();
-		foreach ( $pages as $slug => $page ) {
-			if ( '' === $page['group'] ) {
-				$standalone[ $slug ] = $page;
-			} else {
-				$grouped[ $page['group'] ][ $slug ] = $page;
-			}
+	public static function render_module( string $group ): void {
+		$modules = Menu::modules();
+		if ( ! isset( $modules[ $group ] ) || ! Caps::can( 'admin' ) ) {
+			self::deny();
 		}
-		if ( $standalone ) {
-			echo '<ul class="ap-side__list">';
-			foreach ( $standalone as $slug => $page ) {
-				self::render_link( $slug, $page, $current );
+		$title = (string) $modules[ $group ]['title'];
+		self::frame(
+			$group,
+			'_home',
+			$title,
+			$title,
+			static function () use ( $group ): void {
+				ModulePage::render( $group );
 			}
-			echo '</ul>';
-		}
-		$closed = NavState::closed();
-		foreach ( Menu::groups() as $group => $title ) {
-			if ( empty( $grouped[ $group ] ) ) {
-				continue;
-			}
-			// A group stays open while it holds the current page, so the page is never hidden.
-			$open = isset( $grouped[ $group ][ $current ] ) || ! in_array( $group, $closed, true );
-			echo '<details class="ap-side__group" data-ap-group="' . esc_attr( $group ) . '"' . ( $open ? ' open' : '' ) . '><summary class="ap-side__heading">' . esc_html( $title ) . '</summary><ul class="ap-side__list">';
-			foreach ( $grouped[ $group ] as $slug => $page ) {
-				self::render_link( $slug, $page, $current );
-			}
-			echo '</ul></details>';
-		}
-		echo '</nav>';
-	}
-
-	/**
-	 * One sidebar link.
-	 *
-	 * @param string $slug    Page id.
-	 * @param array  $page    Page definition.
-	 * @param string $current Current page id.
-	 */
-	private static function render_link( string $slug, array $page, string $current ): void {
-		$is_current = $slug === $current;
-		echo '<li><a class="ap-side__link' . ( $is_current ? ' is-current' : '' ) . '" href="' . esc_url( Menu::url( $slug ) ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $page['title'] ) . '</a></li>';
+		);
 	}
 
 	/**
@@ -88,5 +76,39 @@ final class Shell {
 	 */
 	public static function render_dashboard(): void {
 		DashboardPage::render();
+	}
+
+	/**
+	 * Stop with a permission error.
+	 */
+	private static function deny(): void {
+		wp_die( esc_html__( 'You do not have permission to view this page.', 'autopotamus' ), '', array( 'response' => 403 ) );
+	}
+
+	/**
+	 * Print the frame around a body.
+	 *
+	 * @param string   $group     Module (group id), empty outside a module.
+	 * @param string   $current   Open tab id in the left column.
+	 * @param string   $bar_label Text after the version in the header bar.
+	 * @param string   $title     Main heading.
+	 * @param callable $body      Prints the screen.
+	 */
+	private static function frame( string $group, string $current, string $bar_label, string $title, callable $body ): void {
+		echo '<div class="wrap ap-wrap"><div class="ap-admin ap-shell" data-scheme="' . esc_attr( AppearancePage::scheme() ) . '">';
+		echo '<header class="ap-bar"><span class="ap-bar__logo" aria-hidden="true"></span><span class="ap-bar__name">' . esc_html__( 'Autopotamus', 'autopotamus' ) . '</span>';
+		echo '<span class="ap-bar__version">' . esc_html( AUTOPOTAMUS_VERSION ) . '</span><span class="ap-bar__sep" aria-hidden="true">/</span>';
+		echo '<span class="ap-bar__screen">' . esc_html( $bar_label ) . '</span></header>';
+		echo '<main class="ap-page" id="ap-main">';
+		$inner = static function () use ( $title, $body ): void {
+			echo '<h1 class="ap-main__title">' . esc_html( $title ) . '</h1><hr class="wp-header-end" />';
+			call_user_func( $body );
+		};
+		if ( '' === $group ) {
+			$inner();
+		} else {
+			Ui::with_tabs( Menu::module_tabs( $group ), $current, $inner, $bar_label );
+		}
+		echo '</main></div></div>';
 	}
 }

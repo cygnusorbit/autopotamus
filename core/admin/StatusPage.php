@@ -71,10 +71,15 @@ final class StatusPage {
 	/**
 	 * Print check rows as a table.
 	 *
-	 * @param array $rows Rows from checks().
+	 * @param array  $rows  Rows from checks().
+	 * @param string $title Optional card title; the Setup Wizard prints the rows inside its own card and passes none.
 	 */
-	public static function print_rows( array $rows ): void {
-		echo '<div class="ap-card"><table class="ap-table"><tbody>';
+	public static function print_rows( array $rows, string $title = '' ): void {
+		echo '<div class="ap-card">';
+		if ( '' !== $title ) {
+			Ui::card_head( $title );
+		}
+		echo '<table class="ap-table"><tbody>';
 		foreach ( $rows as $row ) {
 			echo '<tr><th scope="row">' . esc_html( $row[0] ) . '</th><td>' . esc_html( $row[1] );
 			if ( null !== $row[2] ) {
@@ -89,15 +94,16 @@ final class StatusPage {
 	 * Render the page.
 	 */
 	public static function render(): void {
-		self::print_rows( self::checks() );
+		self::print_rows( self::checks(), __( 'Setup and health', 'autopotamus' ) );
 
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Modules', 'autopotamus' ) . '</h2>';
 		$defs = Modules::all();
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Modules', 'autopotamus' ), number_format_i18n( count( $defs ) ) );
 		if ( ! $defs ) {
-			echo '<p class="ap-muted">' . esc_html__( 'No modules are registered yet.', 'autopotamus' ) . '</p>';
+			echo '<p class="ap-muted">' . esc_html__( 'No modules are registered yet.', 'autopotamus' ) . '</p></div>';
 			return;
 		}
-		echo '<div class="ap-card"><table class="ap-table"><tbody>';
+		echo '<table class="ap-table"><tbody>';
 		foreach ( $defs as $id => $def ) {
 			echo '<tr><th scope="row">' . esc_html( (string) $def['name'] ) . '</th><td>' . ( Modules::is_enabled( (string) $id ) ? esc_html__( 'On', 'autopotamus' ) : esc_html__( 'Off', 'autopotamus' ) ) . '</td></tr>';
 		}

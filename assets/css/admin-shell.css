@@ -1,102 +1,58 @@
 /**
- * Autopotamus admin shell. Uses only --wee- tokens (assets/css/wee-tokens.css); no colours, sizes or fonts of its own.
+ * Autopotamus admin shell. Uses only --wee- tokens (made by the skin engine, core/skins); no colours, sizes or fonts of its own.
  * Layout works in Chrome, Safari, Firefox and Edge (flexbox, no :has(), no container queries).
+ * The shell fills the WordPress content area edge to edge: a white header bar, then a tinted page with the content at most --wee-content-max wide.
  */
+.ap-wrap {
+	margin: 0 0 0 calc(var(--wee-space, 4px) * -5);
+	padding: 0;
+}
+
 .ap-shell {
-	display: flex;
-	align-items: flex-start;
-	gap: calc(var(--wee-space) * 6);
-	margin-top: calc(var(--wee-space) * 4);
+	min-height: 70vh;
+	background: var(--wee-color-muted);
 	color: var(--wee-color-foreground);
 	font-family: var(--wee-font);
 	font-size: var(--wee-fs-body);
 }
 
-.ap-side {
-	flex: 0 0 var(--wee-sidebar-w);
-	box-sizing: border-box;
-	max-width: 100%;
-	padding: calc(var(--wee-space) * 3);
-	border: 1px solid var(--wee-color-border);
-	border-radius: var(--wee-radius-lg);
-	background: var(--wee-color-card);
-	color: var(--wee-color-card-foreground);
-	box-shadow: var(--wee-shadow-sm);
-}
-
-.ap-side__list {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.ap-side__group {
-	margin-top: calc(var(--wee-space) * 3);
-}
-
-.ap-side__heading {
+.ap-bar {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	padding: calc(var(--wee-space) * 1) calc(var(--wee-space) * 3);
-	color: var(--wee-color-muted-foreground);
-	font-size: var(--wee-fs-xs);
-	font-weight: var(--wee-fw-semibold);
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	cursor: pointer;
-	list-style: none;
+	gap: calc(var(--wee-space) * 3);
+	box-sizing: border-box;
+	min-height: var(--wee-card-header-h);
+	padding: 0 calc(var(--wee-space) * 6);
+	border-bottom: 1px solid var(--wee-color-border);
+	background: var(--wee-color-card);
+	color: var(--wee-color-card-foreground);
 }
 
-.ap-side__heading::-webkit-details-marker {
-	display: none;
-}
-
-.ap-side__heading::after {
-	content: "";
-	width: calc(var(--wee-space) * 2);
-	height: calc(var(--wee-space) * 2);
-	border-right: 2px solid currentcolor;
-	border-bottom: 2px solid currentcolor;
-	transform: rotate(45deg);
-	transition: transform var(--wee-motion) ease;
-}
-
-.ap-side__group[open] > .ap-side__heading::after {
-	transform: rotate(-135deg);
-}
-
-.ap-side__link {
-	display: block;
-	margin-top: var(--wee-space);
-	padding: calc(var(--wee-space) * 2) calc(var(--wee-space) * 3);
+.ap-bar__logo {
+	flex: 0 0 auto;
+	width: calc(var(--wee-space) * 7);
+	height: calc(var(--wee-space) * 7);
 	border-radius: var(--wee-radius-md);
-	color: var(--wee-color-foreground);
-	font-size: var(--wee-control-fs);
-	font-weight: var(--wee-fw-medium);
-	text-decoration: none;
+	background: var(--wee-color-primary);
 }
 
-.ap-side__link:hover {
-	background: var(--wee-color-muted);
-	color: var(--wee-color-foreground);
-}
-
-.ap-side__link.is-current {
-	background: var(--wee-color-accent);
-	color: var(--wee-color-accent-foreground);
+.ap-bar__name {
+	font-size: var(--wee-fs-lg);
 	font-weight: var(--wee-fw-semibold);
 }
 
-.ap-side__link:focus-visible,
-.ap-side__heading:focus-visible {
-	outline: 2px solid var(--wee-color-ring);
-	outline-offset: 2px;
+.ap-bar__version,
+.ap-bar__screen,
+.ap-bar__sep {
+	color: var(--wee-color-muted-foreground);
+	font-size: var(--wee-fs-sm);
 }
 
-.ap-main {
-	flex: 1 1 auto;
-	min-width: 0;
+.ap-page {
+	box-sizing: border-box;
+	max-width: var(--wee-content-max);
+	margin: 0 auto;
+	padding: calc(var(--wee-space) * 6);
 }
 
 .ap-main__title {
@@ -112,55 +68,15 @@
 }
 
 @media (max-width: 782px) {
-	.ap-shell {
-		flex-direction: column;
-		align-items: stretch;
+	.ap-wrap {
+		margin-left: calc(var(--wee-space, 4px) * -2.5);
 	}
 
-	.ap-side {
-		flex-basis: auto;
-		width: 100%;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.ap-side__heading::after {
-		transition: none;
-	}
-}
-
-/* Mobile drawer (P006). The button and the hidden sidebar apply only when JavaScript added .ap-js, so the menu never disappears without it. */
-.ap-drawer-toggle {
-	display: none;
-	align-items: center;
-	box-sizing: border-box;
-	min-height: var(--wee-control-h);
-	padding: 0 var(--wee-control-px);
-	border: 1px solid var(--wee-color-input);
-	border-radius: var(--wee-radius-md);
-	background: var(--wee-color-card);
-	color: var(--wee-color-foreground);
-	font-size: var(--wee-control-fs);
-	font-weight: var(--wee-fw-medium);
-	cursor: pointer;
-}
-
-.ap-drawer-toggle:focus-visible {
-	outline: 2px solid var(--wee-color-ring);
-	outline-offset: 2px;
-}
-
-@media (max-width: 782px) {
-	.ap-js .ap-drawer-toggle {
-		display: inline-flex;
-		align-self: flex-start;
+	.ap-bar {
+		padding: 0 calc(var(--wee-space) * 3);
 	}
 
-	.ap-js .ap-side {
-		display: none;
-	}
-
-	.ap-js.is-drawer-open .ap-side {
-		display: block;
+	.ap-page {
+		padding: calc(var(--wee-space) * 3);
 	}
 }

@@ -30,20 +30,31 @@ final class Plugin {
 		Drafts::init();
 		Images::init();
 		Autopilot::init();
+		Bulk::init();
+		Adverts::init();
+		AdSense::init();
+		SearchConsole::init();
 		WeeklyEmail::init();
 		Rest::init();
 		if ( is_admin() ) {
 			Admin\Menu::init();
-			Admin\NavState::init();
 			Admin\ConnectionsPage::init();
 			Admin\ActivityLogPage::init();
 			Admin\ApprovalsPage::init();
 			Admin\WizardPage::init();
 			Admin\KeywordsPage::init();
 			Admin\WriterPage::init();
+			Admin\TemplatesPage::init();
+			Admin\OffersPage::init();
+			Admin\AdvertsPage::init();
+			Admin\AdSensePage::init();
+			Admin\ContentCalendarPage::init();
+			Admin\SearchConsolePage::init();
+			Admin\BulkPage::init();
 			Admin\AutopilotPage::init();
 			Admin\WeeklyReviewPage::init();
 			Admin\ContentHealthPage::init();
+			Admin\AppearancePage::init();
 		}
 		// @ap-anchor:boot
 		add_action( 'init', array( self::class, 'maybe_upgrade' ), 1 );

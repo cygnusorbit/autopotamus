@@ -1,0 +1,156 @@
+<?php
+/**
+ * Public output of Advert Manager. Off until the owner switches adverts on in Revenue Settings. Plain HTML only: no script, no cookie, no outside call.
+ * Single posts only, in the main loop. An affiliate advert says "Advert", shows its network's disclosure, uses rel="sponsored nofollow" and shows only
+ * while its network is switched on. Own offers and lead magnets are labelled "From this site". No prices, no hidden or redirected links.
+ *
+ * @package Autopotamus
+ */
+
+namespace Autopotamus\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+final class AdvertOutput {
+
+	/**
+	 * Adverts shown on this page so far.
+	 *
+	 * @var int
+	 */
+	private static int $shown = 0;
+
+	/**
+	 * Hook registration.
+	 */
+	public static function init(): void {
+		add_filter( 'the_content', array( self::class, 'filter' ), 20 );
+		add_shortcode( 'autopotamus_advert', array( self::class, 'shortcode' ) );
+	}
+
+	/**
+	 * Are adverts switched on?
+	 */
+	public static function enabled(): bool {
+		return (bool) Settings::get( 'rev_adverts_on' );
+	}
+
+	/**
+	 * Add the slots that sit in the text.
+	 *
+	 * @param string $content Post content.
+	 */
+	public static function filter( $content ): string {
+		$content = (string) $content;
+		if ( ! self::enabled() || is_admin() || is_feed() || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+			return $content;
+		}
+		$post_id = (int) get_the_ID();
+		$after   = array();
+		$end     = array();
+		foreach ( Adverts::slots() as $id => $slot ) {
+			if ( empty( $slot['on'] ) ) {
+				continue;
+			}
+			if ( 'after_paragraph' === $slot['place'] ) {
+				$after[ (string) $id ] = $slot;
+			} elseif ( 'end_of_post' === $slot['place'] ) {
+				$end[ (string) $id ] = $slot;
+			}
+		}
+		// Later paragraphs first, so an insert never moves the paragraph numbers of the slots still to place.
+		uasort( $after, static function ( array $a, array $b ): int {
+			return $b['para'] <=> $a['para'];
+		} );
+		foreach ( $after as $id => $slot ) {
+			$content = Adverts::insert_after_paragraph( $content, (int) $slot['para'], self::slot_html( $id, $slot, $post_id ) );
+		}
+		foreach ( $end as $id => $slot ) {
+			$content .= self::slot_html( $id, $slot, $post_id );
+		}
+		return $content;
+	}
+
+	/**
+	 * Shortcode [autopotamus_advert slot="ID"].
+	 *
+	 * @param mixed $atts Attributes.
+	 */
+	public static function shortcode( $atts ): string {
+		if ( ! self::enabled() || is_admin() || is_feed() || ! is_singular( 'post' ) ) {
+			return '';
+		}
+		$atts  = shortcode_atts( array( 'slot' => '' ), is_array( $atts ) ? $atts : array(), 'autopotamus_advert' );
+		$id    = sanitize_key( (string) $atts['slot'] );
+		$slots = Adverts::slots();
+		if ( '' === $id || empty( $slots[ $id ]['on'] ) ) {
+			return '';
+		}
+		return self::slot_html( $id, $slots[ $id ], (int) get_the_ID() );
+	}
+
+	/**
+	 * Markup of one slot, or an empty string when there is nothing to show.
+	 *
+	 * @param string $id      Slot id.
+	 * @param array  $slot    Slot.
+	 * @param int    $post_id Post id.
+	 */
+	private static function slot_html( string $id, array $slot, int $post_id ): string {
+		if ( self::$shown >= max( 1, (int) Settings::get( 'rev_max_per_page' ) ) ) {
+			return '';
+		}
+		$groups = Adverts::groups();
+		if ( empty( $groups[ $slot['group'] ] ) ) {
+			return '';
+		}
+		$on      = Networks::enabled();
+		$weights = array();
+		foreach ( $groups[ $slot['group'] ]['items'] as $offer_id => $weight ) {
+			$offer = Offers::get( (int) $offer_id );
+			if ( ! $offer || 'active' !== $offer['status'] ) {
+				continue;
+			}
+			if ( 'affiliate' === $offer['kind'] && ! in_array( $offer['network'], $on, true ) ) {
+				continue;
+			}
+			$weights[ (int) $offer_id ] = (int) $weight;
+		}
+		$picked = Adverts::pick( $weights, $post_id . '|' . $id . '|' . (string) (int) floor( time() / Adverts::ROTATE ) );
+		$offer  = $picked > 0 ? Offers::get( $picked ) : null;
+		if ( ! $offer ) {
+			return '';
+		}
+		++self::$shown;
+		self::style();
+		return self::offer_html( $offer );
+	}
+
+	/**
+	 * Markup of one offer.
+	 *
+	 * @param array $offer Offer row.
+	 */
+	public static function offer_html( array $offer ): string {
+		$aff   = 'affiliate' === $offer['kind'];
+		$label = $aff ? __( 'Advert', 'autopotamus' ) : __( 'From this site', 'autopotamus' );
+		$html  = '<aside class="ap-advert" aria-label="' . esc_attr( $label ) . '"><span class="ap-advert__label">' . esc_html( $label ) . '</span> ';
+		$html .= '<a class="ap-advert__link" href="' . esc_url( (string) $offer['url'] ) . '"' . ( $aff ? ' rel="sponsored nofollow"' : '' ) . '>' . esc_html( (string) $offer['name'] ) . '</a>';
+		if ( $aff ) {
+			$html .= '<span class="ap-advert__disc">' . esc_html( Networks::disclosure( (string) $offer['network'] ) ) . '</span>';
+		}
+		return $html . '</aside>';
+	}
+
+	/**
+	 * Load the few lines of CSS, once, only on a page that shows an advert. The theme's own colours are used.
+	 */
+	private static function style(): void {
+		if ( wp_style_is( 'autopotamus-adverts', 'enqueued' ) ) {
+			return;
+		}
+		wp_register_style( 'autopotamus-adverts', false, array(), AUTOPOTAMUS_VERSION );
+		wp_enqueue_style( 'autopotamus-adverts' );
+		wp_add_inline_style( 'autopotamus-adverts', '.ap-advert{display:block;margin:1.5em 0;padding:.75em 1em;border-left:3px solid currentColor;font-size:.95em}.ap-advert__label{font-size:.75em;letter-spacing:.06em;text-transform:uppercase;margin-right:.5em}.ap-advert__disc{display:block;margin-top:.4em;font-size:.8em;opacity:.8}' );
+	}
+}

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Db {
 
-	public const VERSION = 4;
+	public const VERSION = 5;
 	public const OPTION  = 'autopotamus_db_version';
 
 	/**
@@ -119,6 +119,23 @@ final class Db {
   PRIMARY KEY  (id),
   UNIQUE KEY keyword (keyword),
   KEY status (status)
+) {$charset};"
+		);
+		$offers = self::table( 'offers' );
+		dbDelta(
+			"CREATE TABLE {$offers} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  created_at datetime NOT NULL,
+  name varchar(120) NOT NULL,
+  kind varchar(16) NOT NULL,
+  network varchar(16) NOT NULL DEFAULT '',
+  program varchar(60) NOT NULL DEFAULT '',
+  url text NOT NULL,
+  note varchar(255) NOT NULL DEFAULT '',
+  status varchar(16) NOT NULL DEFAULT 'active',
+  PRIMARY KEY  (id),
+  KEY status (status),
+  KEY kind (kind)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION, false );

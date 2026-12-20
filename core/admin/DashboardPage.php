@@ -20,20 +20,27 @@ defined( 'ABSPATH' ) || exit;
 
 final class DashboardPage {
 
-	private const CHART_W = 336;
-	private const CHART_H = 80;
+	private const CHART_W  = 520;
+	private const CHART_H  = 212;
+	private const PLOT_L   = 60;
+	private const PLOT_T   = 12;
+	private const PLOT_W   = 448;
+	private const PLOT_H   = 170;
 
 	/**
 	 * Render the screen.
 	 */
 	public static function render(): void {
 		if ( ! WizardPage::is_done() ) {
-			echo '<div class="ap-card"><p>' . esc_html__( 'Setup is not finished yet.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'wizard' ) ) . '">' . esc_html__( 'Open the Setup Wizard', 'autopotamus' ) . '</a></p></div>';
+			echo '<div class="ap-card ap-banner"><div class="ap-banner__text"><h2 class="ap-banner__title">' . esc_html__( 'Finish setup to start writing', 'autopotamus' ) . '</h2><p class="ap-muted">' . esc_html__( 'AI does not run until you choose a provider and set a monthly budget.', 'autopotamus' ) . '</p></div><a class="button button-primary" href="' . esc_url( Menu::url( 'wizard' ) ) . '">' . esc_html__( 'Open the Setup Wizard', 'autopotamus' ) . '</a></div>';
 		}
 		$data = Dashboard::snapshot();
-		self::needs_you( $data );
 		self::month( $data );
+		echo '<div class="ap-split"><div class="ap-split__main">';
 		self::chart( $data['days'] );
+		echo '</div><div class="ap-split__side">';
+		self::needs_you( $data, true );
+		echo '</div></div>';
 		self::health();
 		self::recent( $data['recent'] );
 	}
@@ -41,10 +48,11 @@ final class DashboardPage {
 	/**
 	 * Needs you panel.
 	 *
-	 * @param array $data Snapshot.
+	 * @param array $data      Snapshot.
+	 * @param bool  $card_head True to use the card header (Dashboard); false keeps the plain heading above the card.
 	 */
-	public static function needs_you( array $data ): void {
-		self::print_needs( self::needs_items( $data ) );
+	public static function needs_you( array $data, bool $card_head = false ): void {
+		self::print_needs( self::needs_items( $data ), $card_head );
 	}
 
 	/**
@@ -67,10 +75,20 @@ final class DashboardPage {
 	/**
 	 * Print the Needs you card.
 	 *
-	 * @param array<int,array{0:string,1:int,2:string}> $items Rows from needs_items().
+	 * @param array<int,array{0:string,1:int,2:string}> $items     Rows from needs_items().
+	 * @param bool                                      $card_head True to use the card header.
 	 */
-	private static function print_needs( array $items ): void {
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Needs you', 'autopotamus' ) . '</h2><div class="ap-card">';
+	private static function print_needs( array $items, bool $card_head = false ): void {
+		$any = false;
+		foreach ( $items as $item ) {
+			$any = $any || $item[1] > 0;
+		}
+		if ( $card_head ) {
+			echo '<div class="ap-card">';
+			Ui::card_head( __( 'Needs you', 'autopotamus' ), $any ? '' : __( 'Clear', 'autopotamus' ), 'ok' );
+		} else {
+			echo '<h2 class="ap-subtitle">' . esc_html__( 'Needs you', 'autopotamus' ) . '</h2><div class="ap-card">';
+		}
 		$any = false;
 		echo '<table class="ap-table"><tbody>';
 		foreach ( $items as $item ) {
@@ -100,7 +118,9 @@ final class DashboardPage {
 			array( __( 'AI calls this month', 'autopotamus' ), number_format_i18n( (int) $data['ai_calls'] ) ),
 			array( __( 'AI drafts', 'autopotamus' ), number_format_i18n( (int) $data['drafts'] ) ),
 		);
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'This month', 'autopotamus' ) . '</h2><div class="ap-card"><div class="ap-stats">';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'This month', 'autopotamus' ) );
+		echo '<div class="ap-stats">';
 		foreach ( $tiles as $tile ) {
 			echo '<div class="ap-stat"><span class="ap-stat__label">' . esc_html( $tile[0] ) . '</span><span class="ap-stat__value">' . esc_html( (string) $tile[1] ) . '</span></div>';
 		}
@@ -115,29 +135,42 @@ final class DashboardPage {
 	private static function chart( array $days ): void {
 		$values = wp_list_pluck( $days, 'cost_micro' );
 		$total  = (int) array_sum( $values );
-		$bars   = Dashboard::bars( $values, self::CHART_W, self::CHART_H );
+		$ticks  = Dashboard::ticks( (int) max( $values ) );
+		$axis   = (int) end( $ticks );
+		$bars   = Dashboard::bars( $values, self::PLOT_W, self::PLOT_H, 6, $axis );
+		$last   = count( $days ) - 1;
 		/* translators: 1: number of days, 2: total cost in USD. */
 		$summary = sprintf( __( 'AI cost per day for the last %1$d days. Total: %2$s USD.', 'autopotamus' ), Dashboard::DAYS, Budget::format( $total ) );
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'AI cost per day', 'autopotamus' ) . '</h2><div class="ap-card">';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'AI cost per day', 'autopotamus' ), __( 'Last 14 days', 'autopotamus' ) );
 		if ( $total < 1 ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No AI cost recorded in the last 14 days.', 'autopotamus' ) . '</p></div>';
 			return;
 		}
-		echo '<svg class="ap-chart" viewBox="0 0 ' . esc_attr( (string) self::CHART_W ) . ' ' . esc_attr( (string) self::CHART_H ) . '" preserveAspectRatio="none" role="img" aria-label="' . esc_attr( $summary ) . '">';
+		echo '<svg class="ap-chart" viewBox="0 0 ' . esc_attr( (string) self::CHART_W ) . ' ' . esc_attr( (string) self::CHART_H ) . '" role="img" aria-label="' . esc_attr( $summary ) . '"><g aria-hidden="true">';
+		foreach ( $ticks as $tick ) {
+			$y = self::PLOT_T + self::PLOT_H - (int) round( $tick / $axis * self::PLOT_H );
+			echo '<line class="ap-chart__grid" x1="' . esc_attr( (string) self::PLOT_L ) . '" x2="' . esc_attr( (string) ( self::PLOT_L + self::PLOT_W ) ) . '" y1="' . esc_attr( (string) $y ) . '" y2="' . esc_attr( (string) $y ) . '" />';
+			echo '<text class="ap-chart__label" x="' . esc_attr( (string) ( self::PLOT_L - 8 ) ) . '" y="' . esc_attr( (string) ( $y + 4 ) ) . '" text-anchor="end">' . esc_html( Budget::format( $tick ) ) . '</text>';
+		}
+		echo '</g><g transform="translate(' . esc_attr( (string) self::PLOT_L ) . ' ' . esc_attr( (string) self::PLOT_T ) . ')">';
 		foreach ( $bars as $i => $bar ) {
 			/* translators: 1: date, 2: cost in USD. */
 			$label = sprintf( __( '%1$s: %2$s USD', 'autopotamus' ), $days[ $i ]['date'], Budget::format( (int) $days[ $i ]['cost_micro'] ) );
-			echo '<rect class="ap-chart__bar" x="' . esc_attr( (string) $bar['x'] ) . '" y="' . esc_attr( (string) $bar['y'] ) . '" width="' . esc_attr( (string) $bar['w'] ) . '" height="' . esc_attr( (string) $bar['h'] ) . '"><title>' . esc_html( $label ) . '</title></rect>';
+			echo '<rect class="ap-chart__bar" rx="3" x="' . esc_attr( (string) $bar['x'] ) . '" y="' . esc_attr( (string) $bar['y'] ) . '" width="' . esc_attr( (string) $bar['w'] ) . '" height="' . esc_attr( (string) $bar['h'] ) . '"><title>' . esc_html( $label ) . '</title></rect>';
+			if ( 0 === ( $last - $i ) % 2 ) {
+				echo '<text class="ap-chart__label" aria-hidden="true" x="' . esc_attr( (string) ( $bar['x'] + (int) floor( $bar['w'] / 2 ) ) ) . '" y="' . esc_attr( (string) ( self::PLOT_H + 20 ) ) . '" text-anchor="middle">' . esc_html( substr( (string) $days[ $i ]['date'], 5 ) ) . '</text>';
+			}
 		}
-		echo '</svg>';
-		echo '<p class="ap-chart__axis"><span>' . esc_html( (string) $days[0]['date'] ) . '</span><span>' . esc_html( (string) $days[ count( $days ) - 1 ]['date'] ) . '</span></p>';
+		echo '</g></svg>';
+		echo '<p class="ap-chart__legend"><span class="ap-chart__swatch" aria-hidden="true"></span>' . esc_html__( 'AI cost per day (USD)', 'autopotamus' ) . '</p>';
 		echo '<p class="ap-muted">' . esc_html( $summary ) . '</p></div>';
 	}
 
 	/**
 	 * Setup and health rows.
 	 */
-	private static function health(): void {
+	public static function health(): void {
 		$provider_id = (string) Settings::get( 'default_provider' );
 		$providers   = Registry::all();
 		$provider    = isset( $providers[ $provider_id ] ) ? $providers[ $provider_id ] : null;
@@ -159,7 +192,9 @@ final class DashboardPage {
 			/* translators: 1: flagged posts, 2: posts checked. */
 			array( __( 'Content Health', 'autopotamus' ), sprintf( __( '%1$d of %2$d published posts flagged', 'autopotamus' ), $health['flagged'], $health['total'] ), 0 === $health['flagged'], 'content_health' ),
 		);
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Setup and health', 'autopotamus' ) . '</h2><div class="ap-card"><table class="ap-table"><tbody>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Setup and health', 'autopotamus' ) );
+		echo '<table class="ap-table"><tbody>';
 		foreach ( $rows as $row ) {
 			echo '<tr><th scope="row">' . esc_html( $row[0] ) . '</th><td>' . esc_html( (string) $row[1] );
 			if ( null !== $row[2] ) {
@@ -175,8 +210,9 @@ final class DashboardPage {
 	 *
 	 * @param array $rows Rows from Runs::page().
 	 */
-	private static function recent( array $rows ): void {
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Recent activity', 'autopotamus' ) . '</h2><div class="ap-card">';
+	public static function recent( array $rows ): void {
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Recent activity', 'autopotamus' ) );
 		if ( ! $rows ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No activity yet.', 'autopotamus' ) . '</p></div>';
 			return;

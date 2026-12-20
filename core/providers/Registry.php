@@ -28,6 +28,22 @@ final class Registry {
 	}
 
 	/**
+	 * Address of the provider's own page where you create an API key. Shown as a link; nothing is requested from it by this plugin.
+	 *
+	 * @param string $id Provider id.
+	 */
+	public static function key_url( string $id ): string {
+		$urls   = array(
+			'openai'    => 'https://platform.openai.com/api-keys',
+			'anthropic' => 'https://console.anthropic.com/settings/keys',
+			'gemini'    => 'https://aistudio.google.com/app/apikey',
+		);
+		$custom = apply_filters( 'autopotamus_provider_key_urls', $urls );
+		$url    = is_array( $custom ) && isset( $custom[ $id ] ) ? (string) $custom[ $id ] : '';
+		return 0 === strpos( $url, 'https://' ) ? $url : '';
+	}
+
+	/**
 	 * One provider, or null.
 	 *
 	 * @param string $id Provider id.

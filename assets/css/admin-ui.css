@@ -1,5 +1,5 @@
 /**
- * Autopotamus admin components. Tokens only (assets/css/wee-tokens.css). Toggle-Slide switch: 36 x 20 track, 16 thumb,
+ * Autopotamus admin components. Tokens only (made by the skin engine, core/skins). Toggle-Slide switch: 36 x 20 track, 16 thumb,
  * sized from the --wee-space token (4px): 9, 5 and 4 steps. The native checkbox stays in the page (visually hidden,
  * same size as the track) so keyboard and screen readers work in every browser.
  */
@@ -94,7 +94,7 @@
 /* Card, table, badge (P007). Tokens only. */
 .ap-card {
 	box-sizing: border-box;
-	max-width: var(--wee-content-w);
+	max-width: none;
 	margin: 0 0 calc(var(--wee-space) * 4);
 	padding: var(--wee-card-py) var(--wee-card-px);
 	border: 1px solid var(--wee-color-border);
@@ -139,30 +139,53 @@
 
 .ap-badge {
 	display: inline-block;
+	box-sizing: border-box;
 	margin-left: calc(var(--wee-space) * 2);
 	padding: 0 var(--wee-badge-px);
+	border: 1px solid var(--wee-color-border);
 	border-radius: var(--wee-radius-sm);
+	background: var(--wee-color-muted);
+	color: var(--wee-color-muted-foreground);
 	font-size: var(--wee-fs-xs);
-	font-weight: var(--wee-fw-semibold);
-	line-height: var(--wee-badge-h-sm);
+	font-weight: var(--wee-fw-medium);
+	line-height: calc(var(--wee-badge-h-sm) - 2px);
+	vertical-align: middle;
 }
 
 .ap-badge--ok {
-	color: var(--wee-color-badge-new);
+	border-color: var(--wee-color-success-border);
+	background: var(--wee-color-success-bg);
+	color: var(--wee-color-success);
 }
 
 .ap-badge--bad {
-	color: var(--wee-color-destructive);
+	border-color: var(--wee-color-danger-border);
+	background: var(--wee-color-danger-bg);
+	color: var(--wee-color-danger);
+}
+
+.ap-badge--warn {
+	border-color: var(--wee-color-warning-border);
+	background: var(--wee-color-warning-bg);
+	color: var(--wee-color-warning);
+}
+
+.ap-badge--info {
+	border-color: var(--wee-color-info-border);
+	background: var(--wee-color-info-bg);
+	color: var(--wee-color-info);
 }
 
 .ap-subtitle {
 	margin: calc(var(--wee-space) * 6) 0 calc(var(--wee-space) * 3);
+	color: var(--wee-color-foreground);
 	font-size: var(--wee-fs-xl);
 	font-weight: var(--wee-fw-semibold);
 }
 
 /* Table header cells and pagination (P010). */
 .ap-table thead th {
+	background: var(--wee-table-head-bg);
 	width: auto;
 	color: var(--wee-color-foreground);
 	font-weight: var(--wee-fw-semibold);
@@ -177,7 +200,7 @@
 /* Dashboard (P026, plan 4H). Tokens only. */
 .ap-stats {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(var(--wee-stat-min-w), 1fr));
 	gap: calc(var(--wee-space) * 3);
 }
 
@@ -205,23 +228,50 @@
 .ap-chart {
 	display: block;
 	width: 100%;
-	height: 120px;
+	max-width: calc(var(--wee-space) * 160);
+	height: auto;
 }
 
 .ap-chart__bar {
-	fill: var(--wee-color-primary);
+	fill: var(--wee-color-chart-1);
 }
 
 .ap-chart__bar:hover {
-	fill: var(--wee-color-primary-hover);
+	opacity: 0.8;
 }
 
-.ap-chart__axis {
+.ap-chart__grid {
+	stroke: var(--wee-color-border);
+	stroke-width: 1;
+}
+
+.ap-chart__label {
+	fill: var(--wee-color-muted-foreground);
+	font-size: 12px;
+}
+
+/* P047b: the picture shrinks on a phone, so its labels are drawn larger there. */
+@media (max-width: 600px) {
+	.ap-chart__label {
+		font-size: 15px;
+	}
+}
+
+.ap-chart__legend {
 	display: flex;
-	justify-content: space-between;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
 	margin: calc(var(--wee-space) * 2) 0 0;
 	color: var(--wee-color-muted-foreground);
-	font-size: var(--wee-fs-xs);
+	font-size: var(--wee-fs-sm);
+}
+
+.ap-chart__swatch {
+	flex: none;
+	width: calc(var(--wee-space) * 3);
+	height: calc(var(--wee-space) * 3);
+	border-radius: var(--wee-radius-sm);
+	background: var(--wee-color-chart-1);
 }
 
 /* Refresh proposals (P032): old and new text side by side; stacks on narrow screens. Tokens only. */
@@ -258,4 +308,470 @@
 	overflow: auto;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
+}
+
+/* Appearance screen (P040). Tokens only. */
+.ap-skins {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: calc(var(--wee-space) * 3);
+	margin: 0 0 calc(var(--wee-space) * 5);
+}
+
+.ap-skin {
+	display: block;
+	position: relative;
+	cursor: pointer;
+}
+
+.ap-skin input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+.ap-skin__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wee-space);
+	padding: calc(var(--wee-space) * 3);
+	border: 2px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-lg);
+	background: var(--wee-color-card);
+	color: var(--wee-color-card-foreground);
+	transition: border-color var(--wee-motion);
+}
+
+.ap-skin input:checked + .ap-skin__body {
+	border-color: var(--wee-color-primary);
+}
+
+.ap-skin input:focus-visible + .ap-skin__body {
+	outline: 2px solid var(--wee-color-primary);
+	outline-offset: 2px;
+}
+
+.ap-skin__swatches {
+	display: flex;
+	gap: calc(var(--wee-space) * 1);
+}
+
+.ap-skin__swatch {
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-sm);
+}
+
+.ap-skin__name {
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-skin__desc {
+	font-size: var(--wee-fs-sm);
+	color: var(--wee-color-muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ap-skin__body {
+		transition: none;
+	}
+}
+
+/* Shared components (P044, plan 4I D2-2). Applied to the markup the screens already use. Tokens only. */
+.ap-table tbody tr:hover td,
+.ap-table tbody tr:hover th {
+	background: var(--wee-table-row-hover);
+}
+
+/* Tables (P048, plan 4H): digits of equal width so numbers line up; a number column is right-aligned with .ap-num. */
+.ap-table th,
+.ap-table td {
+	font-variant-numeric: tabular-nums;
+}
+
+.ap-table th.ap-num,
+.ap-table td.ap-num {
+	text-align: right;
+}
+
+.ap-page a:not(.button) {
+	color: var(--wee-color-link);
+}
+
+.ap-page .button,
+.ap-page .button-primary,
+.ap-page .button-secondary {
+	box-sizing: border-box;
+	min-height: var(--wee-control-h);
+	padding: 0 var(--wee-control-px);
+	border: 1px solid var(--wee-color-input);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-secondary);
+	color: var(--wee-color-secondary-foreground);
+	font-family: inherit;
+	font-size: var(--wee-control-fs);
+	font-weight: var(--wee-fw-medium);
+	line-height: calc(var(--wee-control-h) - 2px);
+	text-shadow: none;
+	box-shadow: none;
+	transition: background var(--wee-motion) ease, border-color var(--wee-motion) ease;
+}
+
+.ap-page .button:hover,
+.ap-page .button:focus {
+	border-color: var(--wee-color-input);
+	background: var(--wee-color-accent);
+	color: var(--wee-color-accent-foreground);
+}
+
+.ap-page .button-primary {
+	border-color: var(--wee-color-primary);
+	background: var(--wee-color-primary);
+	color: var(--wee-color-primary-foreground);
+}
+
+.ap-page .button-primary:hover,
+.ap-page .button-primary:focus {
+	border-color: var(--wee-color-primary-hover);
+	background: var(--wee-color-primary-hover);
+	color: var(--wee-color-primary-foreground);
+}
+
+.ap-page .button:focus-visible,
+.ap-page .button-primary:focus-visible {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: 2px;
+}
+
+.ap-page .button[disabled],
+.ap-page .button.disabled {
+	opacity: 0.5;
+}
+
+.ap-page .button-small {
+	min-height: var(--wee-control-h-sm);
+	line-height: calc(var(--wee-control-h-sm) - 2px);
+}
+
+.ap-page input[type="text"],
+.ap-page input[type="number"],
+.ap-page input[type="email"],
+.ap-page input[type="url"],
+.ap-page input[type="password"],
+.ap-page input[type="search"],
+.ap-page select,
+.ap-page textarea {
+	box-sizing: border-box;
+	border: 1px solid var(--wee-color-input);
+	border-radius: var(--wee-radius-md);
+	background-color: var(--wee-color-background);
+	color: var(--wee-color-foreground);
+	font-family: inherit;
+	font-size: var(--wee-control-fs);
+	box-shadow: none;
+}
+
+.ap-page input[type="text"],
+.ap-page input[type="number"],
+.ap-page input[type="email"],
+.ap-page input[type="url"],
+.ap-page input[type="password"],
+.ap-page input[type="search"],
+.ap-page select {
+	min-height: var(--wee-control-h);
+	padding: 0 calc(var(--wee-space) * 3);
+}
+
+.ap-page select {
+	padding-right: calc(var(--wee-space) * 8);
+}
+
+.ap-page input[type="text"]:focus,
+.ap-page input[type="number"]:focus,
+.ap-page input[type="email"]:focus,
+.ap-page input[type="url"]:focus,
+.ap-page input[type="password"]:focus,
+.ap-page input[type="search"]:focus,
+.ap-page select:focus,
+.ap-page textarea:focus {
+	border-color: var(--wee-color-ring);
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: 0;
+	box-shadow: none;
+}
+
+.ap-page .notice,
+.ap-page div.updated,
+.ap-page div.error {
+	margin: 0 0 calc(var(--wee-space) * 4);
+	border: 1px solid var(--wee-color-border);
+	border-left-width: calc(var(--wee-space));
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-card);
+	color: var(--wee-color-card-foreground);
+	box-shadow: var(--wee-shadow-sm);
+}
+
+.ap-page .notice-success,
+.ap-page div.updated {
+	border-left-color: var(--wee-color-success);
+}
+
+.ap-page .notice-warning {
+	border-left-color: var(--wee-color-warning);
+}
+
+.ap-page .notice-error,
+.ap-page div.error {
+	border-left-color: var(--wee-color-danger);
+}
+
+.ap-page .notice-info {
+	border-left-color: var(--wee-color-info);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ap-page .button,
+	.ap-page .button-primary {
+		transition: none;
+	}
+}
+
+/* Tab column (P045, plan 4I D2-3): a card of the screen's own tabs beside the content. Tokens only. */
+.ap-layout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: calc(var(--wee-space) * 4);
+}
+
+.ap-tabs {
+	box-sizing: border-box;
+	flex: 0 1 calc(var(--wee-space) * 55);
+	min-width: calc(var(--wee-space) * 45);
+	padding: calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-lg);
+	background: var(--wee-color-card);
+	box-shadow: var(--wee-shadow-sm);
+}
+
+.ap-tabs__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ap-page .ap-tabs a.ap-tabs__link {
+	display: block;
+	margin-top: var(--wee-space);
+	padding: calc(var(--wee-space) * 2) calc(var(--wee-space) * 3);
+	border-radius: var(--wee-radius-md);
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-control-fs);
+	font-weight: var(--wee-fw-medium);
+	text-decoration: none;
+}
+
+.ap-page .ap-tabs li:first-child a.ap-tabs__link {
+	margin-top: 0;
+}
+
+.ap-page .ap-tabs a.ap-tabs__link:hover {
+	background: var(--wee-color-muted);
+}
+
+.ap-page .ap-tabs a.ap-tabs__link.is-current {
+	background: var(--wee-color-accent);
+	color: var(--wee-color-accent-foreground);
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-page .ap-tabs a.ap-tabs__link:focus-visible {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: 2px;
+}
+
+.ap-layout__body {
+	flex: 1 1 calc(var(--wee-space) * 130);
+	min-width: 0;
+}
+
+/* Dashboard setup banner (P046, plan 4I D2-4): one heading, one line, one main button. Tokens only. */
+.ap-card.ap-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--wee-space) * 4);
+}
+
+.ap-banner__text {
+	flex: 1 1 calc(var(--wee-space) * 80);
+	min-width: 0;
+}
+
+.ap-banner__title {
+	margin: 0 0 var(--wee-space);
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-fs-xl);
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-banner__text p {
+	margin: 0;
+}
+
+/* Card header and two-column row (P049, plan 4I; approved mockup D1). Tokens only. */
+.ap-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: calc(var(--wee-space) * 3);
+	box-sizing: border-box;
+	min-height: var(--wee-card-header-h);
+	margin: calc(var(--wee-card-py) * -1) calc(var(--wee-card-px) * -1) var(--wee-card-py);
+	padding: 0 var(--wee-card-px);
+	border-bottom: 1px solid var(--wee-color-border);
+}
+
+.ap-card__title {
+	margin: 0;
+	padding: 0;
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-fs-lg);
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-card__head .ap-badge {
+	margin-left: 0;
+}
+
+.ap-split {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: calc(var(--wee-space) * 4);
+	margin-bottom: calc(var(--wee-space) * 4);
+}
+
+.ap-split__main {
+	flex: 2 1 calc(var(--wee-space) * 130);
+	min-width: 0;
+}
+
+.ap-split__side {
+	flex: 1 1 calc(var(--wee-space) * 75);
+	min-width: 0;
+}
+
+.ap-split .ap-card {
+	margin-bottom: 0;
+}
+
+.ap-split__main .ap-card + .ap-card {
+	margin-top: calc(var(--wee-space) * 4);
+}
+
+.ap-split__side .ap-table th {
+	width: auto;
+}
+
+/* Filter pills and field rows (P050, plan 4I). .ap-filters had no style before. Tokens only. */
+.ap-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--wee-space) * 2);
+	margin: 0 0 calc(var(--wee-space) * 4);
+}
+
+.ap-page .ap-filters a {
+	display: inline-block;
+	padding: var(--wee-space) calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-card);
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-control-fs);
+	text-decoration: none;
+}
+
+.ap-page .ap-filters a:hover {
+	background: var(--wee-color-muted);
+}
+
+.ap-page .ap-filters a[aria-current="true"] {
+	border-color: var(--wee-color-badge-primary-border);
+	background: var(--wee-color-accent);
+	color: var(--wee-color-accent-foreground);
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-page .ap-filters a:focus-visible {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: 2px;
+}
+
+.ap-limit-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--wee-space) * 6);
+}
+
+.ap-limit-field {
+	flex: 1 1 calc(var(--wee-space) * 60);
+	margin: 0;
+}
+
+.ap-limit-field label {
+	display: block;
+	margin-bottom: calc(var(--wee-space) * 2);
+	color: var(--wee-color-muted-foreground);
+}
+
+/* Approval Queue (P051, plan 4I). Tokens only. */
+.ap-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	margin: 0 0 calc(var(--wee-space) * 4);
+}
+
+.ap-toolbar label {
+	color: var(--wee-color-muted-foreground);
+}
+
+.ap-table .ap-nowrap {
+	white-space: nowrap;
+}
+
+.ap-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ap-card__title a:hover {
+	text-decoration: underline;
+}
+
+/* Request previews can hold a whole post: box them and let them scroll (P052). Tokens only. */
+.ap-table .ap-change {
+	min-width: calc(var(--wee-space) * 60);
+}
+
+.ap-table .ap-change code {
+	display: block;
+	max-height: calc(var(--wee-space) * 20);
+	overflow: auto;
+	margin: calc(var(--wee-space) * 1) 0 calc(var(--wee-space) * 2);
+	padding: calc(var(--wee-space) * 2);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-sm);
+	background: var(--wee-color-muted);
+	color: var(--wee-color-foreground);
+	white-space: pre-wrap;
+	word-break: break-word;
 }

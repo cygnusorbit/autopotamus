@@ -145,6 +145,38 @@ final class Keywords {
 	}
 
 	/**
+	 * One page of keywords with a status, optionally filtered by intent and a search word, newest first.
+	 *
+	 * @param string $status   active or archived.
+	 * @param string $intent   An intent id, or an empty string for any.
+	 * @param string $search   Part of the keyword, or an empty string.
+	 * @param int    $page     Page number from 1.
+	 * @param int    $per_page Rows per page.
+	 * @return array<int,array<string,string>>
+	 */
+	public static function query( string $status, string $intent, string $search, int $page, int $per_page ): array {
+		global $wpdb;
+		$intent = isset( self::intents()[ $intent ] ) ? $intent : '';
+		$like   = '' === $search ? '' : '%' . $wpdb->esc_like( $search ) . '%';
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE status = %s AND (%s = '' OR intent = %s) AND (%s = '' OR keyword LIKE %s) ORDER BY id DESC LIMIT %d OFFSET %d", Db::table( 'keywords' ), in_array( $status, self::STATUSES, true ) ? $status : 'active', $intent, $intent, $like, $like, $per_page, max( 0, ( max( 1, $page ) - 1 ) * $per_page ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Number of keywords that query() matches.
+	 *
+	 * @param string $status active or archived.
+	 * @param string $intent An intent id, or an empty string for any.
+	 * @param string $search Part of the keyword, or an empty string.
+	 */
+	public static function count( string $status, string $intent, string $search ): int {
+		global $wpdb;
+		$intent = isset( self::intents()[ $intent ] ) ? $intent : '';
+		$like   = '' === $search ? '' : '%' . $wpdb->esc_like( $search ) . '%';
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status = %s AND (%s = '' OR intent = %s) AND (%s = '' OR keyword LIKE %s)", Db::table( 'keywords' ), in_array( $status, self::STATUSES, true ) ? $status : 'active', $intent, $intent, $like, $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
+	}
+
+	/**
 	 * Refuse when the active keyword limit is reached.
 	 *
 	 * @return \WP_Error|null
@@ -153,7 +185,7 @@ final class Keywords {
 		$limit = self::limit();
 		if ( $limit > 0 && self::total( 'active' ) >= $limit ) {
 			/* translators: %d: keyword limit. */
-			return new \WP_Error( 'autopotamus_keyword_limit', sprintf( __( 'You have reached the limit of %d active keywords. Archive one or raise the limit in Settings.', 'autopotamus' ), $limit ) );
+			return new \WP_Error( 'autopotamus_keyword_limit', sprintf( __( 'You have reached the limit of %d active keywords. Archive one or raise the limit in SEO Settings.', 'autopotamus' ), $limit ) );
 		}
 		return null;
 	}
@@ -294,7 +326,7 @@ final class Keywords {
 	/**
 	 * Ability keyword_suggest: ask the default provider for keyword ideas from the Site Profile and an optional seed word. Nothing is saved except the review list.
 	 *
-	 * @param array $input seed (optional).
+	 * @param array $input seed, country and language (all optional; country and language default to the Site Profile).
 	 * @return array|\WP_Error
 	 */
 	public static function ability_suggest( array $input ) {
@@ -303,7 +335,17 @@ final class Keywords {
 		if ( '' === $seed && '' === $profile['niche'] ) {
 			return new \WP_Error( 'autopotamus_suggest', __( 'Type a seed word, or enter your niche in the Setup Wizard first.', 'autopotamus' ) );
 		}
-		$facts = SiteProfile::facts( array( 'niche', 'country', 'language', 'audience', 'outcome' ) );
+		$facts   = SiteProfile::facts( array( 'niche', 'audience', 'outcome' ) );
+		$country = isset( $input['country'] ) && is_scalar( $input['country'] ) ? mb_substr( sanitize_text_field( (string) $input['country'] ), 0, 80 ) : '';
+		$lang    = isset( $input['language'] ) && is_scalar( $input['language'] ) ? mb_substr( sanitize_text_field( (string) $input['language'] ), 0, 40 ) : '';
+		$country = '' !== $country ? $country : (string) $profile['country'];
+		$lang    = '' !== $lang ? $lang : (string) $profile['language'];
+		if ( '' !== $country ) {
+			$facts[] = __( 'Target country', 'autopotamus' ) . ': ' . $country;
+		}
+		if ( '' !== $lang ) {
+			$facts[] = __( 'Language', 'autopotamus' ) . ': ' . $lang;
+		}
 		if ( '' !== $seed ) {
 			$facts[] = __( 'Seed word', 'autopotamus' ) . ': ' . $seed;
 		}
@@ -314,7 +356,7 @@ final class Keywords {
 			$count,
 			implode( '. ', $facts )
 		);
-		$reply = Generator::complete( $prompt, (int) apply_filters( 'autopotamus_suggest_max_tokens', 400 ) );
+		$reply = Generator::complete( $prompt, (int) apply_filters( 'autopotamus_suggest_max_tokens', 400 ), 'seo' );
 		if ( is_wp_error( $reply ) ) {
 			return $reply;
 		}

@@ -80,7 +80,7 @@ abstract class Base implements Provider {
 		$response = wp_remote_post(
 			$this->generate_url( $model ),
 			array(
-				'timeout'     => 60,
+				'timeout'     => max( 10, min( 180, (int) \Autopotamus\Core\Settings::get( 'ai_timeout' ) ) ),
 				'redirection' => 0,
 				'headers'     => array_merge( $this->headers( $key ), array( 'Content-Type' => 'application/json' ) ),
 				'body'        => wp_json_encode( $this->generate_body( $model, $prompt, max( 1, $max_tokens ) ) ),

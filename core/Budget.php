@@ -29,6 +29,31 @@ final class Budget {
 	}
 
 	/**
+	 * A module's monthly cap in micro-dollars (0 when none is set).
+	 *
+	 * @param string $module Module id (see Generator::modules()).
+	 */
+	public static function module_cap_micro( string $module ): int {
+		$caps  = Settings::get( 'module_budget' );
+		$value = is_array( $caps ) && isset( $caps[ $module ] ) ? $caps[ $module ] : '';
+		return is_numeric( $value ) && (float) $value > 0 ? (int) round( (float) $value * 1000000 ) : 0;
+	}
+
+	/**
+	 * Cost recorded for a module since the start of this month (UTC), from the actions that belong to it.
+	 *
+	 * @param string $module Module id.
+	 */
+	public static function module_spent_micro( string $module ): int {
+		$modules = Generator::modules();
+		$total   = 0;
+		foreach ( (array) ( $modules[ $module ]['abilities'] ?? array() ) as $ability ) {
+			$total += Runs::cost_since_ability( gmdate( 'Y-m-01 00:00:00' ), (string) $ability );
+		}
+		return $total;
+	}
+
+	/**
 	 * Cost of one call from token counts and the owner's prices.
 	 *
 	 * @param int   $tokens_in  Input tokens.
