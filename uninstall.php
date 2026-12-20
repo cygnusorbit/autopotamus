@@ -1,0 +1,36 @@
+<?php
+/**
+ * Uninstall: keeps everything unless the owner switched on "delete data" in Settings. Content and tables are added here only when a patch creates them.
+ *
+ * @package Autopotamus
+ */
+
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+
+wp_clear_scheduled_hook( 'autopotamus_autopilot' );
+wp_clear_scheduled_hook( 'autopotamus_weekly_email' );
+
+$autopotamus_settings = get_option( 'autopotamus_settings' );
+if ( ! is_array( $autopotamus_settings ) || empty( $autopotamus_settings['delete_data'] ) ) {
+	return;
+}
+
+delete_option( 'autopotamus_settings' );
+delete_option( 'autopotamus_version' );
+delete_option( 'autopotamus_modules' );
+delete_option( 'autopotamus_secrets' );
+delete_option( 'autopotamus_db_version' );
+wp_clear_scheduled_hook( 'autopotamus_prune_runs' );
+global $wpdb;
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_runs' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_versions' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_approvals' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_keywords' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+delete_option( 'autopotamus_scratch' );
+delete_option( 'autopotamus_autopilot_state' );
+delete_option( 'autopotamus_weekly_email_state' );
+delete_post_meta_by_key( '_autopotamus_health' );
+delete_post_meta_by_key( '_autopotamus_refresh' );
+delete_option( 'autopotamus_wizard' );
+delete_option( 'autopotamus_profile' );
+delete_metadata( 'user', 0, 'autopotamus_nav_closed', '', true );

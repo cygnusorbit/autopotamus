@@ -1,0 +1,12 @@
+{
+  "core": null,
+  "phpVersion": "8.1",
+  "port": 8830,
+  "testsPort": 8831,
+  "plugins": [".", "../autopotamus-pro"],
+  "config": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "SCRIPT_DEBUG": true
+  }
+}

@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.distignore
+.DS_Store
+.patch-backups
+.wp-env.json
+.wp-env.override.json
+node_modules
+package.json
+package-lock.json
+scripts
+tests
+*.zip
+*.command

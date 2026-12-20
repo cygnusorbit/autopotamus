@@ -1,0 +1,15 @@
+{
+  "name": "autopotamus",
+  "version": "0.0.1",
+  "description": "Autopotamus: AI-powered self-SEO-ranking WordPress plugin (dev scripts only; uses the shared global wp-env).",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy"
+  }
+}

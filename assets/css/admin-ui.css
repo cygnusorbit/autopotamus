@@ -1,0 +1,261 @@
+/**
+ * Autopotamus admin components. Tokens only (assets/css/wee-tokens.css). Toggle-Slide switch: 36 x 20 track, 16 thumb,
+ * sized from the --wee-space token (4px): 9, 5 and 4 steps. The native checkbox stays in the page (visually hidden,
+ * same size as the track) so keyboard and screen readers work in every browser.
+ */
+.ap-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: flex-start;
+	gap: calc(var(--wee-space) * 3);
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.ap-toggle input[type="checkbox"] {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: calc(var(--wee-space) * 9);
+	height: calc(var(--wee-space) * 5);
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.ap-toggle__track {
+	position: relative;
+	flex: 0 0 calc(var(--wee-space) * 9);
+	width: calc(var(--wee-space) * 9);
+	height: calc(var(--wee-space) * 5);
+	border-radius: 999px;
+	background: var(--wee-toggle-off);
+	transition: background var(--wee-motion) ease;
+}
+
+.ap-toggle__thumb {
+	position: absolute;
+	top: calc(var(--wee-space) / 2);
+	left: calc(var(--wee-space) / 2);
+	width: calc(var(--wee-space) * 4);
+	height: calc(var(--wee-space) * 4);
+	border-radius: 50%;
+	background: var(--wee-toggle-thumb);
+	box-shadow: var(--wee-shadow-sm);
+	-webkit-transition: -webkit-transform var(--wee-motion) ease;
+	transition: transform var(--wee-motion) ease;
+}
+
+.ap-toggle input:checked + .ap-toggle__track {
+	background: var(--wee-toggle-on);
+}
+
+.ap-toggle input:checked + .ap-toggle__track .ap-toggle__thumb {
+	-webkit-transform: translateX(calc(var(--wee-space) * 4));
+	transform: translateX(calc(var(--wee-space) * 4));
+}
+
+.ap-toggle input:focus-visible + .ap-toggle__track {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: 2px;
+}
+
+.ap-toggle input:disabled + .ap-toggle__track {
+	opacity: 0.5;
+}
+
+.ap-toggle__text {
+	display: block;
+	padding-top: 1px;
+}
+
+.ap-toggle__label {
+	display: block;
+	font-size: var(--wee-control-fs);
+	font-weight: var(--wee-fw-medium);
+	color: var(--wee-color-foreground);
+}
+
+.ap-toggle__desc {
+	display: block;
+	margin-top: calc(var(--wee-space) / 2);
+	font-size: var(--wee-fs-sm);
+	color: var(--wee-color-muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ap-toggle__track,
+	.ap-toggle__thumb {
+		transition: none;
+	}
+}
+
+/* Card, table, badge (P007). Tokens only. */
+.ap-card {
+	box-sizing: border-box;
+	max-width: var(--wee-content-w);
+	margin: 0 0 calc(var(--wee-space) * 4);
+	padding: var(--wee-card-py) var(--wee-card-px);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-lg);
+	background: var(--wee-color-card);
+	color: var(--wee-color-card-foreground);
+	box-shadow: var(--wee-shadow-sm);
+	overflow-x: auto;
+}
+
+/* Small forms that sit next to each other, such as Approve and Reject (P034). */
+.ap-inline {
+	display: inline-block;
+	vertical-align: top;
+	margin: 0 calc(var(--wee-space) * 2) calc(var(--wee-space) * 2) 0;
+}
+
+.ap-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.ap-table th,
+.ap-table td {
+	padding: var(--wee-table-cell-py) var(--wee-table-cell-px);
+	border-top: 1px solid var(--wee-color-border);
+	text-align: left;
+	vertical-align: top;
+	font-size: var(--wee-fs-body);
+}
+
+.ap-table tr:first-child th,
+.ap-table tr:first-child td {
+	border-top: 0;
+}
+
+.ap-table th {
+	width: 30%;
+	color: var(--wee-color-muted-foreground);
+	font-weight: var(--wee-fw-medium);
+}
+
+.ap-badge {
+	display: inline-block;
+	margin-left: calc(var(--wee-space) * 2);
+	padding: 0 var(--wee-badge-px);
+	border-radius: var(--wee-radius-sm);
+	font-size: var(--wee-fs-xs);
+	font-weight: var(--wee-fw-semibold);
+	line-height: var(--wee-badge-h-sm);
+}
+
+.ap-badge--ok {
+	color: var(--wee-color-badge-new);
+}
+
+.ap-badge--bad {
+	color: var(--wee-color-destructive);
+}
+
+.ap-subtitle {
+	margin: calc(var(--wee-space) * 6) 0 calc(var(--wee-space) * 3);
+	font-size: var(--wee-fs-xl);
+	font-weight: var(--wee-fw-semibold);
+}
+
+/* Table header cells and pagination (P010). */
+.ap-table thead th {
+	width: auto;
+	color: var(--wee-color-foreground);
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-pagination a,
+.ap-pagination span {
+	margin-right: calc(var(--wee-space) * 2);
+	color: var(--wee-color-link);
+}
+
+/* Dashboard (P026, plan 4H). Tokens only. */
+.ap-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: calc(var(--wee-space) * 3);
+}
+
+.ap-stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wee-space);
+	padding: calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-muted);
+}
+
+.ap-stat__label {
+	color: var(--wee-color-muted-foreground);
+	font-size: var(--wee-fs-sm);
+}
+
+.ap-stat__value {
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-fs-3xl);
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-chart {
+	display: block;
+	width: 100%;
+	height: 120px;
+}
+
+.ap-chart__bar {
+	fill: var(--wee-color-primary);
+}
+
+.ap-chart__bar:hover {
+	fill: var(--wee-color-primary-hover);
+}
+
+.ap-chart__axis {
+	display: flex;
+	justify-content: space-between;
+	margin: calc(var(--wee-space) * 2) 0 0;
+	color: var(--wee-color-muted-foreground);
+	font-size: var(--wee-fs-xs);
+}
+
+/* Refresh proposals (P032): old and new text side by side; stacks on narrow screens. Tokens only. */
+.ap-compare {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: calc(var(--wee-space) * 3);
+}
+
+.ap-compare__col {
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	padding: calc(var(--wee-space) * 3);
+	max-height: 420px;
+	overflow: auto;
+	color: var(--wee-color-foreground);
+}
+
+.ap-compare__col img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Weekly email (P037): email preview. Tokens only. */
+.ap-preview {
+	margin: calc(var(--wee-space) * 2) 0 0;
+	padding: calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-muted);
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-fs-sm);
+	max-height: 420px;
+	overflow: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
