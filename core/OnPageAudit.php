@@ -160,7 +160,7 @@ final class OnPageAudit {
 	 */
 	public static function plain( string $html ): string {
 		$html = (string) preg_replace( '~<(script|style)\b.*?</\1>~is', ' ', $html );
-		$text = html_entity_decode( strip_tags( $html ), ENT_QUOTES, 'UTF-8' );
+		$text = html_entity_decode( (string) preg_replace( '~<[^>]*>~', ' ', $html ), ENT_QUOTES, 'UTF-8' );
 		return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
 	}
 

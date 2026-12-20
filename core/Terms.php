@@ -126,7 +126,7 @@ final class Terms {
 			return array();
 		}
 		$marks = implode( ',', array_fill( 0, count( $lead_ids ), '%d' ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT m.lead_id, t.id, t.name FROM %i m INNER JOIN %i t ON t.id = m.term_id WHERE t.kind = %s AND m.lead_id IN ({$marks}) ORDER BY t.name ASC", array_merge( array( Db::table( 'term_map' ), Db::table( 'terms' ), $kind ), $lead_ids ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own tables; the marks are only %d.
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT m.lead_id, t.id, t.name FROM %i m INNER JOIN %i t ON t.id = m.term_id WHERE t.kind = %s AND m.lead_id IN ({$marks}) ORDER BY t.name ASC", array_merge( array( Db::table( 'term_map' ), Db::table( 'terms' ), $kind ), $lead_ids ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own tables; the marks are only %d.
 		$out   = array();
 		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
 			$out[ (int) $row['lead_id'] ][ (int) $row['id'] ] = (string) $row['name'];
@@ -162,7 +162,7 @@ final class Terms {
 		$valid    = array();
 		if ( $term_ids ) {
 			$marks = implode( ',', array_fill( 0, count( $term_ids ), '%d' ) );
-			$found = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE kind = %s AND id IN ({$marks})", array_merge( array( Db::table( 'terms' ), $kind ), $term_ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table; the marks are only %d.
+			$found = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE kind = %s AND id IN ({$marks})", array_merge( array( Db::table( 'terms' ), $kind ), $term_ids ) ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table; the marks are only %d.
 			$valid = array_map( 'intval', is_array( $found ) ? $found : array() );
 		}
 		$wpdb->query( $wpdb->prepare( 'DELETE m FROM %i m INNER JOIN %i t ON t.id = m.term_id WHERE m.lead_id = %d AND t.kind = %s', Db::table( 'term_map' ), Db::table( 'terms' ), $lead_id, $kind ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own tables.

@@ -96,18 +96,49 @@ final class AdvertsPage {
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Adverts on your public pages', 'autopotamus' ), $on ? __( 'On', 'autopotamus' ) : __( 'Off', 'autopotamus' ), $on ? 'ok' : 'warn', Menu::url( 'rev_settings' ) );
 		echo '<p class="ap-muted">' . esc_html( $on ? __( 'Slots that are switched on show on single posts. Turn this off in Revenue Settings to hide every advert at once.', 'autopotamus' ) : __( 'Nothing shows on your public pages while this is off. Switch it on in Revenue Settings when your slots are ready.', 'autopotamus' ) ) . '</p></div>';
-		$view = isset( $_GET['view'] ) && 'groups' === sanitize_key( wp_unslash( $_GET['view'] ) ) ? 'groups' : 'slots'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of what to show.
+		$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : 'slots';
+		$view = in_array( $view, array( 'groups', 'report' ), true ) ? $view : 'slots'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of what to show.
 		Ui::sub_tabs(
 			array(
 				'slots'  => array( __( 'Slots', 'autopotamus' ), add_query_arg( 'view', 'slots', Menu::url( 'rev_adverts' ) ) ),
 				'groups' => array( __( 'Groups', 'autopotamus' ), add_query_arg( 'view', 'groups', Menu::url( 'rev_adverts' ) ) ),
+				'report' => array( __( 'Report', 'autopotamus' ), add_query_arg( 'view', 'report', Menu::url( 'rev_adverts' ) ) ),
 			),
 			$view,
 			static function () use ( $view ): void {
-				'groups' === $view ? self::groups_view() : self::slots_view();
+				if ( 'report' === $view ) {
+					self::report_view();
+				} else {
+					'groups' === $view ? self::groups_view() : self::slots_view();
+				}
 			},
 			__( 'Advert Manager views', 'autopotamus' )
 		);
+	}
+
+	/**
+	 * Report: views and clicks per slot and advert, last 30 days.
+	 */
+	private static function report_view(): void {
+		$rows  = \Autopotamus\Core\AdvertStats::report( 30 );
+		$slots = Adverts::slots();
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Advert report', 'autopotamus' ), __( 'Last 30 days', 'autopotamus' ), 'info', Menu::url( 'rev_settings' ) );
+		if ( ! \Autopotamus\Core\AdvertStats::enabled() ) {
+			echo '<p class="ap-muted">' . esc_html__( 'Counting is off. Switch on "Count views and clicks on adverts" in Revenue Settings to fill this report. Earlier counts stay here.', 'autopotamus' ) . '</p>';
+		}
+		if ( ! $rows ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No counts yet.', 'autopotamus' ) . '</p></div>';
+			return;
+		}
+		echo '<table class="ap-table"><thead><tr><th>' . esc_html__( 'Slot', 'autopotamus' ) . '</th><th>' . esc_html__( 'Advert', 'autopotamus' ) . '</th><th class="ap-num">' . esc_html__( 'Views', 'autopotamus' ) . '</th><th class="ap-num">' . esc_html__( 'Clicks', 'autopotamus' ) . '</th><th class="ap-num">' . esc_html__( 'Click rate', 'autopotamus' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$offer = Offers::get( (int) $row['offer_id'] );
+			$views = (int) $row['views'];
+			$rate  = $views > 0 ? number_format_i18n( 100 * (int) $row['clicks'] / $views, 1 ) . '%' : '-';
+			echo '<tr><td>' . esc_html( \Autopotamus\Core\Placement::label( (string) $row['slot'], $slots ) ) . '</td><td>' . esc_html( $offer ? (string) $offer['name'] : '#' . (int) $row['offer_id'] ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( $views ) ) . '</td><td class="ap-num">' . esc_html( number_format_i18n( (int) $row['clicks'] ) ) . '</td><td class="ap-num">' . esc_html( $rate ) . '</td></tr>';
+		}
+		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'A view is counted when at least half of the advert has been on screen. Counts are approximate: some visitors block scripts, and some automated visits may still be counted.', 'autopotamus' ) . '</p></div>';
 	}
 
 	/**

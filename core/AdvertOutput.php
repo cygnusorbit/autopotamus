@@ -46,6 +46,7 @@ final class AdvertOutput {
 			return $content;
 		}
 		$post_id = (int) get_the_ID();
+		$tests   = Placement::tests();
 		$after   = array();
 		$end     = array();
 		foreach ( Adverts::slots() as $id => $slot ) {
@@ -53,6 +54,14 @@ final class AdvertOutput {
 				continue;
 			}
 			if ( 'after_paragraph' === $slot['place'] ) {
+				$slot['key'] = (string) $id;
+				if ( isset( $tests[ $id ] ) ) {
+					$variant     = Placement::variant( (string) $id, $post_id );
+					$slot['key'] = $id . '_' . $variant;
+					if ( 'b' === $variant ) {
+						$slot['para'] = $tests[ $id ]['para_b'];
+					}
+				}
 				$after[ (string) $id ] = $slot;
 			} elseif ( 'end_of_post' === $slot['place'] ) {
 				$end[ (string) $id ] = $slot;
@@ -106,6 +115,7 @@ final class AdvertOutput {
 		}
 		$on      = Networks::enabled();
 		$weights = array();
+		$offers  = array();
 		foreach ( $groups[ $slot['group'] ]['items'] as $offer_id => $weight ) {
 			$offer = Offers::get( (int) $offer_id );
 			if ( ! $offer || 'active' !== $offer['status'] ) {
@@ -115,31 +125,52 @@ final class AdvertOutput {
 				continue;
 			}
 			$weights[ (int) $offer_id ] = (int) $weight;
+			$offers[ (int) $offer_id ]  = $offer;
 		}
-		$picked = Adverts::pick( $weights, $post_id . '|' . $id . '|' . (string) (int) floor( time() / Adverts::ROTATE ) );
+		$weights = Engine::adjust( $weights, $offers );
+		$picked  = Adverts::pick( $weights, $post_id . '|' . $id . '|' . (string) (int) floor( time() / Adverts::ROTATE ) );
 		$offer  = $picked > 0 ? Offers::get( $picked ) : null;
 		if ( ! $offer ) {
 			return '';
 		}
 		++self::$shown;
 		self::style();
-		return self::offer_html( $offer );
+		self::track_script();
+		return self::offer_html( $offer, isset( $slot['key'] ) ? (string) $slot['key'] : $id );
 	}
 
 	/**
 	 * Markup of one offer.
 	 *
-	 * @param array $offer Offer row.
+	 * @param array  $offer Offer row.
+	 * @param string $slot  Slot id, only for the counts.
 	 */
-	public static function offer_html( array $offer ): string {
+	public static function offer_html( array $offer, string $slot = '' ): string {
 		$aff   = 'affiliate' === $offer['kind'];
 		$label = $aff ? __( 'Advert', 'autopotamus' ) : __( 'From this site', 'autopotamus' );
-		$html  = '<aside class="ap-advert" aria-label="' . esc_attr( $label ) . '"><span class="ap-advert__label">' . esc_html( $label ) . '</span> ';
+		$track = '' !== $slot && AdvertStats::enabled() ? ' data-ap-slot="' . esc_attr( $slot ) . '" data-ap-offer="' . esc_attr( (string) (int) $offer['id'] ) . '"' : '';
+		$html  = '<aside class="ap-advert"' . $track . ' aria-label="' . esc_attr( $label ) . '"><span class="ap-advert__label">' . esc_html( $label ) . '</span> ';
 		$html .= '<a class="ap-advert__link" href="' . esc_url( (string) $offer['url'] ) . '"' . ( $aff ? ' rel="sponsored nofollow"' : '' ) . '>' . esc_html( (string) $offer['name'] ) . '</a>';
 		if ( $aff ) {
 			$html .= '<span class="ap-advert__disc">' . esc_html( Networks::disclosure( (string) $offer['network'] ) ) . '</span>';
 		}
 		return $html . '</aside>';
+	}
+
+	/**
+	 * The counting script, once, in the footer, only when counting is switched on. It sends daily counts to this site's own address.
+	 */
+	private static function track_script(): void {
+		if ( ! AdvertStats::enabled() || wp_script_is( 'autopotamus-advert-count', 'enqueued' ) ) {
+			return;
+		}
+		wp_register_script( 'autopotamus-advert-count', false, array(), AUTOPOTAMUS_VERSION, true );
+		wp_enqueue_script( 'autopotamus-advert-count' );
+		$js = "(function(d,u){if(navigator.webdriver){return;}var q=[],t=0;function f(){t=0;if(!q.length){return;}var b=JSON.stringify({e:q.splice(0,10)});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'application/json'})))){fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}}catch(x){}}"
+			. "function a(n,k){q.push({s:n.getAttribute('data-ap-slot'),o:+n.getAttribute('data-ap-offer'),t:k});if(!t){t=setTimeout(f,1500);}}"
+			. "var n=d.querySelectorAll('.ap-advert[data-ap-slot]');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);a(e.target,'v');}});},{threshold:.5});n.forEach(function(e){io.observe(e);});}"
+			. "d.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.ap-advert[data-ap-slot] a');if(l){a(l.closest('.ap-advert'),'c');f();}});addEventListener('pagehide',f);})(document," . wp_json_encode( rest_url( 'autopotamus/v1/track' ) ) . ');';
+		wp_add_inline_script( 'autopotamus-advert-count', $js );
 	}
 
 	/**

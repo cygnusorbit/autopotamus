@@ -3,11 +3,11 @@ Tags: seo, ai, content, keywords, leads
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.0.3
+Stable tag: 0.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI-powered plugin that plans, writes and measures toward your target keywords and leads. Writes drafts that wait for your approval, tracks keywords and rankings, and manages adverts. Early development: more modules are still being built.
+AI-powered plugin that plans, writes and measures toward your keywords and leads. Drafts wait for your approval.
 
 == Description ==
 
@@ -35,6 +35,7 @@ Autopotamus uses no hosted service of its own. It makes external calls only when
 
 * Google Search Console (oauth2.googleapis.com and www.googleapis.com): only when you paste your own service-account key on the SEO Settings screen, enter your property and switch Search Console on. Once a day (and when you press Fetch now) the plugin sends Google a signed sign-in request made from your key, then asks for the search queries and the page addresses your site got in the last 56 days (read-only). It sends no visitor data and no post content. Switch it off or press Disconnect and nothing more is sent; Disconnect also deletes the key, the stored positions and the stored page figures. Google's terms: https://policies.google.com/terms and privacy policy: https://policies.google.com/privacy
 * Google AdSense (pagead2.googlesyndication.com): only when you paste your own AdSense code into a unit on the AdSense screen and switch AdSense on. The plugin itself sends nothing to Google. The code you saved is printed on your single posts, so your visitors' browsers load Google's script and Google may set cookies, as described in Google's terms. Where the law requires consent (for example in the EEA, UK and Switzerland) you need a consent tool. Terms: https://policies.google.com/terms
+* Pages you type in Competitor Check (any website): only when you press "Check pages" on SEO Manager, Competitor Check, the plugin requests each address you typed, once, from your server (not from your visitors' browsers), with a plain request that names the plugin and your site address. Requests to private network addresses (other than your own site) are refused. Nothing from your site is sent in the request. The pages' text is read and counted on your site and only the figures and headings are kept, for one hour, for you only. Each website's own terms apply.
 
 No visitor data is sent by this version. The text sent is the prompt you type on the Activity Log screen and, when you press "Suggest keywords" on the Keywords and Topics screen, a short prompt built from your niche, target country, language, audience, main outcome and the seed word you typed. When you press "Generate draft" on the AI Writer screen, two prompts go to your default provider: one built from your Site Profile (niche, country, language, audience, tone, reading level, words to avoid), the keyword and its intent, and one that adds the outline the AI wrote. The reply is saved as a draft in your own database and is never published. Your keyword list stays in your own database. The Activity Log stores no prompts or replies, only which ability ran, the provider, token counts and the estimated cost. AI features do not run until you set a monthly budget. A separate table keeps the before and after text of changes the plugin makes, so you can undo them. It stays in your own database and is deleted after 90 days. Requests that need approval and come from outside the admin screens (REST, MCP or scheduled jobs) are kept in a queue table in your database, with the input they were sent, for 90 days. Keys are stored encrypted in your database and are never shown again. When features that connect to other outside services are added (image APIs, Search Console, Affigato), each one will be off until you opt in and will be listed here with what is sent and where.
 
@@ -58,6 +59,16 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 2. Activate it through the Plugins screen.
 
 == Changelog ==
+
+= 0.0.4 =
+* Settings, Modules: Toggle-Slide switches to turn Social Media, Revenue Manager, SEO Manager, Autopilot and Leads on or off. Everything is on by default. Off hides the module's screens and stops its public or scheduled work; nothing is deleted, so switching it on again restores it. Leads keeps its email send queue and unsubscribe page working while off.
+* Settings, MCP and Abilities: lists what AI agents could ask Autopotamus to do. Every action is private until you switch it on. An agent connects through the free WordPress MCP Adapter plugin (not installed by Autopotamus) and always acts as the signed-in user, so it can never do more than that user may. Medium and high risk actions wait in the Approval Queue for you. Nothing is sent anywhere by Autopotamus itself.
+* SEO Manager, Competitor Check: type up to 3 competitor page addresses (and optionally pick one of your own posts) and compare word count, headings, images, links and FAQ markup, with a list of competitor headings your post does not seem to cover. It reads only the pages you type, one request each, when you press the button.
+* Revenue Manager, Affigato Offers: if the Affigato plugin is active on the same site, lists its Creatives (banners and text links) and copies the ones you choose into your Offers as Own offers, with the destination address unchanged. Nothing is sent anywhere and Autopotamus works without Affigato.
+* Plugin Check clean-up: removed strip_tags() and suppress_filters, sanitised the keyword filter in On-Page Audit, documented the nonce checks on form screens, and shortened the readme short description and upgrade notice to the allowed length.
+* Revenue Manager, Advert report: an optional switch in Revenue Settings (OFF by default) counts how often each advert is seen and clicked. A small script on pages that show an advert sends daily totals to your own site only. No cookies, no IP addresses, no personal data and no outside service. The counts show in Advert Manager, Report.
+* Revenue Manager, Smart Placement: test two paragraph positions for one slot. Posts are split by post number, so each post always shows one position and page caches stay correct. A winner needs at least 200 views in each position and a clear difference in click rate, and nothing changes until you press Use. It needs the counts above. No outside service.
+* Revenue Manager, Monetization Engine: a switch in Revenue Settings (OFF by default, needs the counts) lets each group show adverts with a higher click rate more often. You can enter your own value of one click per network; nothing is read from a network. Nothing is hidden or redirected, every advert keeps at least a quarter of its share, and an advert with under 50 views stays at its normal share while it learns.
 
 = 0.0.3 =
 * Social Media, step 8c: Calendar (a month of posts listed by day, with links to review or edit each one), Repurpose (turns one of your published articles into one draft per connected account, written by rules or, if you switch it on, by your own AI provider; it only makes drafts, nothing is sent) and Analytics (waiting, scheduled and failed posts, posts per account, and sign-ups that came through tagged social links).
@@ -152,8 +163,11 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 
 == Upgrade Notice ==
 
+= 0.0.4 =
+Adds module switches, Competitor Check, Affigato Offers, MCP and Abilities, an advert report, Smart Placement tests and a Monetization Engine. Counting and the engine are off until you switch them on.
+
 = 0.0.3 =
-Adds Leads (sign-up form, contacts, campaigns, sending with your own SMTP), Social Media (Facebook, Instagram and X, every post approved by you first), a rebuilt Dashboard, Reports with CSV export, module colours and more Settings screens. Everything that sends or posts is off until you switch it on.
+Adds Leads, Social Media (every post approved by you first), a rebuilt Dashboard, Reports with CSV export, module switches, Redirects and Competitor Check. Anything that sends or posts is off until you switch it on.
 
 = 0.0.2 =
 Adds SEO Manager tools (topic map, calendar, link building, optional Search Console), Revenue Manager (offers, adverts, AdSense) and AI Settings. Search Console is off until you connect it.

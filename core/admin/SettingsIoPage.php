@@ -57,12 +57,12 @@ final class SettingsIoPage {
 	public static function import(): void {
 		self::guard( self::IMPORT );
 		$back = Menu::url( 'set_io' );
-		if ( empty( $_POST['confirm'] ) ) {
+		if ( empty( $_POST['confirm'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability are checked in guard() before this runs.
 			Notices::flash( 'error', __( 'Switch on "Yes, replace my settings with the file" first.', 'autopotamus' ) );
 			wp_safe_redirect( $back );
 			exit;
 		}
-		$file  = isset( $_FILES['settings_file'] ) && is_array( $_FILES['settings_file'] ) ? $_FILES['settings_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part is checked below; the file is read from the PHP temp file only.
+		$file  = isset( $_FILES['settings_file'] ) && is_array( $_FILES['settings_file'] ) ? $_FILES['settings_file'] : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part is checked below; the file is read from the PHP temp file only.
 		$error = isset( $file['error'] ) ? (int) $file['error'] : UPLOAD_ERR_NO_FILE;
 		$tmp   = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 		$name  = isset( $file['name'] ) ? sanitize_file_name( (string) $file['name'] ) : '';

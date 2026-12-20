@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Db {
 
-	public const VERSION = 12;
+	public const VERSION = 13;
 	public const OPTION  = 'autopotamus_db_version';
 
 	/**
@@ -252,6 +252,17 @@ final class Db {
   error varchar(190) NOT NULL DEFAULT '',
   PRIMARY KEY  (id),
   KEY status_sched (status,scheduled_at)
+) {$charset};"
+		);
+		$adv_stats = self::table( 'advert_stats' );
+		dbDelta(
+			"CREATE TABLE {$adv_stats} (
+  day date NOT NULL,
+  slot varchar(40) NOT NULL,
+  offer_id bigint(20) unsigned NOT NULL,
+  views int(10) unsigned NOT NULL DEFAULT 0,
+  clicks int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (day,slot,offer_id)
 ) {$charset};"
 		);
 		update_option( self::OPTION, self::VERSION, false );

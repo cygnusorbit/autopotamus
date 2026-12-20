@@ -21,7 +21,7 @@ final class OnPageAuditPage {
 	 */
 	public static function render(): void {
 		$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice, nothing is saved.
-		$keyword = isset( $_GET['keyword'] ) ? Keywords::normalize( wp_unslash( $_GET['keyword'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice.
+		$keyword = isset( $_GET['keyword'] ) ? Keywords::normalize( sanitize_text_field( wp_unslash( $_GET['keyword'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice.
 		$posts   = get_posts(
 			array(
 				'post_type'        => array( 'post', 'page' ),

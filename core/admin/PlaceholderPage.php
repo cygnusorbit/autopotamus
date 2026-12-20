@@ -60,18 +60,13 @@ final class PlaceholderPage {
 			// Content Generation.
 			// Social Media.
 			// Revenue Manager.
-			'rev_affigato'      => self::row( __( 'Affigato Offers', 'autopotamus' ), 'revenue', 30, 5, __( 'Offers read from Affigato. Links are never changed.', 'autopotamus' ) ),
-			'rev_placement'     => self::row( __( 'Smart Placement', 'autopotamus' ), 'revenue', 60, 5, __( 'Tests of ad size and position with limits that protect the reader.', 'autopotamus' ) ),
-			'rev_engine'        => self::row( __( 'Monetization Engine', 'autopotamus' ), 'revenue', 70, 5, __( 'Chooses which offer fills each slot by expected earnings per view.', 'autopotamus' ) ),
 			// SEO Manager.
-			'seo_competitor'    => self::row( __( 'Competitor Check', 'autopotamus' ), 'seo', 60, 6, __( 'Compare a keyword with the pages that already rank for it.', 'autopotamus' ) ),
 			// Autopilot.
 			'autopilot_ran'     => self::row( __( 'What ran', 'autopotamus' ), 'autopilot', 20, 9, __( 'Every Autopilot run with its result. The Activity Log lists all runs today.', 'autopotamus' ) ),
 			'autopilot_settings' => self::row( __( 'Settings', 'autopotamus' ), 'autopilot', 90, 9, __( 'More Autopilot options. The switch, the weekly limit and the daily time are on Rules today.', 'autopotamus' ) ),
 			// Leads.
 			// AI Settings.
 			// Settings.
-			'set_mcp'           => self::row( __( 'MCP and Abilities', 'autopotamus' ), 'settings', 14, 9, __( 'What other tools may ask this plugin to do.', 'autopotamus' ) ),
 			'set_api'           => self::row( __( 'API and Webhooks', 'autopotamus' ), 'settings', 16, 9, __( 'An API key and webhooks for other tools.', 'autopotamus' ) ),
 		);
 	}

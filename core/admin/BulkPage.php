@@ -64,19 +64,19 @@ final class BulkPage {
 			Notices::flash( 'error', __( 'Switch on at least one keyword.', 'autopotamus' ) );
 			return;
 		}
-		$template = isset( $_POST['template_id'] ) ? sanitize_key( wp_unslash( $_POST['template_id'] ) ) : '';
+		$template = isset( $_POST['template_id'] ) ? sanitize_key( wp_unslash( $_POST['template_id'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability are checked in guard() before this runs.
 		if ( '' !== $template && ! Templates::get( $template ) ) {
 			Notices::flash( 'error', __( 'That template no longer exists.', 'autopotamus' ) );
 			return;
 		}
-		$when  = isset( $_POST['start'] ) ? sanitize_text_field( wp_unslash( $_POST['start'] ) ) : '';
+		$when  = isset( $_POST['start'] ) ? sanitize_text_field( wp_unslash( $_POST['start'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability are checked in guard() before this runs.
 		$start = \DateTimeImmutable::createFromFormat( 'Y-m-d\TH:i', $when, wp_timezone() );
 		if ( ! $start ) {
 			Notices::flash( 'error', __( 'Choose a start date and time.', 'autopotamus' ) );
 			return;
 		}
 		$at    = max( time(), $start->getTimestamp() );
-		$added = Bulk::add( Bulk::plan( $chosen, $template, $at, isset( $_POST['per_day'] ) ? absint( $_POST['per_day'] ) : 1 ), get_current_user_id() );
+		$added = Bulk::add( Bulk::plan( $chosen, $template, $at, isset( $_POST['per_day'] ) ? absint( $_POST['per_day'] ) : 1 ), get_current_user_id() ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability are checked in guard() before this runs.
 		/* translators: %d: number of keywords. */
 		Notices::flash( $added > 0 ? 'success' : 'error', $added > 0 ? sprintf( _n( 'Planned %d keyword.', 'Planned %d keywords.', $added, 'autopotamus' ), $added ) : __( 'Nothing was added: those keywords are already waiting, or the queue is full.', 'autopotamus' ) );
 	}

@@ -19,7 +19,7 @@ final class DataTools {
 	private const NOT_EXPORTED = array( 'autopilot_user', 'weekly_email_to' );
 
 	/** Settings that act on the public site or send email: an import never switches them on. */
-	private const NEVER_SWITCHED_ON = array( 'autopilot_on', 'weekly_email_on', 'rev_adverts_on', 'rev_adsense_on', 'leads_form_on' );
+	private const NEVER_SWITCHED_ON = array( 'autopilot_on', 'weekly_email_on', 'rev_adverts_on', 'rev_track_on', 'rev_engine_on', 'rev_adsense_on', 'leads_form_on' );
 
 	/**
 	 * Tables Autopotamus keeps, by table key.

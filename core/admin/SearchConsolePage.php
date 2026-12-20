@@ -51,9 +51,9 @@ final class SearchConsolePage {
 	 * Save the property, the key (when one is pasted) and the switch.
 	 */
 	private static function save(): void {
-		$site = isset( $_POST['site'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['site'] ) ) ) : '';
-		$json = isset( $_POST['key'] ) ? trim( (string) wp_unslash( $_POST['key'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed and validated by parse_key(); only two fields are kept.
-		$on   = ! empty( $_POST['on'] );
+		$site = isset( $_POST['site'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['site'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability are checked in guard() before this runs.
+		$json = isset( $_POST['key'] ) ? trim( (string) wp_unslash( $_POST['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed and validated by parse_key(); only two fields are kept.
+		$on   = ! empty( $_POST['on'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability are checked in guard() before this runs.
 		if ( '' !== $site && ! SearchConsole::valid_site( $site ) ) {
 			Notices::flash( 'error', __( 'The property must look like sc-domain:example.com or https://example.com/.', 'autopotamus' ) );
 			return;

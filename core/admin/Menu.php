@@ -86,6 +86,8 @@ final class Menu {
 			'wizard'         => array( __( 'Setup Wizard', 'autopotamus' ), array( WizardPage::class, 'render' ), 'settings', 5, '' ),
 			'appearance'     => array( __( 'Appearance', 'autopotamus' ), array( AppearancePage::class, 'render' ), 'settings', 18, '' ),
 			'status'         => array( __( 'Status', 'autopotamus' ), array( StatusPage::class, 'render' ), 'settings', 20, '' ),
+			'set_mcp'        => array( __( 'MCP and Abilities', 'autopotamus' ), array( McpPage::class, 'render' ), 'settings', 14, '' ),
+			'set_modules'    => array( __( 'Modules', 'autopotamus' ), array( ModulesPage::class, 'render' ), 'settings', 6, '' ),
 			'set_performance' => array( __( 'Performance', 'autopotamus' ), array( PerformancePage::class, 'render' ), 'settings', 8, '' ),
 			'set_languages'  => array( __( 'Languages', 'autopotamus' ), array( LanguagesPage::class, 'render' ), 'settings', 12, '' ),
 			'set_io'         => array( __( 'Import and Export', 'autopotamus' ), array( SettingsIoPage::class, 'render' ), 'settings', 24, '' ),
@@ -95,6 +97,7 @@ final class Menu {
 			'seo_ranking'    => array( __( 'Ranking Health', 'autopotamus' ), array( RankHealthPage::class, 'render' ), 'seo', 50, '' ),
 			'seo_rank_tracker' => array( __( 'Rank Tracker', 'autopotamus' ), array( RankTrackerPage::class, 'render' ), 'seo', 85, '' ),
 			'seo_calendar'   => array( __( 'Content Calendar', 'autopotamus' ), array( ContentCalendarPage::class, 'render' ), 'seo', 70, '' ),
+			'seo_competitor' => array( __( 'Competitor Check', 'autopotamus' ), array( CompetitorPage::class, 'render' ), 'seo', 60, '' ),
 			'seo_redirects'  => array( __( 'Redirects', 'autopotamus' ), array( RedirectsPage::class, 'render' ), 'seo', 75, '' ),
 			'seo_links'      => array( __( 'Link Building', 'autopotamus' ), array( LinkBuildingPage::class, 'render' ), 'seo', 80, '' ),
 			'seo_settings'   => array( __( 'Settings', 'autopotamus' ), array( SeoSettingsPage::class, 'render' ), 'seo', 90, '' ),
@@ -121,8 +124,11 @@ final class Menu {
 			'leads_settings' => array( __( 'Settings', 'autopotamus' ), array( LeadSettingsPage::class, 'render' ), 'leads', 99, '' ),
 			'rev_offers'     => array( __( 'Offers', 'autopotamus' ), array( OffersPage::class, 'render' ), 'revenue', 10, '' ),
 			'rev_networks'   => array( __( 'Affiliate Networks', 'autopotamus' ), array( NetworksPage::class, 'render' ), 'revenue', 20, '' ),
+			'rev_affigato'   => array( __( 'Affigato Offers', 'autopotamus' ), array( AffigatoPage::class, 'render' ), 'revenue', 30, '' ),
 			'rev_adverts'    => array( __( 'Advert Manager', 'autopotamus' ), array( AdvertsPage::class, 'render' ), 'revenue', 40, '' ),
 			'rev_adsense'    => array( __( 'AdSense', 'autopotamus' ), array( AdSensePage::class, 'render' ), 'revenue', 50, '' ),
+			'rev_placement'  => array( __( 'Smart Placement', 'autopotamus' ), array( PlacementPage::class, 'render' ), 'revenue', 60, '' ),
+			'rev_engine'     => array( __( 'Monetization Engine', 'autopotamus' ), array( EnginePage::class, 'render' ), 'revenue', 70, '' ),
 			'rev_settings'   => array( __( 'Settings', 'autopotamus' ), array( RevenueSettingsPage::class, 'render' ), 'revenue', 90, '' ),
 		);
 		if ( \Autopotamus\Core\Log::enabled() ) {
@@ -167,6 +173,9 @@ final class Menu {
 				continue;
 			}
 			if ( ! empty( $page['module'] ) && ! Modules::is_enabled( (string) $page['module'] ) ) {
+				continue;
+			}
+			if ( isset( $page['group'] ) && is_string( $page['group'] ) && ! \Autopotamus\Core\CoreModules::is_on( $page['group'] ) ) {
 				continue;
 			}
 			$page['group'] = isset( $page['group'] ) && is_string( $page['group'] ) ? $page['group'] : '';

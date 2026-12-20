@@ -281,7 +281,7 @@ final class Leads {
 		list( $where, $args ) = self::where( $filters );
 		$per    = max( 1, $per );
 		$offset = max( 0, $page - 1 ) * $per;
-		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( array( Db::table( 'leads' ) ), $args, array( $per, $offset ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table; the WHERE text is built only from fixed fragments and %s markers.
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE {$where} ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( array( Db::table( 'leads' ) ), $args, array( $per, $offset ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table; the WHERE text is built only from fixed fragments and %s markers.
 		return is_array( $rows ) ? $rows : array();
 	}
 

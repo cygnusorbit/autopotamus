@@ -42,8 +42,12 @@ delete_option( 'autopotamus_mail_next' );
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_welcome' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 delete_option( 'autopotamus_welcome' );
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_social' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_advert_stats' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 delete_option( 'autopotamus_social' );
 delete_option( 'autopotamus_social_accounts' );
+delete_option( 'autopotamus_placement_tests' );
+delete_option( 'autopotamus_engine_values' );
+delete_transient( 'autopotamus_eng_stats' );
 delete_option( 'autopotamus_lead_fields' );
 delete_option( 'autopotamus_segments' );
 delete_option( 'autopotamus_scratch' );
@@ -62,6 +66,8 @@ delete_option( 'autopotamus_rankings' );
 delete_option( 'autopotamus_gsc_pages' );
 delete_option( 'autopotamus_debug_log' );
 delete_option( 'autopotamus_redirects' );
+delete_option( 'autopotamus_modules_off' );
+delete_option( 'autopotamus_mcp_exposed' );
 wp_clear_scheduled_hook( 'autopotamus_bulk_tick' );
 delete_option( 'autopotamus_profile' );
 delete_metadata( 'user', 0, 'autopotamus_nav_closed', '', true ); // Left over from the old in-page sidebar (removed in 0.0.1 development).

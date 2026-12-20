@@ -83,6 +83,8 @@ final class Settings {
 			'rev_networks'     => array(),
 			'rev_adverts_on'   => 0,
 			'rev_max_per_page' => 3,
+			'rev_track_on'     => 0,
+			'rev_engine_on'    => 0,
 			'rev_adsense_on'   => 0,
 			'rev_adsense_label' => 1,
 			'rev_adsense_hide_editors' => 1,
@@ -296,6 +298,8 @@ final class Settings {
 		$out['rev_adverts_on'] = array_key_exists( 'rev_adverts_on', $raw ) ? ( empty( $raw['rev_adverts_on'] ) ? 0 : 1 ) : (int) $old['rev_adverts_on'];
 		$max_adverts = array_key_exists( 'rev_max_per_page', $raw ) ? absint( $raw['rev_max_per_page'] ) : 0;
 		$out['rev_max_per_page'] = $max_adverts > 0 ? min( 10, $max_adverts ) : (int) $old['rev_max_per_page'];
+		$out['rev_track_on']     = array_key_exists( 'rev_track_on', $raw ) ? ( empty( $raw['rev_track_on'] ) ? 0 : 1 ) : (int) $old['rev_track_on'];
+		$out['rev_engine_on']    = array_key_exists( 'rev_engine_on', $raw ) ? ( empty( $raw['rev_engine_on'] ) ? 0 : 1 ) : (int) $old['rev_engine_on'];
 		foreach ( array( 'rev_adsense_on', 'rev_adsense_label', 'rev_adsense_hide_editors' ) as $adsense_key ) {
 			$out[ $adsense_key ] = array_key_exists( $adsense_key, $raw ) ? ( empty( $raw[ $adsense_key ] ) ? 0 : 1 ) : (int) $old[ $adsense_key ];
 		}

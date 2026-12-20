@@ -29,21 +29,40 @@ final class Plugin {
 		Refresh::init();
 		Drafts::init();
 		Images::init();
-		Autopilot::init();
+		if ( CoreModules::is_on( 'autopilot' ) ) {
+			Autopilot::init();
+		}
 		Bulk::init();
-		Adverts::init();
-		AdSense::init();
-		SearchConsole::init();
+		if ( CoreModules::is_on( 'revenue' ) ) {
+			Adverts::init();
+		}
+		if ( CoreModules::is_on( 'revenue' ) ) {
+			AdSense::init();
+		}
+		if ( CoreModules::is_on( 'seo' ) ) {
+			SearchConsole::init();
+		}
 		Privacy::init();
 		Sender::init();
-		Social::init();
-		SocialAi::init();
+		if ( CoreModules::is_on( 'social' ) ) {
+			Social::init();
+		}
+		if ( CoreModules::is_on( 'social' ) ) {
+			SocialAi::init();
+		}
 		EmailAi::init();
-		Leads::init();
-		Redirects::init();
-		LeadForm::init();
+		if ( CoreModules::is_on( 'leads' ) ) {
+			Leads::init();
+		}
+		if ( CoreModules::is_on( 'seo' ) ) {
+			Redirects::init();
+		}
+		if ( CoreModules::is_on( 'leads' ) ) {
+			LeadForm::init();
+		}
 		WeeklyEmail::init();
 		Rest::init();
+		Mcp::init();
 		if ( is_admin() ) {
 			Admin\Menu::init();
 			Admin\ConnectionsPage::init();
@@ -55,6 +74,8 @@ final class Plugin {
 			Admin\TemplatesPage::init();
 			Admin\OffersPage::init();
 			Admin\AdvertsPage::init();
+			Admin\PlacementPage::init();
+			Admin\EnginePage::init();
 			Admin\AdSensePage::init();
 			Admin\ContentCalendarPage::init();
 			Admin\SearchConsolePage::init();
@@ -73,6 +94,10 @@ final class Plugin {
 			Admin\DebugLogPage::init();
 			Admin\BrandVoicePage::init();
 			Admin\RedirectsPage::init();
+			Admin\ModulesPage::init();
+			Admin\McpPage::init();
+			Admin\CompetitorPage::init();
+			Admin\AffigatoPage::init();
 			Admin\SocialSettingsPage::init();
 			Admin\AutomationsPage::init();
 			Admin\AiToolsPage::init();
