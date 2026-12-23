@@ -2257,3 +2257,27 @@ form.ap-card:not(.ap-fieldrow) textarea {
 		order: -1;
 	}
 }
+
+/* One-line titles (P175): table row labels and headers, card titles and tile labels never wrap. A card title that is too long for its card is cut with an ellipsis. */
+.ap-table th[scope="row"],
+.ap-table thead th,
+.ap-stat__label {
+	white-space: nowrap;
+}
+
+.ap-split__side .ap-table th[scope="row"] {
+	width: auto;
+}
+
+.ap-card__title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ap-stat__label {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
