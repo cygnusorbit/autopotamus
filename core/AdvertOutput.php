@@ -128,12 +128,22 @@ final class AdvertOutput {
 			$offers[ (int) $offer_id ]  = $offer;
 		}
 		$weights = Engine::adjust( $weights, $offers );
+		$custom  = apply_filters( 'autopotamus_advert_weights', $weights, $offers, $id, $post_id );
+		if ( is_array( $custom ) ) {
+			$weights = array();
+			foreach ( $custom as $offer_id => $weight ) {
+				if ( isset( $offers[ (int) $offer_id ] ) && is_numeric( $weight ) ) {
+					$weights[ (int) $offer_id ] = max( 0, (int) $weight );
+				}
+			}
+		}
 		$picked  = Adverts::pick( $weights, $post_id . '|' . $id . '|' . (string) (int) floor( time() / Adverts::ROTATE ) );
 		$offer  = $picked > 0 ? Offers::get( $picked ) : null;
 		if ( ! $offer ) {
 			return '';
 		}
 		++self::$shown;
+		do_action( 'autopotamus_advert_shown', (int) $offer['id'], $id, $post_id );
 		self::style();
 		self::track_script();
 		return self::offer_html( $offer, isset( $slot['key'] ) ? (string) $slot['key'] : $id );

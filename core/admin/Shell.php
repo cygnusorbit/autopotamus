@@ -9,6 +9,7 @@
 namespace Autopotamus\Core\Admin;
 
 use Autopotamus\Core\Caps;
+use Autopotamus\Core\Layout\Renderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -45,7 +46,8 @@ final class Shell {
 					return;
 				}
 				call_user_func( $page['cb'] );
-			}
+			},
+			(string) $slug
 		);
 	}
 
@@ -67,7 +69,8 @@ final class Shell {
 			$title,
 			static function () use ( $group ): void {
 				ModulePage::render( $group );
-			}
+			},
+			'analytics_' . $group
 		);
 	}
 
@@ -94,21 +97,52 @@ final class Shell {
 	 * @param string   $title     Main heading.
 	 * @param callable $body      Prints the screen.
 	 */
-	private static function frame( string $group, string $current, string $bar_label, string $title, callable $body ): void {
-		echo '<div class="wrap ap-wrap"><div class="ap-admin ap-shell" data-scheme="' . esc_attr( AppearancePage::scheme() ) . '"' . ( '' !== $group ? ' data-module="' . esc_attr( $group ) . '"' : '' ) . '>';
-		echo '<header class="ap-bar"><span class="ap-bar__logo" aria-hidden="true"></span><span class="ap-bar__name">' . esc_html__( 'Autopotamus', 'autopotamus' ) . '</span>';
-		echo '<span class="ap-bar__version">' . esc_html( AUTOPOTAMUS_VERSION ) . '</span><span class="ap-bar__sep" aria-hidden="true">/</span>';
-		echo '<span class="ap-bar__screen">' . esc_html( $bar_label ) . '</span></header>';
-		echo '<main class="ap-page" id="ap-main">';
-		$inner = static function () use ( $title, $body ): void {
-			echo '<h1 class="ap-main__title">' . esc_html( $title ) . '</h1><hr class="wp-header-end" />';
-			call_user_func( $body );
-		};
-		if ( '' === $group ) {
-			$inner();
-		} else {
-			Ui::with_tabs( Menu::module_tabs( $group ), $current, $inner, $bar_label );
+	/**
+	 * The Documentation and Support links. Both default to the owner's site; the filter autopotamus_help_links changes the label => address list.
+	 *
+	 * @return array<string,string> Label => address (http or https only).
+	 */
+	private static function help_links(): array {
+		$links = array(
+			__( 'Documentation', 'autopotamus' ) => 'https://1hotdesigns.com/',
+			__( 'Support', 'autopotamus' )       => 'https://1hotdesigns.com/',
+		);
+		$links = apply_filters( 'autopotamus_help_links', $links );
+		return is_array( $links ) ? $links : array();
+	}
+
+	/**
+	 * Print the header links; each opens in a new tab and nothing is loaded from them.
+	 */
+	public static function links(): void {
+		$out = '';
+		foreach ( self::help_links() as $label => $url ) {
+			$url = esc_url( (string) $url, array( 'http', 'https' ) );
+			if ( '' === $url ) {
+				continue;
+			}
+			$out .= '<a class="ap-bar__link" href="' . $url . '" target="_blank" rel="noopener noreferrer">' . esc_html( (string) $label ) . '</a>';
 		}
-		echo '</main></div></div>';
+		if ( '' !== $out ) {
+			echo '<nav class="ap-bar__links" aria-label="' . esc_attr__( 'Help', 'autopotamus' ) . '">' . $out . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
+		}
+	}
+
+	private static function frame( string $group, string $current, string $bar_label, string $title, callable $body, string $screen = '' ): void {
+		echo '<div class="wrap ap-wrap"><div class="ap-admin ap-shell" data-scheme="' . esc_attr( AppearancePage::scheme() ) . '" data-density="' . esc_attr( AppearancePage::density() ) . '"' . ' data-structure="' . esc_attr( \Autopotamus\Core\Skins\Packs::structure() ) . '"' . ( '' !== $group ? ' data-module="' . esc_attr( $group ) . '"' : '' ) . '>';
+		FrameParts::register();
+		// The parts are escaped by their blocks (FrameParts); the layout of the active skin only places them.
+		echo Renderer::slot( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside each block.
+			'frame',
+			array(
+				'group'     => $group,
+				'current'   => $current,
+				'bar_label' => $bar_label,
+				'title'     => $title,
+				'body'      => $body,
+				'screen'    => $screen,
+			)
+		);
+		echo '</div></div>';
 	}
 }

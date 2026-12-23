@@ -8,6 +8,7 @@
 namespace Autopotamus\Core\Admin;
 
 use Autopotamus\Core\Keywords;
+use Autopotamus\Core\Layout\Screens;
 use Autopotamus\Core\SearchConsole;
 use Autopotamus\Core\TopicMap;
 
@@ -20,8 +21,29 @@ final class KeywordVaultPage {
 	/**
 	 * Render the screen.
 	 */
+	/**
+	 * Render the screen.
+	 */
 	public static function render(): void {
-		Notices::show();
+		Screens::render(
+			'seo_vault',
+			array(
+				'notices' => array( Notices::class, 'show' ),
+				'filters' => array( self::class, 'block_filters' ),
+				'list'    => array( self::class, 'block_list' ),
+				'pages'   => array( self::class, 'block_pages' ),
+			)
+		);
+	}
+
+	/**
+	 * The filters of this request, read once.
+	 */
+	private static function read(): array {
+		static $state = null;
+		if ( null !== $state ) {
+			return $state;
+		}
 		$status = isset( $_GET['status'] ) && 'archived' === sanitize_key( wp_unslash( $_GET['status'] ) ) ? 'archived' : 'active'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$intent = isset( $_GET['intent'] ) ? sanitize_key( wp_unslash( $_GET['intent'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$intent = isset( Keywords::intents()[ $intent ] ) ? $intent : '';
@@ -30,26 +52,26 @@ final class KeywordVaultPage {
 		$search = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 120 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only paging.
 		$base   = Menu::url( 'seo_vault' );
+		$state  = compact( 'status', 'intent', 'stage', 'search', 'page', 'base' );
+		return $state;
+	}
 
-		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-card">';
-		Ui::card_head( __( 'Find keywords', 'autopotamus' ) );
-		echo '<input type="hidden" name="page" value="' . esc_attr( Menu::page_slug( 'seo_vault' ) ) . '" />';
-		echo '<p><label for="ap-vault-q">' . esc_html__( 'Search', 'autopotamus' ) . '</label><br /><input type="search" class="regular-text" maxlength="120" id="ap-vault-q" name="q" value="' . esc_attr( $search ) . '" /></p>';
-		echo '<p><label for="ap-vault-intent">' . esc_html__( 'Intent', 'autopotamus' ) . '</label><br /><select id="ap-vault-intent" name="intent"><option value="">' . esc_html__( 'Any intent', 'autopotamus' ) . '</option>';
-		foreach ( Keywords::intents() as $key => $label ) {
-			echo '<option value="' . esc_attr( $key ) . '"' . selected( $intent, $key, false ) . '>' . esc_html( $label ) . '</option>';
+	/**
+	 * The rows of this request, read once.
+	 */
+	private static function result(): array {
+		static $out = null;
+		if ( null !== $out ) {
+			return $out;
 		}
-		echo '</select></p>';
-		echo '<p><label for="ap-vault-status">' . esc_html__( 'Status', 'autopotamus' ) . '</label><br /><select id="ap-vault-status" name="status">';
-		echo '<option value="active"' . selected( $status, 'active', false ) . '>' . esc_html__( 'Active', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'active' ) ) . ')</option>';
-		echo '<option value="archived"' . selected( $status, 'archived', false ) . '>' . esc_html__( 'Archived', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'archived' ) ) . ')</option>';
-		echo '</select></p>';
-		echo '<p><label for="ap-vault-stage">' . esc_html__( 'Stage (active keywords)', 'autopotamus' ) . '</label><br /><select id="ap-vault-stage" name="stage"><option value="">' . esc_html__( 'Any stage', 'autopotamus' ) . '</option>';
-		foreach ( Keywords::stages() as $key => $label ) {
-			echo '<option value="' . esc_attr( $key ) . '"' . selected( $stage, $key, false ) . '>' . esc_html( $label ) . '</option>';
-		}
-		echo '</select></p><p><button type="submit" class="button">' . esc_html__( 'Show keywords', 'autopotamus' ) . '</button></p></form>';
-
+		[
+			'status' => $status,
+			'intent' => $intent,
+			'stage'  => $stage,
+			'search' => $search,
+			'page'   => $page,
+			'base'   => $base,
+		] = self::read();
 		$posts    = 'active' === $status ? TopicMap::posts() : array();
 		$ranks    = 'active' === $status ? SearchConsole::rankings()['rows'] : array();
 		$stage_of = static function ( array $row ) use ( $posts, $ranks ): string {
@@ -70,6 +92,62 @@ final class KeywordVaultPage {
 			$total = Keywords::count( $status, $intent, $search );
 			$rows  = Keywords::query( $status, $intent, $search, $page, self::PER_PAGE );
 		}
+		$out = array(
+			'rows'     => $rows,
+			'total'    => $total,
+			'stage_of' => $stage_of,
+		);
+		return $out;
+	}
+
+	/**
+	 * Block: search and filters.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_filters( array $props = array(), array $ctx = array() ): void {
+		[
+			'status' => $status,
+			'intent' => $intent,
+			'stage'  => $stage,
+			'search' => $search,
+			'page'   => $page,
+			'base'   => $base,
+		] = self::read();
+		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-card ap-fieldrow">';
+		Ui::card_head( __( 'Find keywords', 'autopotamus' ) );
+		echo '<input type="hidden" name="page" value="' . esc_attr( Menu::page_slug( 'seo_vault' ) ) . '" />';
+		echo '<p><label for="ap-vault-q">' . esc_html__( 'Search', 'autopotamus' ) . '</label><br /><input type="search" class="regular-text" maxlength="120" id="ap-vault-q" name="q" value="' . esc_attr( $search ) . '" /></p>';
+		echo '<p><label for="ap-vault-intent">' . esc_html__( 'Intent', 'autopotamus' ) . '</label><br /><select id="ap-vault-intent" name="intent"><option value="">' . esc_html__( 'Any intent', 'autopotamus' ) . '</option>';
+		foreach ( Keywords::intents() as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $intent, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p><label for="ap-vault-status">' . esc_html__( 'Status', 'autopotamus' ) . '</label><br /><select id="ap-vault-status" name="status">';
+		echo '<option value="active"' . selected( $status, 'active', false ) . '>' . esc_html__( 'Active', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'active' ) ) . ')</option>';
+		echo '<option value="archived"' . selected( $status, 'archived', false ) . '>' . esc_html__( 'Archived', 'autopotamus' ) . ' (' . esc_html( (string) Keywords::total( 'archived' ) ) . ')</option>';
+		echo '</select></p>';
+		echo '<p><label for="ap-vault-stage">' . esc_html__( 'Stage (active keywords)', 'autopotamus' ) . '</label><br /><select id="ap-vault-stage" name="stage"><option value="">' . esc_html__( 'Any stage', 'autopotamus' ) . '</option>';
+		foreach ( Keywords::stages() as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $stage, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></p><p><button type="submit" class="button">' . esc_html__( 'Show keywords', 'autopotamus' ) . '</button></p></form>';
+	}
+
+	/**
+	 * Block: the keyword table.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_list( array $props = array(), array $ctx = array() ): void {
+		$status = self::read()['status'];
+		[
+			'rows'     => $rows,
+			'total'    => $total,
+			'stage_of' => $stage_of,
+		] = self::result();
 		if ( ! $rows ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No keywords match.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'keywords' ) ) . '">' . esc_html__( 'Add keywords in Keyword Research', 'autopotamus' ) . '</a></p>';
 			return;
@@ -95,6 +173,27 @@ final class KeywordVaultPage {
 			echo '</td></tr>';
 		}
 		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * Block: paging links.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_pages( array $props = array(), array $ctx = array() ): void {
+		[
+			'status' => $status,
+			'intent' => $intent,
+			'stage'  => $stage,
+			'search' => $search,
+			'page'   => $page,
+			'base'   => $base,
+		] = self::read();
+		$total = self::result()['total'];
+		if ( ! self::result()['rows'] ) {
+			return;
+		}
 
 		$links = paginate_links(
 			array(

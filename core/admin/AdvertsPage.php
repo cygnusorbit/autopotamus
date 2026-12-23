@@ -114,6 +114,7 @@ final class AdvertsPage {
 			},
 			__( 'Advert Manager views', 'autopotamus' )
 		);
+		do_action( 'autopotamus_adverts_page' );
 	}
 
 	/**

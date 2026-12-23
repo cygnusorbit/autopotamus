@@ -33,7 +33,7 @@ final class OnPageAuditPage {
 			)
 		);
 
-		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-card">';
+		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="ap-card ap-fieldrow">';
 		Ui::card_head( __( 'Choose a post', 'autopotamus' ) );
 		echo '<input type="hidden" name="page" value="' . esc_attr( Menu::page_slug( 'seo_audit' ) ) . '" />';
 		echo '<p><label for="ap-audit-post">' . esc_html__( 'Post or page', 'autopotamus' ) . '</label><br /><select id="ap-audit-post" name="post"><option value="">' . esc_html__( 'Choose one', 'autopotamus' ) . '</option>';

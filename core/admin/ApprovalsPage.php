@@ -15,6 +15,7 @@ use Autopotamus\Core\Drafts;
 use Autopotamus\Core\Budget;
 use Autopotamus\Core\Images;
 use Autopotamus\Core\Refresh;
+use Autopotamus\Core\SeoAdapters;
 use Autopotamus\Core\Versions;
 use Autopotamus\Core\Writer;
 
@@ -140,25 +141,13 @@ final class ApprovalsPage {
 		Notices::show();
 		$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view switch.
 		$view = in_array( $view, array( 'drafts', 'refreshes' ), true ) ? $view : 'requests';
-		$tabs = array(
-			'requests'  => array( __( 'Requests', 'autopotamus' ), Menu::url( 'approvals' ) ),
-			'drafts'    => array( __( 'Drafts', 'autopotamus' ), self::drafts_url( '', 0, 0 ) ),
-			'refreshes' => array( __( 'Refresh proposals', 'autopotamus' ), add_query_arg( 'view', 'refreshes', Menu::url( 'approvals' ) ) ),
-		);
-		Ui::sub_tabs(
-			$tabs,
-			$view,
-			static function () use ( $view ): void {
-				if ( 'refreshes' === $view ) {
-					self::render_refreshes();
-				} elseif ( 'drafts' === $view ) {
-					self::render_drafts();
-				} else {
-					self::render_requests();
-				}
-			},
-			__( 'Approval Queue', 'autopotamus' )
-		);
+		if ( 'refreshes' === $view ) {
+			self::render_refreshes();
+		} elseif ( 'drafts' === $view ) {
+			self::render_drafts();
+		} else {
+			self::render_requests();
+		}
 	}
 
 	/**
@@ -251,6 +240,102 @@ final class ApprovalsPage {
 	}
 
 	/**
+	 * The Content Score of a draft with the list of checks behind it.
+	 *
+	 * @param array $score Result of ContentScore::for_post().
+	 */
+	private static function score_checks( array $score ): void {
+		if ( ! $score['rated'] ) {
+			echo esc_html__( 'Not rated', 'autopotamus' );
+			return;
+		}
+		echo '<details><summary><span class="ap-badge ' . ( $score['good'] ? 'ap-badge--ok' : 'ap-badge--bad' ) . '">' . esc_html( (string) $score['score'] ) . '</span> ' . esc_html__( 'estimate', 'autopotamus' ) . '</summary><ul>';
+		foreach ( $score['checks'] as $c ) {
+			if ( ! $c['applies'] ) {
+				$verdict = __( 'Not checked', 'autopotamus' );
+			} elseif ( $c['points'] >= $c['max'] ) {
+				$verdict = __( 'Met', 'autopotamus' );
+			} else {
+				$verdict = $c['points'] > 0 ? __( 'Partly met', 'autopotamus' ) : __( 'Missed', 'autopotamus' );
+			}
+			echo '<li>' . esc_html( $c['label'] . ': ' . $verdict . ( $c['applies'] ? ' (' . $c['points'] . '/' . $c['max'] . ')' : '' ) . ( '' !== $c['note'] ? '. ' . $c['note'] : '' ) ) . '</li>';
+		}
+		echo '</ul></details>';
+	}
+
+	/**
+	 * The buttons that fit a draft's state: Add image, Approve, Reject, Return to review.
+	 *
+	 * @param \WP_Post $post   Draft.
+	 * @param string   $state  Drafts::state().
+	 * @param string   $status Current state filter.
+	 * @param int      $kw     Current keyword filter.
+	 * @param int      $min    Current minimum score filter.
+	 */
+	private static function draft_actions( \WP_Post $post, string $state, string $status, int $kw, int $min ): void {
+		$id = (int) $post->ID;
+		if ( ( 'review' === $state || 'edited' === $state ) && Images::ready() && ! has_post_thumbnail( $id ) ) {
+			self::draft_button( 'fetch_image', __( 'Add image', 'autopotamus' ), $id, false, $status, $kw, $min );
+		}
+		if ( 'review' === $state || 'edited' === $state ) {
+			self::draft_button( 'approve_draft', __( 'Approve', 'autopotamus' ), $id, true, $status, $kw, $min );
+			self::draft_button( 'reject_draft', __( 'Reject', 'autopotamus' ), $id, false, $status, $kw, $min );
+		} elseif ( 'approved' === $state ) {
+			self::draft_button( 'reopen_draft', __( 'Return to review', 'autopotamus' ), $id, false, $status, $kw, $min );
+			self::draft_button( 'reject_draft', __( 'Reject', 'autopotamus' ), $id, false, $status, $kw, $min );
+		}
+	}
+
+	/**
+	 * Preview of one draft: the whole article as it will read, its search fields and score, with the decision buttons.
+	 *
+	 * @param \WP_Post $post   Draft.
+	 * @param string   $status Current state filter.
+	 * @param int      $kw     Current keyword filter.
+	 * @param int      $min    Current minimum score filter.
+	 */
+	private static function render_preview( \WP_Post $post, string $status, int $kw, int $min ): void {
+		$labels  = Drafts::labels();
+		$state   = Drafts::state( $post );
+		$score   = ContentScore::for_post( $post );
+		$title   = '' !== $post->post_title ? $post->post_title : __( '(no title)', 'autopotamus' );
+		$edit    = 'rejected' === $state ? '' : (string) get_edit_post_link( $post->ID, 'raw' );
+		$variant = 'rejected' === $state ? 'bad' : ( 'approved' === $state ? 'ok' : 'info' );
+		echo '<p><a href="' . esc_url( self::drafts_url( $status, $kw, $min ) ) . '">&larr; ' . esc_html__( 'Back to drafts', 'autopotamus' ) . '</a></p>';
+		echo '<div class="ap-card">';
+		Ui::card_head( $title, $labels[ $state ], $variant );
+		echo '<p class="ap-actions">';
+		self::draft_actions( $post, $state, $status, $kw, $min );
+		if ( '' !== $edit ) {
+			echo '<a class="button" href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit in WordPress', 'autopotamus' ) . '</a>';
+		}
+		echo '</p>';
+		$rows = array(
+			__( 'Keyword', 'autopotamus' )          => (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true ),
+			__( 'Words', 'autopotamus' )            => number_format_i18n( (int) $score['words'] ),
+			__( 'Meta description', 'autopotamus' ) => SeoAdapters::read( (int) $post->ID, 'desc' ),
+			__( 'Focus keyword', 'autopotamus' )    => SeoAdapters::read( (int) $post->ID, 'focus' ),
+			__( 'Excerpt', 'autopotamus' )          => (string) $post->post_excerpt,
+		);
+		echo '<table class="ap-table"><tbody>';
+		foreach ( $rows as $label => $value ) {
+			echo '<tr><th scope="row">' . esc_html( (string) $label ) . '</th><td>' . ( '' !== $value ? esc_html( $value ) : '<span class="ap-muted">' . esc_html__( 'Not set', 'autopotamus' ) . '</span>' ) . '</td></tr>';
+		}
+		echo '<tr><th scope="row">' . esc_html__( 'Content Score', 'autopotamus' ) . '</th><td>';
+		self::score_checks( $score );
+		echo '</td></tr></tbody></table></div>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Article', 'autopotamus' ) );
+		echo '<div class="ap-article">';
+		if ( has_post_thumbnail( $post->ID ) ) {
+			echo '<p>' . wp_kses_post( (string) get_the_post_thumbnail( $post->ID, 'large' ) ) . wp_kses_post( Images::credit_html( (int) $post->ID ) ) . '</p>';
+		}
+		echo wp_kses_post( apply_filters( 'the_content', (string) $post->post_content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
+		echo '</div></div>';
+		echo '<p class="ap-muted">' . esc_html__( 'This is the text as saved. Your theme may style it differently. Nothing is published until you publish it yourself.', 'autopotamus' ) . '</p>';
+	}
+
+	/**
 	 * The Drafts view: AI drafts with their Content Score, filters and Approve, Reject, Return to review.
 	 */
 	private static function render_drafts(): void {
@@ -261,6 +346,15 @@ final class ApprovalsPage {
 		$min    = isset( $_GET['min_score'] ) ? min( 100, absint( $_GET['min_score'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
 		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only paging.
 		$posts  = Drafts::all();
+		$open   = isset( $_GET['draft'] ) ? absint( $_GET['draft'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preview.
+		if ( $open > 0 ) {
+			foreach ( $posts as $post ) {
+				if ( (int) $post->ID === $open ) {
+					self::render_preview( $post, $status, $kw, $min );
+					return;
+				}
+			}
+		}
 		if ( ! $posts ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No AI drafts yet.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'writer' ) ) . '">' . esc_html__( 'Open the AI Writer', 'autopotamus' ) . '</a></p>';
 			return;
@@ -313,53 +407,23 @@ final class ApprovalsPage {
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Drafts', 'autopotamus' ), number_format_i18n( $total ) );
 		echo '<table class="ap-table"><thead><tr>';
-		$heads = array(
-			__( 'Draft', 'autopotamus' )         => false,
-			__( 'Keyword', 'autopotamus' )       => false,
-			__( 'Words', 'autopotamus' )         => true,
-			__( 'Content Score', 'autopotamus' ) => false,
-			__( 'Status', 'autopotamus' )        => false,
-			__( 'Decision', 'autopotamus' )      => false,
-		);
-		foreach ( $heads as $head => $is_number ) {
-			echo '<th scope="col"' . ( $is_number ? ' class="ap-num"' : '' ) . '>' . esc_html( $head ) . '</th>';
+		$heads = array( __( 'Draft', 'autopotamus' ), __( 'Content Score', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Decision', 'autopotamus' ) );
+		foreach ( $heads as $head ) {
+			echo '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $rows as $post ) {
-			$state = Drafts::state( $post );
-			$score = ContentScore::for_post( $post );
-			$edit  = 'rejected' === $state ? '' : (string) get_edit_post_link( $post->ID, 'raw' );
-			$title = '' !== $post->post_title ? $post->post_title : __( '(no title)', 'autopotamus' );
-			echo '<tr><td>' . ( '' !== $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) ) . wp_kses_post( Images::credit_html( (int) $post->ID ) ) . '</td>';
-			echo '<td>' . esc_html( (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true ) ) . '</td>';
-			echo '<td class="ap-num">' . esc_html( number_format_i18n( (int) $score['words'] ) ) . '</td><td class="ap-nowrap">';
-			if ( $score['rated'] ) {
-				echo '<details><summary><span class="ap-badge ' . ( $score['good'] ? 'ap-badge--ok' : 'ap-badge--bad' ) . '">' . esc_html( (string) $score['score'] ) . '</span> ' . esc_html__( 'estimate', 'autopotamus' ) . '</summary><ul>';
-				foreach ( $score['checks'] as $c ) {
-					if ( ! $c['applies'] ) {
-						$verdict = __( 'Not checked', 'autopotamus' );
-					} elseif ( $c['points'] >= $c['max'] ) {
-						$verdict = __( 'Met', 'autopotamus' );
-					} else {
-						$verdict = $c['points'] > 0 ? __( 'Partly met', 'autopotamus' ) : __( 'Missed', 'autopotamus' );
-					}
-					echo '<li>' . esc_html( $c['label'] . ': ' . $verdict . ( $c['applies'] ? ' (' . $c['points'] . '/' . $c['max'] . ')' : '' ) . ( '' !== $c['note'] ? '. ' . $c['note'] : '' ) ) . '</li>';
-				}
-				echo '</ul></details>';
-			} else {
-				echo esc_html__( 'Not rated', 'autopotamus' );
-			}
-			echo '</td><td class="ap-nowrap">' . esc_html( $labels[ $state ] ) . '</td><td>';
-			if ( ( 'review' === $state || 'edited' === $state ) && Images::ready() && ! has_post_thumbnail( $post->ID ) ) {
-				self::draft_button( 'fetch_image', __( 'Add image', 'autopotamus' ), (int) $post->ID, false, $status, $kw, $min );
-			}
-			if ( 'review' === $state || 'edited' === $state ) {
-				self::draft_button( 'approve_draft', __( 'Approve', 'autopotamus' ), (int) $post->ID, true, $status, $kw, $min );
-				self::draft_button( 'reject_draft', __( 'Reject', 'autopotamus' ), (int) $post->ID, false, $status, $kw, $min );
-			} elseif ( 'approved' === $state ) {
-				self::draft_button( 'reopen_draft', __( 'Return to review', 'autopotamus' ), (int) $post->ID, false, $status, $kw, $min );
-				self::draft_button( 'reject_draft', __( 'Reject', 'autopotamus' ), (int) $post->ID, false, $status, $kw, $min );
-			}
+			$state    = Drafts::state( $post );
+			$score    = ContentScore::for_post( $post );
+			$title    = '' !== $post->post_title ? $post->post_title : __( '(no title)', 'autopotamus' );
+			$view_url = add_query_arg( 'draft', (int) $post->ID, self::drafts_url( $status, $kw, $min ) );
+			echo '<tr><td class="ap-draft"><a class="ap-draft__title" href="' . esc_url( $view_url ) . '">' . esc_html( $title ) . '</a><span class="ap-muted ap-draft__meta">';
+			/* translators: 1: target keyword, 2: number of words. */
+			echo esc_html( sprintf( __( '%1$s, %2$s words', 'autopotamus' ), (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true ), number_format_i18n( (int) $score['words'] ) ) );
+			echo '</span>' . wp_kses_post( Images::credit_html( (int) $post->ID ) ) . '</td><td>';
+			self::score_checks( $score );
+			echo '</td><td>' . esc_html( $labels[ $state ] ) . '</td><td class="ap-actions"><a class="button" href="' . esc_url( $view_url ) . '">' . esc_html__( 'Preview', 'autopotamus' ) . '</a> ';
+			self::draft_actions( $post, $state, $status, $kw, $min );
 			echo '</td></tr>';
 		}
 		echo '</tbody></table></div>';
@@ -379,6 +443,7 @@ final class ApprovalsPage {
 		if ( $links ) {
 			echo '<p class="ap-pagination">' . wp_kses_post( $links ) . '</p>';
 		}
+		do_action( 'autopotamus_drafts_view' );
 	}
 
 	/**
@@ -413,21 +478,21 @@ final class ApprovalsPage {
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Requests', 'autopotamus' ), number_format_i18n( Approvals::total( $status ) ) );
 		echo '<table class="ap-table"><thead><tr>';
-		foreach ( array( __( 'Time', 'autopotamus' ), __( 'Request', 'autopotamus' ), __( 'From', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Change', 'autopotamus' ), __( 'Decision', 'autopotamus' ) ) as $head ) {
+		foreach ( array( __( 'Request', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'Change', 'autopotamus' ), __( 'Decision', 'autopotamus' ) ) as $head ) {
 			echo '<th scope="col">' . esc_html( $head ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $rows as $row ) {
 			$user  = (int) $row['user_id'] ? get_userdata( (int) $row['user_id'] ) : false;
 			$label = isset( $abilities[ $row['ability'] ] ) ? $abilities[ $row['ability'] ]['label'] : $row['ability'];
-			echo '<tr><td class="ap-nowrap">' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) ) . '</td>';
-			echo '<td>' . esc_html( $label ) . ' (#' . esc_html( $row['id'] ) . ')</td>';
-			echo '<td>' . esc_html( $row['source'] ) . ( $user ? ', ' . esc_html( $user->display_name ) : '' ) . '</td>';
+			echo '<tr><td><strong>' . esc_html( $label ) . '</strong> (#' . esc_html( $row['id'] ) . ')<span class="ap-muted ap-draft__meta">' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) . ', ' . $row['source'] . ( $user ? ', ' . $user->display_name : '' ) ) . '</span></td>';
 			echo '<td>' . esc_html( $labels[ $row['status'] ] ?? $row['status'] ) . '</td><td class="ap-change">';
 			if ( '' !== $row['preview_before'] || '' !== $row['preview_after'] ) {
-				echo esc_html__( 'Now:', 'autopotamus' ) . ' <code>' . esc_html( $row['preview_before'] ) . '</code><br />' . esc_html__( 'After:', 'autopotamus' ) . ' <code>' . esc_html( $row['preview_after'] ) . '</code>';
+				$short = '' !== $row['preview_after'] ? $row['preview_after'] : $row['preview_before'];
+				echo '<span class="ap-change__sum">' . esc_html( wp_html_excerpt( $short, 140, '...' ) ) . '</span>';
+				echo '<details><summary>' . esc_html__( 'Show details', 'autopotamus' ) . '</summary>' . esc_html__( 'Now:', 'autopotamus' ) . ' <code>' . esc_html( $row['preview_before'] ) . '</code>' . esc_html__( 'After:', 'autopotamus' ) . ' <code>' . esc_html( $row['preview_after'] ) . '</code></details>';
 			}
-			echo '</td><td>';
+			echo '</td><td class="ap-actions">';
 			if ( 'pending' === $row['status'] ) {
 				foreach ( array(
 					'approve' => __( 'Approve', 'autopotamus' ),
@@ -443,7 +508,7 @@ final class ApprovalsPage {
 				$decider = (int) $row['decided_by'] ? get_userdata( (int) $row['decided_by'] ) : false;
 				echo esc_html( $decider ? $decider->display_name : '' );
 				if ( '' !== $row['note'] ) {
-					echo '<br />' . esc_html( $row['note'] );
+					echo '<span class="ap-muted ap-draft__meta">' . esc_html( $row['note'] ) . '</span>';
 				}
 			}
 			echo '</td></tr>';

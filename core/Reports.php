@@ -26,6 +26,9 @@ final class Reports {
 			'leads_by_source'     => __( 'Leads by source', 'autopotamus' ),
 			'ai_usage'            => __( 'AI usage by action', 'autopotamus' ),
 			'article_performance' => __( 'Article performance (Search Console)', 'autopotamus' ),
+			'earnings_by_source'  => __( 'Earnings by source', 'autopotamus' ),
+			'earnings_by_article' => __( 'Earnings by article', 'autopotamus' ),
+			'earnings_ledger'     => __( 'Earnings ledger (every row)', 'autopotamus' ),
 		);
 	}
 
@@ -101,6 +104,22 @@ final class Reports {
 					$rows[] = array( (string) $row['ability'], (int) $row['calls'], (int) $row['tokens_in'], (int) $row['tokens_out'], Budget::format( (int) $row['cost'] ) );
 				}
 				return array( 'header' => array( 'Action', 'Calls', 'Tokens in', 'Tokens out', 'Cost (USD)' ), 'rows' => $rows );
+			case 'earnings_by_source':
+				foreach ( Earnings::by( 'source', $days, 500 ) as $row ) {
+					$rows[] = array( Earnings::source_label( $row['key'] ), $row['currency'], round( $row['amount'] / 100, 2 ), $row['count'] );
+				}
+				return array( 'header' => array( 'Source', 'Currency', 'Earned', 'Entries' ), 'rows' => $rows );
+			case 'earnings_by_article':
+				foreach ( Earnings::by( 'post', $days, 500 ) as $row ) {
+					$title  = get_the_title( (int) $row['key'] );
+					$rows[] = array( '' !== $title ? wp_strip_all_tags( $title ) : '(deleted post)', (string) get_permalink( (int) $row['key'] ), $row['currency'], round( $row['amount'] / 100, 2 ), $row['count'] );
+				}
+				return array( 'header' => array( 'Article', 'Address', 'Currency', 'Earned', 'Entries' ), 'rows' => $rows );
+			case 'earnings_ledger':
+				foreach ( Earnings::ledger( $days ) as $row ) {
+					$rows[] = array( (string) $row['earned_on'], Earnings::source_label( (string) $row['source'] ), (string) $row['currency'], round( (int) $row['amount_minor'] / 100, 2 ), (int) $row['post_id'] > 0 ? (string) get_permalink( (int) $row['post_id'] ) : '', (string) $row['slot'], (string) $row['note'], (string) $row['origin'] );
+				}
+				return array( 'header' => array( 'Date (UTC)', 'Source', 'Currency', 'Amount', 'Article address', 'Slot', 'Note', 'Added by' ), 'rows' => $rows );
 			case 'article_performance':
 				foreach ( SearchConsole::pages()['rows'] as $row ) {
 					$rows[] = array( (string) $row['url'], (int) $row['clicks'], (int) $row['impr'], round( (float) $row['ctr'] * 100, 2 ), (float) $row['pos'], null === $row['prev_clicks'] ? '' : (int) $row['prev_clicks'], null === $row['prev_pos'] ? '' : (float) $row['prev_pos'] );

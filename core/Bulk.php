@@ -19,6 +19,27 @@ final class Bulk {
 	public const MAX_DAILY = 10;
 
 	/**
+	 * Most items in the queue. Core allows MAX_ITEMS; an add-on can raise it with the filter autopotamus_bulk_max_items.
+	 */
+	public static function max_items(): int {
+		return max( 1, (int) apply_filters( 'autopotamus_bulk_max_items', self::MAX_ITEMS ) );
+	}
+
+	/**
+	 * Most items per day. Core allows MAX_DAILY; filter autopotamus_bulk_max_daily.
+	 */
+	public static function max_daily(): int {
+		return max( 1, (int) apply_filters( 'autopotamus_bulk_max_daily', self::MAX_DAILY ) );
+	}
+
+	/**
+	 * Most requests filed in one hourly check. Core allows PER_TICK; filter autopotamus_bulk_per_tick.
+	 */
+	public static function per_tick(): int {
+		return max( 1, (int) apply_filters( 'autopotamus_bulk_per_tick', self::PER_TICK ) );
+	}
+
+	/**
 	 * Hook registration.
 	 */
 	public static function init(): void {
@@ -70,8 +91,8 @@ final class Bulk {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function plan( array $keyword_ids, string $template, int $start, int $per_day ): array {
-		$per_day = max( 1, min( self::MAX_DAILY, $per_day ) );
-		$ids     = array_slice( array_values( array_unique( array_filter( array_map( 'absint', $keyword_ids ) ) ) ), 0, self::MAX_ITEMS );
+		$per_day = max( 1, min( self::max_daily(), $per_day ) );
+		$ids     = array_slice( array_values( array_unique( array_filter( array_map( 'absint', $keyword_ids ) ) ) ), 0, self::max_items() );
 		$items   = array();
 		foreach ( $ids as $i => $id ) {
 			$items[] = array(
@@ -102,7 +123,7 @@ final class Bulk {
 		}
 		$added = 0;
 		foreach ( $items as $item ) {
-			if ( count( $queued ) >= self::MAX_ITEMS || in_array( $item['kw'], $queued, true ) ) {
+			if ( count( $queued ) >= self::max_items() || in_array( $item['kw'], $queued, true ) ) {
 				continue;
 			}
 			$state['items'][] = $item;
@@ -193,14 +214,15 @@ final class Bulk {
 		if ( ! $user || ! user_can( $user, Caps::required( 'admin' ) ) ) {
 			return;
 		}
-		$now  = time();
-		$done = 0;
+		$now      = time();
+		$done     = 0;
+		$per_tick = self::per_tick();
 		list( $used, $pending ) = Writer::busy_ids();
 		$previous = get_current_user_id();
 		wp_set_current_user( $user->ID );
 		try {
 			foreach ( $state['items'] as $i => $item ) {
-				if ( $done >= self::PER_TICK ) {
+				if ( $done >= $per_tick ) {
 					break;
 				}
 				if ( 'queued' !== $item['status'] || $item['at'] > $now ) {

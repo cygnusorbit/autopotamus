@@ -88,5 +88,6 @@ final class AutopilotPage {
 		wp_nonce_field( self::ACTION );
 		echo '<p class="ap-muted">' . esc_html__( 'Runs the same checks now and, if they pass, adds one request to the Approval Queue. It does not skip the weekly limit.', 'autopotamus' ) . '</p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Run once now', 'autopotamus' ) . '</button></p></form>';
+		do_action( 'autopotamus_autopilot_page' );
 	}
 }

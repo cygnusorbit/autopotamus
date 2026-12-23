@@ -26,6 +26,7 @@ final class Menu {
 	public static function init(): void {
 		add_filter( 'autopotamus_admin_pages', array( self::class, 'core_pages' ) );
 		add_action( 'admin_menu', array( self::class, 'register' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'menu_icon_style' ) );
 		add_filter( 'submenu_file', array( self::class, 'submenu_file' ) );
 	}
 
@@ -64,6 +65,7 @@ final class Menu {
 			'weekly_review'  => array( __( 'Weekly Review', 'autopotamus' ), array( WeeklyReviewPage::class, 'render' ), 'dashboard', 20, 'reports' ),
 			'activity'       => array( __( 'Activity Log', 'autopotamus' ), array( ActivityLogPage::class, 'render' ), 'dashboard', 25, 'reports' ),
 			'article_perf'   => array( __( 'Article Performance', 'autopotamus' ), array( ArticlePerformancePage::class, 'render' ), 'dashboard', 30, 'reports' ),
+			'revenue_report' => array( __( 'Revenue Report', 'autopotamus' ), array( RevenueReportPage::class, 'render' ), 'dashboard', 40, 'reports' ),
 			'lead_report'    => array( __( 'Lead Report', 'autopotamus' ), array( LeadReportPage::class, 'render' ), 'dashboard', 50, 'reports' ),
 			'report_export'  => array( __( 'Export', 'autopotamus' ), array( ReportExportPage::class, 'render' ), 'dashboard', 60, 'reports' ),
 			'writer'         => array( __( 'AI Writer', 'autopotamus' ), array( WriterPage::class, 'render' ), 'content', 10, '' ),
@@ -130,6 +132,7 @@ final class Menu {
 			'rev_adsense'    => array( __( 'AdSense', 'autopotamus' ), array( AdSensePage::class, 'render' ), 'revenue', 50, '' ),
 			'rev_placement'  => array( __( 'Smart Placement', 'autopotamus' ), array( PlacementPage::class, 'render' ), 'revenue', 60, '' ),
 			'rev_engine'     => array( __( 'Monetization Engine', 'autopotamus' ), array( EnginePage::class, 'render' ), 'revenue', 70, '' ),
+			'rev_earnings'   => array( __( 'Earnings', 'autopotamus' ), array( EarningsPage::class, 'render' ), 'revenue', 80, '' ),
 			'rev_settings'   => array( __( 'Settings', 'autopotamus' ), array( RevenueSettingsPage::class, 'render' ), 'revenue', 90, '' ),
 		);
 		if ( \Autopotamus\Core\Log::enabled() ) {
@@ -278,7 +281,7 @@ final class Menu {
 	 */
 	public static function module_tabs( string $group ): array {
 		$modules = self::modules();
-		$home    = 'dashboard' === $group ? __( 'Dashboard', 'autopotamus' ) : __( 'Analytics', 'autopotamus' );
+		$home    = 'dashboard' === $group ? __( 'Dashboard', 'autopotamus' ) : __( 'Overview', 'autopotamus' );
 		$tabs    = array( '_home' => array( $home, self::module_url( $group ) ) );
 		if ( isset( $modules[ $group ] ) ) {
 			foreach ( $modules[ $group ]['pages'] as $slug => $page ) {
@@ -288,6 +291,178 @@ final class Menu {
 			}
 		}
 		return $tabs;
+	}
+
+	/**
+	 * Section labels of a module's left column: label => screen ids, in display order. The home tab stays above the first label; a screen that is
+	 * not listed goes under More. A module with no entry has no labels. Filter autopotamus_menu_sections lets an add-on place its screens.
+	 *
+	 * @param string $group Group id.
+	 * @return array<string,array<int,string>>
+	 */
+	public static function sections( string $group ): array {
+		$all = array(
+			'content'  => array(
+				__( 'Create', 'autopotamus' ) => array( 'writer', 'content_bulk', 'content_templates', 'approvals', 'content_history' ),
+				__( 'Setup', 'autopotamus' )  => array( 'brand_voice', 'content_images', 'content_settings' ),
+			),
+			'social'   => array(
+				__( 'Publish', 'autopotamus' ) => array( 'social_posts', 'social_new', 'social_calendar', 'social_repurpose' ),
+				__( 'Setup', 'autopotamus' )   => array( 'social_accounts', 'social_settings' ),
+			),
+			'revenue'  => array(
+				__( 'Offers', 'autopotamus' )  => array( 'rev_offers', 'rev_networks', 'rev_affigato' ),
+				__( 'Adverts', 'autopotamus' ) => array( 'rev_adverts', 'rev_adsense', 'rev_placement', 'rev_engine' ),
+				__( 'Earnings', 'autopotamus' ) => array( 'rev_earnings' ),
+				__( 'Setup', 'autopotamus' )   => array( 'rev_settings' ),
+			),
+			'seo'      => array(
+				__( 'Research', 'autopotamus' ) => array( 'keywords', 'seo_vault', 'seo_topic_map', 'seo_competitor' ),
+				__( 'Improve', 'autopotamus' )  => array( 'seo_audit', 'content_health', 'seo_links', 'seo_calendar', 'seo_redirects' ),
+				__( 'Track', 'autopotamus' )    => array( 'seo_ranking', 'seo_rank_tracker' ),
+				__( 'Setup', 'autopotamus' )    => array( 'seo_adapters', 'seo_settings' ),
+			),
+			'leads'    => array(
+				__( 'Capture', 'autopotamus' ) => array( 'leads_capture', 'leads_inbox' ),
+				__( 'People', 'autopotamus' )  => array( 'leads_contacts', 'leads_lists', 'leads_tags', 'leads_fields', 'leads_import' ),
+				__( 'Email', 'autopotamus' )   => array( 'leads_campaigns', 'leads_templates', 'leads_automations', 'leads_ai', 'leads_sending' ),
+				__( 'Setup', 'autopotamus' )   => array( 'leads_settings' ),
+			),
+			'ai'       => array(
+				__( 'Connect', 'autopotamus' ) => array( 'connections', 'ai_modules' ),
+				__( 'Spend', 'autopotamus' )   => array( 'ai_usage', 'ai_budget' ),
+				__( 'Setup', 'autopotamus' )   => array( 'ai_settings' ),
+			),
+			'settings' => array(
+				__( 'Site', 'autopotamus' )     => array( 'wizard', 'set_modules', 'set_performance', 'set_languages', 'appearance', 'set_pro' ),
+				__( 'Connect', 'autopotamus' )  => array( 'set_mcp', 'set_api' ),
+				__( 'Maintain', 'autopotamus' ) => array( 'status', 'set_debug', 'set_io', 'set_privacy', 'settings' ),
+			),
+		);
+		$all = apply_filters( 'autopotamus_menu_sections', $all );
+		return isset( $all[ $group ] ) && is_array( $all[ $group ] ) ? $all[ $group ] : array();
+	}
+
+	/**
+	 * Views of one screen that show as sub-items in the left column (view key => label; the empty key is the screen's first view).
+	 * Filter autopotamus_menu_views.
+	 *
+	 * @param string $slug Page id.
+	 * @return array<string,string>
+	 */
+	public static function views( string $slug ): array {
+		$all = array(
+			'approvals' => array(
+				''          => __( 'Requests', 'autopotamus' ),
+				'drafts'    => __( 'Drafts', 'autopotamus' ),
+				'refreshes' => __( 'Refresh proposals', 'autopotamus' ),
+			),
+		);
+		$all = apply_filters( 'autopotamus_menu_views', $all );
+		return isset( $all[ $slug ] ) && is_array( $all[ $slug ] ) ? $all[ $slug ] : array();
+	}
+
+	/**
+	 * Size the WordPress menu icon like the other icons (WordPress draws an image icon larger).
+	 */
+	public static function menu_icon_style(): void {
+		wp_add_inline_style( 'admin-menu', '#adminmenu .toplevel_page_' . self::TOP_SLUG . ' .wp-menu-image img{width:20px;height:20px;padding:7px 0;box-sizing:content-box;object-fit:contain;}' );
+	}
+
+	/**
+	 * Icon of each screen in the left column: screen id => WordPress Dashicons name (without the dashicons- prefix). A screen not listed gets a marker.
+	 * Filter autopotamus_menu_icons.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function icons(): array {
+		$icons = array(
+			'reports' => 'media-document', 'writer' => 'edit', 'content_bulk' => 'schedule', 'content_templates' => 'layout', 'approvals' => 'yes-alt',
+			'content_history' => 'backup', 'brand_voice' => 'megaphone', 'content_images' => 'format-image', 'content_settings' => 'admin-generic',
+			'social_posts' => 'share', 'social_new' => 'plus-alt', 'social_calendar' => 'calendar-alt', 'social_repurpose' => 'controls-repeat',
+			'social_accounts' => 'groups', 'social_settings' => 'admin-generic',
+			'rev_offers' => 'tag', 'rev_networks' => 'networking', 'rev_affigato' => 'money-alt', 'rev_adverts' => 'megaphone', 'rev_adsense' => 'money-alt',
+			'rev_placement' => 'location', 'rev_engine' => 'performance', 'rev_earnings' => 'chart-bar', 'rev_settings' => 'admin-generic',
+			'keywords' => 'search', 'seo_vault' => 'archive', 'seo_topic_map' => 'category', 'seo_competitor' => 'visibility', 'seo_audit' => 'clipboard',
+			'content_health' => 'heart', 'seo_links' => 'admin-links', 'seo_calendar' => 'calendar-alt', 'seo_redirects' => 'randomize', 'seo_ranking' => 'chart-line',
+			'seo_rank_tracker' => 'chart-area', 'seo_adapters' => 'admin-plugins', 'seo_settings' => 'admin-generic',
+			'autopilot' => 'update', 'autopilot_ran' => 'list-view', 'autopilot_settings' => 'admin-generic',
+			'leads_capture' => 'forms', 'leads_inbox' => 'email', 'leads_contacts' => 'id', 'leads_lists' => 'list-view', 'leads_tags' => 'tag',
+			'leads_fields' => 'editor-table', 'leads_import' => 'database-import', 'leads_campaigns' => 'email-alt', 'leads_templates' => 'layout',
+			'leads_automations' => 'update', 'leads_ai' => 'lightbulb', 'leads_sending' => 'email-alt2', 'leads_settings' => 'admin-generic',
+			'connections' => 'admin-network', 'ai_modules' => 'screenoptions', 'ai_usage' => 'chart-pie', 'ai_budget' => 'money-alt', 'ai_settings' => 'admin-generic',
+			'wizard' => 'welcome-learn-more', 'set_modules' => 'screenoptions', 'set_performance' => 'performance', 'set_languages' => 'translation',
+			'appearance' => 'admin-appearance', 'set_mcp' => 'rest-api', 'set_api' => 'rest-api', 'status' => 'heart', 'set_debug' => 'warning',
+			'set_io' => 'database-export', 'set_privacy' => 'shield', 'set_pro' => 'awards', 'settings' => 'admin-generic',
+		);
+		$custom = apply_filters( 'autopotamus_menu_icons', $icons );
+		return is_array( $custom ) ? $custom : $icons;
+	}
+
+	/**
+	 * The left column with sections: section label => items. Each item is array( label, url, current (this tab is open), children ); a child is
+	 * array( label, url, current ). Children are the screen's sections (pages that name it as parent) and its views. The home tab comes first with no label.
+	 *
+	 * @param string $group Group id.
+	 * @return array<string,array<int,array<string,mixed>>>
+	 */
+	public static function column( string $group ): array {
+		$tabs     = self::module_tabs( $group );
+		$icons    = self::icons();
+		$pages    = self::pages();
+		$open     = self::current_screen_id();
+		$tab_open = '' !== $open ? self::tab_of( $open ) : '_home';
+		$view     = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only menu highlight.
+		$sections = self::sections( $group );
+		$label_of = array();
+		foreach ( $sections as $label => $ids ) {
+			foreach ( $ids as $id ) {
+				$label_of[ $id ] = (string) $label;
+			}
+		}
+		$buckets = array( '' => array() );
+		foreach ( array_keys( $sections ) as $label ) {
+			$buckets[ (string) $label ] = array();
+		}
+		$more = array();
+		foreach ( $tabs as $id => $tab ) {
+			$id       = (string) $id;
+			$is_open  = $id === $tab_open;
+			$children = array();
+			foreach ( $pages as $child_id => $child ) {
+				if ( $id === $child['parent'] ) {
+					$children[] = array( (string) $child['title'], self::url( (string) $child_id ), (string) $child_id === $open );
+				}
+			}
+			$views = self::views( $id );
+			if ( array() !== $views ) {
+				$view_keys = array_map( 'strval', array_keys( $views ) );
+				$view_now  = in_array( $view, $view_keys, true ) ? $view : '';
+				foreach ( $views as $key => $view_label ) {
+					$key        = (string) $key;
+					$children[] = array( (string) $view_label, '' === $key ? $tab[1] : add_query_arg( 'view', $key, $tab[1] ), $is_open && $key === $view_now );
+				}
+			}
+			$item = array(
+				'id'       => $id,
+				'icon'     => '_home' === $id ? ( 'dashboard' === $group ? 'dashboard' : 'chart-bar' ) : ( $icons[ $id ] ?? 'marker' ),
+				'label'    => $tab[0],
+				'url'      => $tab[1],
+				'current'  => $is_open,
+				'children' => $children,
+			);
+			if ( '_home' === $id || array() === $sections ) {
+				$buckets[''][] = $item;
+			} elseif ( isset( $label_of[ $id ] ) ) {
+				$buckets[ $label_of[ $id ] ][] = $item;
+			} else {
+				$more[] = $item;
+			}
+		}
+		if ( array() !== $more ) {
+			$buckets[ __( 'More', 'autopotamus' ) ] = $more;
+		}
+		return array_filter( $buckets );
 	}
 
 	/**
@@ -369,7 +544,7 @@ final class Menu {
 				Shell::render( $slug );
 			};
 		};
-		add_menu_page( 'Autopotamus', 'Autopotamus', $cap, self::TOP_SLUG, $render( 'dashboard' ), 'dashicons-chart-area', 58 );
+		add_menu_page( 'Autopotamus', 'Autopotamus', $cap, self::TOP_SLUG, $render( 'dashboard' ), AUTOPOTAMUS_URL . 'assets/img/autopotamus-icon-white.svg', 58 );
 		add_submenu_page( self::TOP_SLUG, $pages['dashboard']['title'], $pages['dashboard']['title'], $cap, self::TOP_SLUG, '' );
 		$titles = self::groups();
 		foreach ( $pages as $slug => $page ) {

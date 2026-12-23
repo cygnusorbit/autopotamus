@@ -9,6 +9,7 @@
 namespace Autopotamus\Core\Admin;
 
 use Autopotamus\Core\Caps;
+use Autopotamus\Core\Layout\Screens;
 use Autopotamus\Core\Settings;
 use Autopotamus\Core\Skins\Contrast;
 use Autopotamus\Core\Skins\Packs;
@@ -21,6 +22,7 @@ final class AppearancePage {
 
 	public const ACTION   = 'autopotamus_appearance';
 	public const USERMETA = 'autopotamus_scheme';
+	public const DENSITY  = 'autopotamus_density';
 
 	/**
 	 * Hook registration.
@@ -48,6 +50,13 @@ final class AppearancePage {
 	}
 
 	/**
+	 * Spacing for the current person: compact (the default) or comfortable.
+	 */
+	public static function density(): string {
+		return 'comfortable' === get_user_meta( get_current_user_id(), self::DENSITY, true ) ? 'comfortable' : 'compact';
+	}
+
+	/**
 	 * Save the choices, then come back.
 	 */
 	public static function handle(): void {
@@ -63,6 +72,8 @@ final class AppearancePage {
 		}
 		$dark = ! empty( $_POST['dark_mode'] );
 		update_user_meta( get_current_user_id(), self::USERMETA, $dark ? 'dark' : 'light' );
+		$compact = ! empty( $_POST['compact_mode'] );
+		update_user_meta( get_current_user_id(), self::DENSITY, $compact ? 'compact' : 'comfortable' );
 		Notices::flash( 'success', __( 'Appearance saved.', 'autopotamus' ) );
 		wp_safe_redirect( Menu::url( 'appearance' ) );
 		exit;
@@ -72,7 +83,65 @@ final class AppearancePage {
 	 * Render the screen.
 	 */
 	public static function render(): void {
-		Notices::show();
+		Screens::render(
+			'appearance',
+			array(
+				'notices'  => array( Notices::class, 'show' ),
+				'skin'     => array( self::class, 'block_skin' ),
+				'tabs'     => array( self::class, 'block_tabs' ),
+				'mine'     => array( SkinEditor::class, 'block_mine' ),
+				'import'   => array( SkinEditor::class, 'block_import' ),
+				'editor'   => array( SkinEditor::class, 'block_editor' ),
+				'refused'  => array( self::class, 'render_refused' ),
+				'contrast' => array( self::class, 'render_contrast' ),
+			),
+			array(),
+			self::blocks_for_view()
+		);
+	}
+
+	/**
+	 * Which tab is open: "skin" or "tools" (import and contrast report).
+	 */
+	private static function view(): string {
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'skin'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only choice of what to show.
+		return 'tools' === $tab ? 'tools' : 'skin';
+	}
+
+	/**
+	 * Blocks the classic layout shows for the open tab. The editor opens alone.
+	 *
+	 * @return string[]
+	 */
+	private static function blocks_for_view(): array {
+		if ( isset( $_GET['edit'] ) && '' !== sanitize_key( wp_unslash( $_GET['edit'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks which blocks to show; nothing is changed.
+			return array( 'notices', 'editor' );
+		}
+		return 'tools' === self::view() ? array( 'notices', 'tabs', 'refused', 'import', 'contrast' ) : array( 'notices', 'tabs', 'skin', 'mine' );
+	}
+
+	/**
+	 * Block: the two tabs of the screen.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_tabs( array $props = array(), array $ctx = array() ): void {
+		$view = self::view();
+		$base = Menu::url( 'appearance' );
+		echo '<nav class="ap-filters" aria-label="' . esc_attr__( 'Appearance views', 'autopotamus' ) . '">';
+		echo '<a href="' . esc_url( $base ) . '"' . ( 'skin' === $view ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Appearance', 'autopotamus' ) . '</a>';
+		echo '<a href="' . esc_url( add_query_arg( 'tab', 'tools', $base ) ) . '"' . ( 'tools' === $view ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Import and Contrast Report', 'autopotamus' ) . '</a>';
+		echo '</nav>';
+	}
+
+	/**
+	 * Block: skin, colour scheme and spacing form.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_skin( array $props = array(), array $ctx = array() ): void {
 		$active = Packs::active_id();
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
@@ -84,34 +153,40 @@ final class AppearancePage {
 			$name = (string) ( $pack['name'] ?? $id );
 			$desc = (string) ( $pack['description'] ?? '' );
 			echo '<label class="ap-skin"><input type="radio" name="skin" value="' . esc_attr( (string) $id ) . '"' . checked( $active, (string) $id, false ) . ' />';
-			echo '<span class="ap-skin__body"><span class="ap-skin__swatches" aria-hidden="true">';
+			echo '<span class="ap-skin__body"><span class="ap-skin__top"><span class="ap-skin__swatches" aria-hidden="true">';
 			foreach ( array( 'primary', 'link', 'muted', 'border' ) as $token ) {
 				echo '<span class="ap-skin__swatch" style="background:' . esc_attr( self::swatch( $pack, $token ) ) . '"></span>';
 			}
-			echo '</span><span class="ap-skin__name">' . esc_html( $name ) . '</span>';
+			echo '</span>' . Ui::sketch( (string) ( $pack['structure'] ?? 'classic' ) ) . '</span><span class="ap-skin__name">' . esc_html( $name ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ui::sketch returns escaped markup.
 			if ( '' !== $desc ) {
 				echo '<span class="ap-skin__desc">' . esc_html( $desc ) . '</span>';
 			}
 			echo '</span></label>';
 		}
 		echo '</div>';
-		echo '<h2 class="ap-subtitle">' . esc_html__( 'Colour scheme', 'autopotamus' ) . '</h2>';
+		echo '<div class="ap-prefrow"><div class="ap-prefrow__item"><h2 class="ap-subtitle">' . esc_html__( 'Colour scheme', 'autopotamus' ) . '</h2>';
 		Ui::toggle(
 			'dark_mode',
 			'dark' === self::scheme(),
 			__( 'Dark mode', 'autopotamus' ),
 			__( 'Only for you. Other people on this site keep their own choice.', 'autopotamus' )
 		);
-		submit_button();
-		echo '</form>';
-		self::render_refused();
-		self::render_contrast();
+		echo '</div><div class="ap-prefrow__item"><h2 class="ap-subtitle">' . esc_html__( 'Spacing', 'autopotamus' ) . '</h2>';
+		Ui::toggle(
+			'compact_mode',
+			'compact' === self::density(),
+			__( 'Compact spacing', 'autopotamus' ),
+			__( 'Tighter cards, fields and tables, so more fits on the screen. Only for you. Turn it off for roomier spacing.', 'autopotamus' )
+		);
+		echo '</div><div class="ap-prefrow__save">';
+		submit_button( '', 'primary', 'submit', false );
+		echo '</div></div></form>';
 	}
 
 	/**
 	 * List the skins that were refused and why, so a skin author sees the reason.
 	 */
-	private static function render_refused(): void {
+	public static function render_refused( array $props = array(), array $ctx = array() ): void {
 		$errors = Packs::errors();
 		if ( ! $errors ) {
 			return;
@@ -128,11 +203,12 @@ final class AppearancePage {
 	/**
 	 * Contrast report for the active skin, light and dark.
 	 */
-	private static function render_contrast(): void {
+	public static function render_contrast( array $props = array(), array $ctx = array() ): void {
 		$layers = Skin::layers();
 		$light  = Tokens::resolve( $layers, 'light' );
 		$dark   = Tokens::resolve( $layers, 'dark' );
-		echo '<details class="ap-card"><summary class="ap-subtitle">' . esc_html__( 'Contrast report for the active skin', 'autopotamus' ) . '</summary>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Contrast report for the active skin', 'autopotamus' ) );
 		echo '<p class="ap-muted">' . esc_html__( 'Text needs 4.5:1 and chart colours 3:1 against the card (WCAG AA). A skin that misses a required check is not loaded. Rows marked advice only never stop a skin.', 'autopotamus' ) . '</p>';
 		echo '<table class="ap-table"><thead><tr>';
 		foreach ( array( __( 'Check', 'autopotamus' ), __( 'Needs', 'autopotamus' ), __( 'Light', 'autopotamus' ), __( 'Dark', 'autopotamus' ) ) as $head ) {
@@ -149,7 +225,7 @@ final class AppearancePage {
 			}
 			echo '</tr>';
 		}
-		echo '</tbody></table></details>';
+		echo '</tbody></table></div>';
 	}
 
 	/**

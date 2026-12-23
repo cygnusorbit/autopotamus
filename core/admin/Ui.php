@@ -35,10 +35,19 @@ final class Ui {
 	 * @param array<string,array{0:string,1:string}> $tabs    Tab id => array( label, url ).
 	 * @param string                                  $current Id of the open tab.
 	 * @param callable                                $body    Prints the open tab's content.
-	 * @param string                                  $label   Accessible name of the tab list.
+	 * @param string                                  $label   Accessible name of the tab list; with a column, also the heading of the column.
+	 * @param array                                   $column  Optional column from Menu::column(): section label => items. When set it replaces the flat list.
 	 */
-	public static function with_tabs( array $tabs, string $current, callable $body, string $label = '' ): void {
+	public static function with_tabs( array $tabs, string $current, callable $body, string $label = '', array $column = array() ): void {
 		$label = '' !== $label ? $label : __( 'Sections', 'autopotamus' );
+		if ( array() !== $column ) {
+			echo '<div class="ap-layout">';
+			self::column( $column, $label );
+			echo '<div class="ap-layout__body">';
+			call_user_func( $body );
+			echo '</div></div>';
+			return;
+		}
 		echo '<div class="ap-layout"><nav class="ap-tabs" aria-label="' . esc_attr( $label ) . '"><ul class="ap-tabs__list">';
 		foreach ( $tabs as $id => $tab ) {
 			$is_current = (string) $id === $current;
@@ -47,6 +56,59 @@ final class Ui {
 		echo '</ul></nav><div class="ap-layout__body">';
 		call_user_func( $body );
 		echo '</div></div>';
+	}
+
+	/**
+	 * Print a module's left column in the MxChat style: a header with the logo, name and version; sections whose label is small and grey (the first one is the
+	 * module name); an icon in front of every item; a chevron button that opens or closes an item's sub-items (assets/js/admin-shell.js); on small screens a
+	 * Menu button shows or hides the whole list.
+	 *
+	 * @param array  $column Section label => items (see Menu::column()).
+	 * @param string $name   Module name.
+	 */
+	public static function column( array $column, string $name ): void {
+		echo '<nav class="ap-tabs" aria-label="' . esc_attr( $name ) . '"><div class="ap-tabs__head"><img class="ap-bar__logo" src="' . esc_url( AUTOPOTAMUS_URL . 'assets/img/autopotamus-logo.png' ) . '" alt="" width="32" height="32" />';
+		echo '<span class="ap-tabs__brand"><span class="ap-tabs__name">' . esc_html__( 'Autopotamus', 'autopotamus' ) . '</span><span class="ap-tabs__version">' . esc_html( 'v' . AUTOPOTAMUS_VERSION ) . '</span></span>';
+		echo '<button type="button" class="ap-tabs__toggle" aria-expanded="false" aria-controls="ap-tabs-body">' . esc_html__( 'Menu', 'autopotamus' ) . '</button></div>';
+		echo '<div class="ap-tabs__body" id="ap-tabs-body">';
+		// One flat list: section names are not shown, the order of the items stays as Menu::column gives it.
+		$flat = array();
+		foreach ( $column as $items ) {
+			foreach ( $items as $probe ) {
+				$flat[] = $probe;
+			}
+		}
+		$column = array( $flat );
+		foreach ( $column as $items ) {
+			echo '<div class="ap-tabs__section"><ul class="ap-tabs__list">';
+			foreach ( $items as $item ) {
+				$kids      = $item['children'];
+				$child_now = false;
+				foreach ( $kids as $kid ) {
+					$child_now = $child_now || $kid[2];
+				}
+				$here     = $item['current'] && ! $child_now;
+				$open     = $item['current'] && array() !== $kids;
+				$class    = 'ap-tabs__link' . ( $here ? ' is-current' : ( $item['current'] ? ' is-open' : '' ) );
+				echo '<li class="ap-tabs__item' . ( $open ? ' is-expanded' : '' ) . '"><div class="ap-tabs__row"><a class="' . esc_attr( $class ) . '" href="' . esc_url( $item['url'] ) . '"' . ( $here ? ' aria-current="page"' : '' ) . '>';
+				echo '<span class="dashicons dashicons-' . esc_attr( sanitize_html_class( (string) $item['icon'] ) ) . '" aria-hidden="true"></span><span class="ap-tabs__text">' . esc_html( $item['label'] ) . '</span></a>';
+				if ( array() !== $kids ) {
+					/* translators: %s: name of a screen that has views. */
+					echo '<button type="button" class="ap-tabs__chev" aria-expanded="' . ( $open ? 'true' : 'false' ) . '" aria-label="' . esc_attr( sprintf( __( 'Show or hide the views of %s', 'autopotamus' ), $item['label'] ) ) . '"></button>';
+				}
+				echo '</div>';
+				if ( array() !== $kids ) {
+					echo '<ul class="ap-tabs__sub"' . ( $open ? '' : ' hidden' ) . '>';
+					foreach ( $kids as $kid ) {
+						echo '<li><a class="ap-tabs__link' . ( $kid[2] ? ' is-current' : '' ) . '" href="' . esc_url( $kid[1] ) . '"' . ( $kid[2] ? ' aria-current="page"' : '' ) . '>' . esc_html( $kid[0] ) . '</a></li>';
+					}
+					echo '</ul>';
+				}
+				echo '</li>';
+			}
+			echo '</ul></div>';
+		}
+		echo '</div></nav>';
 	}
 
 	/**
@@ -65,6 +127,17 @@ final class Ui {
 		}
 		echo '</nav>';
 		call_user_func( $body );
+	}
+
+	/**
+	 * Mini drawing of a page structure: header bar, module menu (primary colour) and screen. Decorative; the card text says the same in words.
+	 *
+	 * @param string $structure Structure id (classic, rail, right, top).
+	 * @return string Escaped HTML.
+	 */
+	public static function sketch( string $structure ): string {
+		$id = sanitize_html_class( '' !== $structure ? $structure : 'classic' );
+		return '<span class="ap-sketch ap-sketch--' . esc_attr( $id ) . '" aria-hidden="true"><span class="ap-sketch__bar"></span><span class="ap-sketch__nav"></span><span class="ap-sketch__main"></span></span>';
 	}
 
 	/**

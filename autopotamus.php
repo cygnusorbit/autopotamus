@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Autopotamus
  * Description:       AI-powered self SEO ranking plugin: automated niche articles, competitor analysis, images and lead capture.
- * Version:           0.0.4
+ * Version:           0.0.5
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            1Hotdesigns
@@ -19,7 +19,7 @@ if ( defined( 'AUTOPOTAMUS_VERSION' ) ) {
 	return;
 }
 
-define( 'AUTOPOTAMUS_VERSION', '0.0.4' );
+define( 'AUTOPOTAMUS_VERSION', '0.0.5' );
 define( 'AUTOPOTAMUS_API_VERSION', 1 );
 define( 'AUTOPOTAMUS_FILE', __FILE__ );
 define( 'AUTOPOTAMUS_DIR', plugin_dir_path( __FILE__ ) );

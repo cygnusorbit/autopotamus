@@ -252,7 +252,12 @@ final class WeeklyEmail {
 	 */
 	public static function cron(): void {
 		if ( Settings::get( 'weekly_email_on' ) ) {
-			self::send( time(), false );
+			$hold = apply_filters( 'autopotamus_weekly_email_hold', '', time() );
+			if ( is_string( $hold ) && '' !== $hold ) {
+				self::finish( time(), false, 'skipped', $hold );
+			} else {
+				self::send( time(), false );
+			}
 		}
 		wp_clear_scheduled_hook( self::HOOK );
 		self::sync();

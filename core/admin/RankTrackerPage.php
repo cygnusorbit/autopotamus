@@ -59,7 +59,7 @@ final class RankTrackerPage {
 		Ui::card_head( __( 'Rank Tracker', 'autopotamus' ), sprintf( /* translators: 1: keywords with data, 2: active keywords. */ __( '%1$d of %2$d have data', 'autopotamus' ), count( $with ), count( $keywords ) ), $with ? 'ok' : 'warn' );
 		echo '<p class="ap-muted">' . esc_html( sprintf( /* translators: %s: date and time. */ __( 'Your own Search Console figures for the last 28 days, compared with the 28 days before. Updated %s. Positions are averages and arrive about three days late.', 'autopotamus' ), wp_date( 'Y-m-d H:i', $data['updated'] ) ) ) . '</p>';
 		if ( ! $keywords ) {
-			echo '<p class="ap-muted">' . esc_html__( 'No active keywords yet. Add some in Keyword Research.', 'autopotamus' ) . '</p></div>';
+			echo '<p class="ap-muted">' . esc_html__( 'No active keywords yet.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'keywords' ) ) . '">' . esc_html__( 'Add keywords in Keyword Research', 'autopotamus' ) . '</a></p></div>';
 			return;
 		}
 		echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Keyword', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Position', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Change', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Clicks', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Impressions', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'CTR', 'autopotamus' ) . '</th></tr></thead><tbody>';

@@ -56,7 +56,6 @@ final class PlaceholderPage {
 	public static function specs(): array {
 		return array(
 			// Dashboard > Reports sections.
-			'revenue_report'    => self::row( __( 'Revenue Report', 'autopotamus' ), 'dashboard', 40, 5, __( 'Earnings by source and by article. It waits for a source of earnings data; nothing is guessed until then.', 'autopotamus' ), 'reports' ),
 			// Content Generation.
 			// Social Media.
 			// Revenue Manager.
@@ -93,7 +92,7 @@ final class PlaceholderPage {
 		$title  = isset( $titles[ $group ] ) ? (string) $titles[ $group ] : '';
 		/* translators: %s: module name. */
 		$text = sprintf( __( 'Counts and charts for %s appear here once the module is built.', 'autopotamus' ), $title );
-		self::card( __( 'Analytics', 'autopotamus' ), $text, self::analytics_step( $group ) );
+		self::card( __( 'Overview', 'autopotamus' ), $text, self::analytics_step( $group ) );
 	}
 
 	/**

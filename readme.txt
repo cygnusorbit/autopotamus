@@ -3,7 +3,7 @@ Tags: seo, ai, content, keywords, leads
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.0.4
+Stable tag: 0.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,7 @@ Autopotamus uses no hosted service of its own. It makes external calls only when
 * OpenAI image generation (api.openai.com/v1/images/generations): only when you choose the image source "AI-generated (OpenAI)" and press "Add image" on a draft in the Approval Queue, or write a draft with the image option on. One request is sent with your API key in the request header, the image model name you entered and a prompt built from the draft's title. The picture comes back in the reply and is saved to your Media Library. Terms: https://openai.com/policies/
 * Pixabay (pixabay.com): "Test connection" on the Connections screen sends one small search for the word "coffee", with your API key in the web address of the request (Pixabay requires this). When you press "Add image" on a draft in the Approval Queue, one search for the draft's keyword is sent to Pixabay (key in the web address, as Pixabay requires), the result is cached for 24 hours, and one image is downloaded from Pixabay's servers to your Media Library. Nothing is sent about visitors. Terms: https://pixabay.com/service/terms/
 
+* Google AdSense earnings (oauth2.googleapis.com, accounts.google.com and adsense.googleapis.com): only when you create your own Google OAuth client on the Earnings screen, click Connect and allow read-only access. Once a day (only while Sync every day is on) and when you press Sync now, the plugin trades its stored refresh token for an access token and asks for the daily estimated earnings of the last 31 days and your AdSense account name. It sends no visitor data and no post content. Switch the daily sync off or press Disconnect and nothing more is sent; Disconnect also deletes the client secret and the tokens. Google's terms: https://policies.google.com/terms and privacy policy: https://policies.google.com/privacy
 * Google Search Console (oauth2.googleapis.com and www.googleapis.com): only when you paste your own service-account key on the SEO Settings screen, enter your property and switch Search Console on. Once a day (and when you press Fetch now) the plugin sends Google a signed sign-in request made from your key, then asks for the search queries and the page addresses your site got in the last 56 days (read-only). It sends no visitor data and no post content. Switch it off or press Disconnect and nothing more is sent; Disconnect also deletes the key, the stored positions and the stored page figures. Google's terms: https://policies.google.com/terms and privacy policy: https://policies.google.com/privacy
 * Google AdSense (pagead2.googlesyndication.com): only when you paste your own AdSense code into a unit on the AdSense screen and switch AdSense on. The plugin itself sends nothing to Google. The code you saved is printed on your single posts, so your visitors' browsers load Google's script and Google may set cookies, as described in Google's terms. Where the law requires consent (for example in the EEA, UK and Switzerland) you need a consent tool. Terms: https://policies.google.com/terms
 * Pages you type in Competitor Check (any website): only when you press "Check pages" on SEO Manager, Competitor Check, the plugin requests each address you typed, once, from your server (not from your visitors' browsers), with a plain request that names the plugin and your site address. Requests to private network addresses (other than your own site) are refused. Nothing from your site is sent in the request. The pages' text is read and counted on your site and only the figures and headings are kept, for one hour, for you only. Each website's own terms apply.
@@ -45,13 +46,14 @@ Lead capture: when you switch on the sign-up form, visitors' email addresses (an
 When you switch on the SMTP connection in Leads, Sending (SMTP), campaign and test email is handed to the SMTP server you type in (your own mail provider). Autopotamus has no server of its own and sends nothing to us. Without the switch, email goes out through your site's normal WordPress mail. The email addresses of your contacts are sent only to that mail server, only when you click Send.
 
 = Facebook (Meta Graph API) =
-If you connect a Facebook Page in Social Media, Accounts, Autopotamus contacts graph.facebook.com (Meta) in two cases only: when you click Test connection, and when a post you approved is due. The Page access token you saved is sent in the request header, together with the Page ID and, for a post, its text and link. Nothing else is sent and nothing is sent on a schedule you did not approve. Meta's terms and privacy policy apply: https://developers.facebook.com/terms/ and https://www.facebook.com/privacy/policy/
+If you connect a Facebook Page in Social Media, Accounts, Autopotamus contacts graph.facebook.com (Meta) in two cases only: when you click Test connection, and when a post you approved is due. The Page access token you saved is sent in the request header, together with the Page ID and, for a post, its text and link. Nothing else is sent and nothing is sent on a schedule you did not approve. If you use Connect with Facebook, your browser goes to facebook.com (Meta) to sign in only after you click Connect. After you return, Autopotamus sends the one-time code with your own app ID and app secret to graph.facebook.com, then reads the list of Pages you manage and their Page tokens, which are stored encrypted. Nothing else is sent. Meta's terms and privacy policy apply: https://developers.facebook.com/terms/ and https://www.facebook.com/privacy/policy/
 
 = Instagram (Meta, graph.instagram.com) =
 If you connect an Instagram account in Social Media, Accounts, Autopotamus contacts graph.instagram.com (Meta) only when you click Test connection and when a post you approved is due. The access token you saved is sent in the request header; for a post, the caption and the public address of the image are sent. Meta's terms: https://developers.facebook.com/terms/ and Instagram's privacy policy: https://privacycenter.instagram.com/policy
+If you use Connect with Instagram, your browser goes to instagram.com to sign in only after you click Connect. After you return, Autopotamus sends the one-time code with your own Instagram app ID and app secret to api.instagram.com and graph.instagram.com, which return a token valid for 60 days and your account name. Once a day, only while such an account exists, Autopotamus asks graph.instagram.com to renew the token before it ends.
 
 = X (api.x.com) =
-If you connect an X account in Social Media, Accounts, Autopotamus contacts api.x.com only when you click Test connection and when a post you approved is due. Each request is signed with your four X keys (OAuth 1.0a); only the signature is sent, never the keys. For a post, its text and link are sent. X bills your own developer account for these calls under X's own pricing. X's terms: https://x.com/en/tos and privacy policy: https://x.com/en/privacy
+If you connect an X account in Social Media, Accounts, Autopotamus contacts api.x.com only when you click Test connection and when a post you approved is due. Each request is signed with your four X keys (OAuth 1.0a); only the signature is sent, never the keys. For a post, its text and link are sent. X bills your own developer account for these calls under X's own pricing. If you use Connect with X, your browser goes to x.com to sign in only after you click Connect. After you return, Autopotamus sends the one-time code and a PKCE verifier, with your own OAuth 2.0 client ID and secret, to api.x.com, then asks api.x.com who the account is. X's tokens last 2 hours, so when you test the connection or a post you approved is due, Autopotamus first sends the saved refresh token to api.x.com to get a new one. X's terms: https://x.com/en/tos and privacy policy: https://x.com/en/privacy
 
 == Installation ==
 
@@ -59,6 +61,63 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 2. Activate it through the Plugins screen.
 
 == Changelog ==
+
+= 0.0.5 =
+* Earnings, AdSense sync: a Remove the saved client button deletes a saved Google client ID and secret before you connect.
+* Earnings: optional automatic AdSense sync on the Earnings screen. Off by default. You use your own Google OAuth client and read-only access; the client secret and the token are stored encrypted; the daily job runs only while Sync every day is on; Disconnect deletes everything it stored. Disclosed under External services.
+* Earnings CSV import: an AdSense report file is recognised (source preselected) and the currency is read from a header such as Estimated earnings (USD).
+* Earnings: a card on the Earnings screen adds the approved and paid referrals of your Affigato program (read from the Affigato tables on the same site, only when you press the button, nothing is sent outside your site).
+* Revenue Manager: other tools can add an earning through the new Add an earning ability (REST and MCP, once you switch it on under Settings, MCP and Abilities). A call from outside waits in the Approval Queue unless Autopilot lets it through.
+* Reports: three new CSV downloads (earnings by source, by article, and the full ledger). The Revenue Manager overview and the Dashboard card now show what you earned in the last 30 days.
+* Revenue Manager, Earnings: import earnings from a CSV file of any network (AdSense, Amazon, Affigato and others). You match the columns in a second step before anything is added. Rows already imported are skipped, so the same file can be imported twice. The file is read on this site and is not kept.
+* Revenue Manager: new Earnings screen. Type in money you earned (date, source, amount, currency, optional article and advert slot). Stored on this site only; nothing is sent anywhere.
+* Dashboard: the Revenue Report is built. It shows earnings by source, article and advert slot for 7, 30 or 90 days, with earnings per 1,000 views where views were counted. Each currency is shown on its own and nothing is converted.
+* Module menu: the first tab of every module is now called Overview (it was Analytics).
+* Module menu: the section names (Create, Setup and so on) are removed; each module column is one flat list of its screens.
+* Content Generation menu: the Review section is removed; Approval Queue and History now sit under Create.
+* Module menu: each section folds with a chevron; only the section you are in starts open, and you can open as many as you like.
+* Settings: the first screen is named Overview, because it is a home page for the other Settings screens and not a report.
+* Setup Wizard: every step explains what to do, and the footer says which steps Quick start and Advanced show.
+* Setup Wizard: fields fill the card, help text and character counter share one line, the progress bar is full width and the buttons sit at the right.
+* Settings: the first screen of the Settings module is an overview. Setup and health explains each row, and every Settings screen has a card with a plain description and an Open button.
+* Appearance: every skin and page structure card shows a small drawing of where the module menu sits.
+* Appearance: the screen has two tabs, Appearance and Import and Contrast Report. New skin sits at the top right of the Your skins card.
+* Appearance: the skin editor is tidier. It opens alone on the screen, colours have plain names in folded groups, a live preview stays beside them and the Save bar stays in view.
+* Skins: a third page structure, Top bar (the module menu as one bar across the top, scrolling sideways when it is long), and a starter skin that uses it. The Rail column no longer keeps a minimum width, so it stays slim.
+* Skins: a skin can choose a page structure (Classic, Rail, Right column) and two starter skins use them. The skin editor offers the same choice.
+* Appearance: the skin editor. Make your own skin: pick every colour for light and dark, the font, corner radius, sidebar and content widths, with a live preview. Copy, delete, export and import skins as JSON.
+* Skins: custom skins are kept as data (up to 20) and pass the same checks as a skin folder, including the contrast check. They can be copied, exported and imported as JSON. No code is possible in a skin.
+* Skins: every screen is placed by the skin's layout. A screen that is not yet split into blocks is one block, so a skin can still move it.
+* Skins: the Dashboard is built from named blocks (setup banner, module cards, period switch, number tiles, chart with Needs you, this month). The chart and Needs you can also be placed on their own.
+* Skins: Brand Voice, Appearance, AI Writer and Keyword Vault are built from named blocks that a skin's layout can place. The classic order is unchanged.
+* Skins: the page frame (header bar, module column, title and screen) is now drawn from the skin's frame layout. The classic layout looks the same as before.
+* Skins: the layout engine (regions, rows, columns and named blocks) from the shared DocuKnow pack format is in the plugin, and a skin can now carry a layout file. Nothing changes on screen yet.
+* Spacing: screens are more compact by default (smaller card padding, gaps, paragraph and table spacing). Appearance has a Compact spacing switch, for you only, to go back to roomier spacing.
+* Brand Voice and Setup Wizard: suggestion buttons keep a clear on/off look and work with the keyboard; the count and help lines follow your choices.
+* Brand Voice and Setup Wizard: every field has a short help line and an example; Tone and Words to avoid have click-to-add suggestions; Reading level explains each choice; text fields show a character count; the Brand Voice list of what the AI receives updates as you type.
+* AI Writer and similar forms: the card heading divider runs the full width and the short fields share the row evenly.
+* Dashboard: the module cards moved to the top.
+* Dashboard: the Setup and health and Recent activity cards are removed (they stay on each module's Analytics screen).
+* Buttons: secondary buttons now have a tinted fill and a coloured border so they stand out on white cards.
+* Filter forms: the fields stretch to fill the full width of the row.
+* Layout: pages, charts and long text fields stretch to the full width of the content column.
+* Forms: short fields (drop-downs, numbers) that follow each other now share a row; long fields and help text keep their own line.
+* Filter forms (Keyword Vault, On-Page Audit): the drop-downs and fields sit in one row instead of one per line.
+* Header: Documentation and Support links at the right of the Autopotamus header; they open in a new tab only when clicked and send nothing.
+* Tables: click a column heading to sort the rows on the page; on a phone a table with three or more columns shows as stacked cards with each value labelled.
+* AI Settings, Settings: a switch, off by default, "Try another provider if one fails". When on, a failed request goes to your default provider and then to any other provider you saved a key for; only providers you connected are ever contacted.
+* Social Media, Accounts: Connect with X (OAuth 2.0 with your own X app; the sign-in renews itself). Connect with Facebook and Connect with Instagram. Save your own Meta app details once (the secret is stored encrypted), click Connect, sign in on Meta's page and come back; Facebook lists your Pages to tick, Instagram connects the account and renews its 60-day token by itself. The paste-a-token forms moved under Advanced. Meta calls are disclosed in External services.
+* The logo at the top of the module sidebar is bigger (48px) and sits in the same row as the name, with the version under the name.
+* New brand images: the colour logo at the top (top bar and module sidebar header) and the white icon in the WordPress menu.
+* The module sidebar is now fixed in place at full height beside the WordPress menu, with the same measures as a settings app sidebar (220px wide, 84px header with a version pill, 40px rows, 32px sub-items, thin scrollbar), and it follows the WordPress menu when that is folded.
+* Module screens now have a dark sidebar like a settings app: logo, name and version on top, section labels, an icon in front of every item, and a chevron that opens or closes an item's views without leaving the page. On small screens a Menu button shows the list. The sidebar colours are the new --wee-color-sidebar tokens of the skin engine.
+* AI Writer: a Before you write card lists what is missing (keyword, AI provider, monthly budget, word limits) with a button to each screen, an Add a keyword button replaces the grey line, and an Add another keyword link sits next to the keyword list.
+* Approval Queue: each draft has a Preview with the whole article, its meta description, focus keyword, excerpt and Content Score checks, and the Approve, Reject and Edit in WordPress buttons. The Drafts and Requests tables have four columns and no longer scroll sideways; a request shows a short summary with Show details.
+* Left column of each module in a new style: the module name on top, small section labels (for example Create, Review, Setup), and screens with views (Approval Queue: Requests, Drafts, Refresh proposals) that open under their name. Add-ons can place screens with the filters autopotamus_menu_sections and autopotamus_menu_views.
+* Bulk and Schedule: add-ons can raise the queue size, the requests per day and the requests filed per hourly check (Core stays at 50, 10 and 5). Approval Queue > Drafts has a hook for add-on cards.
+* Autopilot: after its own Balanced run writes a draft, add-ons are told and may approve that draft (approving never publishes). Core approves nothing itself.
+* Autopilot and the Weekly Review email: add-ons can hold a run and give the reason, which the screen then shows. Core itself holds nothing.
+* Advert Manager: add-ons can adjust the weight of each advert before one is picked and are told which one was shown. The pick stays the same for a post, slot and time window, so cached pages stay correct.
 
 = 0.0.4 =
 * API and Webhooks: new Settings screen. Switch the API on (off by default) and make a key (shown once; only a fingerprint is stored). Other tools send it in a header, never in the address, to read the status or to add a lead (the sender must supply the consent wording). Autopotamus makes no outgoing call for this.
@@ -165,6 +224,9 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 * SEO Adapters: new AI drafts get the focus keyword and a meta description filled in for Yoast SEO, Rank Math or SEOPress when one is active. Existing values are never changed. A switch in the SEO Adapters screen turns it off. Nothing is sent anywhere and no AI is used.
 
 == Upgrade Notice ==
+
+= 0.0.5 =
+Adds the Earnings ledger (manual, CSV, Affigato and an optional AdSense sync), skins with page structures and a skin editor, a flat module menu and compact spacing. The AdSense sync is off until you connect it.
 
 = 0.0.4 =
 Adds module switches, Competitor Check, Affigato Offers, MCP and Abilities, an advert report, Smart Placement tests and a Monetization Engine. Counting and the engine are off until you switch them on.

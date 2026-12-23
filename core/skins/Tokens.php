@@ -40,6 +40,7 @@ final class Tokens {
 			'radius-lg'     => '12px',
 			'fs-xs'         => '11px',
 			'fs-sm'         => '12px',
+			'fs-md'         => '13px',
 			'fs-base'       => '14px',
 			'fs-body'       => '14px',
 			'fs-lg'         => '16px',
@@ -49,6 +50,7 @@ final class Tokens {
 			'fw-normal'     => '400',
 			'fw-medium'     => '500',
 			'fw-semibold'   => '600',
+			'fw-bold'       => '700',
 			'motion'        => '150ms',
 			'shadow-sm'     => '0 1px 2px rgba(16,24,40,.05)',
 			'control-h'     => '38px',
@@ -60,19 +62,39 @@ final class Tokens {
 			'badge-h'       => '24px',
 			'badge-h-sm'    => '20px',
 			'badge-px'      => '7px',
-			'card-header-h' => '56px',
-			'card-px'       => '20px',
-			'card-py'       => '16px',
-			'card-pad'      => '20px',
-			'table-head-h'  => '40px',
-			'table-cell-px' => '16px',
-			'table-cell-py' => '12px',
-			'table-edge-px' => '20px',
+			'card-header-h' => '48px',
+			'card-px'       => '16px',
+			'card-py'       => '12px',
+			'card-pad'      => '16px',
+			'gap'           => '12px',
+			'field-gap'     => '8px',
+			'table-head-h'  => '36px',
+			'table-cell-px' => '12px',
+			'table-cell-py' => '8px',
+			'table-edge-px' => '16px',
 			'sidebar-w'     => '280px',
 			'content-w'     => '760px',
 			'content-max'   => '1280px',
 			'stat-min-w'    => '180px',
 			'chart-h'       => '200px',
+		);
+	}
+
+	/**
+	 * Roomier spacing for people who switch Compact spacing off on the Appearance screen (the spacing used before Compact became the default).
+	 */
+	public static function comfortable(): array {
+		return array(
+			'card-header-h' => '56px',
+			'card-px'       => '20px',
+			'card-py'       => '16px',
+			'card-pad'      => '20px',
+			'gap'           => '16px',
+			'field-gap'     => '13px',
+			'table-head-h'  => '40px',
+			'table-cell-px' => '16px',
+			'table-cell-py' => '12px',
+			'table-edge-px' => '20px',
 		);
 	}
 
@@ -125,6 +147,14 @@ final class Tokens {
 			'color-module-leads'         => '#15803d',
 			'color-module-ai'            => '#4338ca',
 			'color-module-settings'      => '#475569',
+			'color-sidebar'               => '#212121',
+			'color-sidebar-foreground'    => '#d4d4dc',
+			'color-sidebar-muted'         => '#a0a0b0',
+			'color-sidebar-active'        => 'rgba(255,255,255,.14)',
+			'color-sidebar-hover'         => 'rgba(255,255,255,.07)',
+			'color-sidebar-border'        => 'rgba(255,255,255,.1)',
+			'color-sidebar-sub'           => 'rgba(0,0,0,.15)',
+			'color-sidebar-pill'          => 'rgba(255,255,255,.05)',
 			'color-success'              => '#027a48',
 			'color-success-bg'           => '#ecfdf3',
 			'color-success-border'       => '#abefc6',
@@ -189,6 +219,14 @@ final class Tokens {
 			'color-module-leads'         => '#4ade80',
 			'color-module-ai'            => '#a5b4fc',
 			'color-module-settings'      => '#94a3b8',
+			'color-sidebar'               => '#141416',
+			'color-sidebar-foreground'    => '#d4d4dc',
+			'color-sidebar-muted'         => '#a0a0b0',
+			'color-sidebar-active'        => 'rgba(255,255,255,.14)',
+			'color-sidebar-hover'         => 'rgba(255,255,255,.07)',
+			'color-sidebar-border'        => 'rgba(255,255,255,.1)',
+			'color-sidebar-sub'           => 'rgba(0,0,0,.15)',
+			'color-sidebar-pill'          => 'rgba(255,255,255,.05)',
 			'color-success'              => '#32d583',
 			'color-success-bg'           => '#0b2a1d',
 			'color-success-border'       => '#14532d',
@@ -374,6 +412,7 @@ final class Tokens {
 		if ( $only ) {
 			$out .= self::SCOPE . '[data-scheme="dark"]{' . self::decl( $only ) . '}';
 		}
+		$out .= self::SCOPE . '[data-density="comfortable"]{' . self::decl( self::comfortable() ) . '}';
 		return $out;
 	}
 

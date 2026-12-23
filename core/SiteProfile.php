@@ -25,6 +25,7 @@ final class SiteProfile {
 				'site_type' => array(
 					'type'    => 'select',
 					'label'   => __( 'Site type', 'autopotamus' ),
+					'help'    => __( 'Pick the closest match.', 'autopotamus' ),
 					'options' => array(
 						'blog'     => __( 'Blog', 'autopotamus' ),
 						'store'    => __( 'Store', 'autopotamus' ),
@@ -32,15 +33,16 @@ final class SiteProfile {
 						'agency'   => __( 'Agency client', 'autopotamus' ),
 					),
 				),
-				'niche'     => array( 'type' => 'text', 'label' => __( 'Niche', 'autopotamus' ), 'max' => 120 ),
-				'country'   => array( 'type' => 'text', 'label' => __( 'Target country', 'autopotamus' ), 'max' => 80 ),
-				'language'  => array( 'type' => 'text', 'label' => __( 'Language', 'autopotamus' ), 'max' => 40 ),
-				'audience'  => array( 'type' => 'text', 'label' => __( 'Audience', 'autopotamus' ), 'max' => 200 ),
+				'niche'     => array( 'type' => 'text', 'label' => __( 'Niche', 'autopotamus' ), 'help' => __( 'The subject your site is about, in a few words.', 'autopotamus' ), 'placeholder' => __( 'e.g. dog training for first-time owners', 'autopotamus' ), 'max' => 120 ),
+				'country'   => array( 'type' => 'text', 'label' => __( 'Target country', 'autopotamus' ), 'help' => __( 'Where most of your readers live.', 'autopotamus' ), 'placeholder' => __( 'e.g. Thailand', 'autopotamus' ), 'max' => 80 ),
+				'language'  => array( 'type' => 'text', 'label' => __( 'Language', 'autopotamus' ), 'help' => __( 'The language your articles are written in.', 'autopotamus' ), 'placeholder' => __( 'e.g. English', 'autopotamus' ), 'max' => 40 ),
+				'audience'  => array( 'type' => 'text', 'label' => __( 'Audience', 'autopotamus' ), 'help' => __( 'Who you write for.', 'autopotamus' ), 'placeholder' => __( 'e.g. busy parents who want quick, practical tips', 'autopotamus' ), 'max' => 200 ),
 			),
 			'goal'     => array(
 				'outcome'          => array(
 					'type'    => 'select',
 					'label'   => __( 'Main outcome', 'autopotamus' ),
+					'help'    => __( 'What you want your articles to achieve most.', 'autopotamus' ),
 					'options' => array(
 						'traffic' => __( 'Traffic', 'autopotamus' ),
 						'leads'   => __( 'Leads', 'autopotamus' ),
@@ -54,21 +56,42 @@ final class SiteProfile {
 				),
 			),
 			'voice'    => array(
-				'tone'          => array( 'type' => 'text', 'label' => __( 'Tone', 'autopotamus' ), 'max' => 120 ),
+				'tone'          => array(
+					'type'        => 'text',
+					'label'       => __( 'Tone', 'autopotamus' ),
+					'help'        => __( 'How the writing should feel. Click a word or type your own.', 'autopotamus' ),
+					'placeholder' => __( 'e.g. friendly and clear, like a helpful expert', 'autopotamus' ),
+					'suggest'     => array( __( 'Friendly', 'autopotamus' ), __( 'Professional', 'autopotamus' ), __( 'Expert', 'autopotamus' ), __( 'Warm', 'autopotamus' ), __( 'Playful', 'autopotamus' ), __( 'Straightforward', 'autopotamus' ) ),
+					'max'         => 120,
+				),
 				'reading_level' => array(
 					'type'    => 'select',
 					'label'   => __( 'Reading level', 'autopotamus' ),
+					'help'    => __( 'How easy the articles are to read.', 'autopotamus' ),
+					'empty_help' => __( 'The AI picks a level that suits your topic.', 'autopotamus' ),
+					'option_help' => array(
+						'simple'   => __( 'Short sentences and everyday words, easy for anyone.', 'autopotamus' ),
+						'general'  => __( 'Clear and friendly for most readers.', 'autopotamus' ),
+						'advanced' => __( 'Longer sentences and specialist terms for expert readers.', 'autopotamus' ),
+					),
 					'options' => array(
 						'simple'   => __( 'Simple', 'autopotamus' ),
 						'general'  => __( 'General', 'autopotamus' ),
 						'advanced' => __( 'Advanced', 'autopotamus' ),
 					),
 				),
-				'avoid_words'   => array( 'type' => 'textarea', 'label' => __( 'Words to avoid', 'autopotamus' ), 'max' => 500 ),
+				'avoid_words'   => array(
+					'type'        => 'textarea',
+					'label'       => __( 'Words to avoid', 'autopotamus' ),
+					'help'        => __( 'Words or phrases the AI should never use. Separate them with commas.', 'autopotamus' ),
+					'placeholder' => __( 'e.g. cheap, guaranteed, game-changer', 'autopotamus' ),
+					'suggest'     => array( __( 'game-changer', 'autopotamus' ), __( 'unlock', 'autopotamus' ), __( 'delve', 'autopotamus' ), __( 'revolutionary', 'autopotamus' ), __( 'cutting-edge', 'autopotamus' ) ),
+					'max'         => 500,
+				),
 			),
 			'rules'    => array(
-				'articles_per_week' => array( 'type' => 'number', 'label' => __( 'Articles per week', 'autopotamus' ), 'min' => 0, 'max' => 100 ),
-				'word_min'          => array( 'type' => 'number', 'label' => __( 'Minimum words per article', 'autopotamus' ), 'min' => 0, 'max' => 20000 ),
+				'articles_per_week' => array( 'type' => 'number', 'label' => __( 'Articles per week', 'autopotamus' ), 'help' => __( 'How many new articles you plan to publish each week.', 'autopotamus' ), 'min' => 0, 'max' => 100 ),
+				'word_min'          => array( 'type' => 'number', 'label' => __( 'Minimum words per article', 'autopotamus' ), 'help' => __( 'The Content Score checks each article length against these two numbers.', 'autopotamus' ), 'min' => 0, 'max' => 20000 ),
 				'word_max'          => array( 'type' => 'number', 'label' => __( 'Maximum words per article', 'autopotamus' ), 'min' => 0, 'max' => 20000 ),
 			),
 		);

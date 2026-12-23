@@ -25,6 +25,7 @@ final class Plugin {
 		Versions::init();
 		Approvals::init();
 		Keywords::init();
+		Earnings::init();
 		Writer::init();
 		Refresh::init();
 		Drafts::init();
@@ -37,6 +38,7 @@ final class Plugin {
 			Adverts::init();
 		}
 		if ( CoreModules::is_on( 'revenue' ) ) {
+			EarningsAdsense::init();
 			AdSense::init();
 		}
 		if ( CoreModules::is_on( 'seo' ) ) {
@@ -49,6 +51,7 @@ final class Plugin {
 		}
 		if ( CoreModules::is_on( 'social' ) ) {
 			SocialAi::init();
+			SocialConnect::init();
 		}
 		EmailAi::init();
 		if ( CoreModules::is_on( 'leads' ) ) {
@@ -97,6 +100,10 @@ final class Plugin {
 			Admin\ModulesPage::init();
 			Admin\McpPage::init();
 			Admin\ApiPage::init();
+			Admin\EarningsPage::init();
+			Admin\EarningsImportPage::init();
+			Admin\EarningsAffigatoPage::init();
+			Admin\EarningsAdsensePage::init();
 			Admin\CompetitorPage::init();
 			Admin\AffigatoPage::init();
 			Admin\SocialSettingsPage::init();
@@ -108,6 +115,7 @@ final class Plugin {
 			Admin\WeeklyReviewPage::init();
 			Admin\ContentHealthPage::init();
 			Admin\AppearancePage::init();
+			Admin\SkinEditor::init();
 		}
 		// @ap-anchor:boot
 		add_action( 'init', array( self::class, 'maybe_upgrade' ), 1 );

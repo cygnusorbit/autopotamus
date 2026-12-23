@@ -51,6 +51,7 @@ final class Settings {
 			'delete_data'      => 0,
 			'runs_retention_days' => 90,
 			'default_provider' => '',
+			'provider_fallback' => 0,
 			'pause_ai'         => 0,
 			'monthly_budget'   => '',
 			'keyword_limit'    => '',
@@ -210,6 +211,7 @@ final class Settings {
 		$image_model = array_key_exists( 'ai_image_model', $raw ) ? trim( (string) $raw['ai_image_model'] ) : (string) $old['ai_image_model'];
 		$out['ai_image_model'] = preg_match( '/^[A-Za-z0-9._-]{1,80}$/', $image_model ) ? $image_model : '';
 		$out['ai_image_price'] = array_key_exists( 'ai_image_price', $raw ) ? self::number( $raw['ai_image_price'], 1000 ) : (string) $old['ai_image_price'];
+		$out['provider_fallback'] = array_key_exists( 'provider_fallback', $raw ) ? ( empty( $raw['provider_fallback'] ) ? 0 : 1 ) : (int) $old['provider_fallback'];
 		$timeout = array_key_exists( 'ai_timeout', $raw ) ? absint( $raw['ai_timeout'] ) : 0;
 		$out['ai_timeout'] = $timeout > 0 ? max( 10, min( 180, $timeout ) ) : (int) $old['ai_timeout'];
 		// Provider and monthly cap per module. A module missing from the submitted form keeps its stored value.

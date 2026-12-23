@@ -155,6 +155,7 @@ final class AiSettingsPage {
 		settings_fields( Settings::GROUP );
 		echo '<p><label for="ap-ai-timeout">' . esc_html__( 'Wait for a provider (seconds)', 'autopotamus' ) . '</label><br /><input type="number" min="10" max="180" step="1" class="small-text" id="ap-ai-timeout" name="' . esc_attr( Settings::OPTION . '[ai_timeout]' ) . '" value="' . esc_attr( (string) Settings::get( 'ai_timeout' ) ) . '" /></p>';
 		echo '<p class="ap-muted">' . esc_html__( 'How long a writing request waits for the provider before it stops. Between 10 and 180. A long article may need more.', 'autopotamus' ) . '</p>';
+		Ui::toggle( Settings::OPTION . '[provider_fallback]', (bool) Settings::get( 'provider_fallback' ), __( 'Try another provider if one fails', 'autopotamus' ), __( 'Off by default. When on and a request to the chosen provider fails, the same request is sent to your default provider, then to any other provider you saved a key for. Each one you connected may then receive your prompt, so switch it on only if you accept that. Nothing is sent to a provider without a saved key.', 'autopotamus' ) );
 		submit_button();
 		echo '</form>';
 

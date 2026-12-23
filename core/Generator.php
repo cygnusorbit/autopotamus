@@ -60,6 +60,27 @@ final class Generator {
 	}
 
 	/**
+	 * Providers to try for a module, in order: its own pick, the default, then every other usable one. Only the first is used unless the owner switched fallback on.
+	 *
+	 * @param string $module Module id, or an empty string.
+	 * @return string[]
+	 */
+	public static function chain( string $module ): array {
+		$first = self::provider_for( $module );
+		$out   = '' !== $first ? array( $first ) : array();
+		if ( ! Settings::get( 'provider_fallback' ) ) {
+			return $out;
+		}
+		$default = (string) Settings::get( 'default_provider' );
+		foreach ( array_merge( array( $default ), array_keys( Registry::all() ) ) as $id ) {
+			if ( '' !== $id && ! in_array( $id, $out, true ) && self::usable( $id ) ) {
+				$out[] = $id;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Budget checks shared by every AI call: an overall monthly budget must be set and not used up, and the module's own cap must not be reached.
 	 *
 	 * @param string $module Module id (see modules()), or an empty string.
@@ -106,14 +127,36 @@ final class Generator {
 		if ( $guard ) {
 			return $guard;
 		}
-		$reply = $provider->generate( $key, $cfg['model'], $prompt, $max_tokens );
+		$reply  = $provider->generate( $key, $cfg['model'], $prompt, $max_tokens );
+		$failed = array();
 		if ( ! $reply['ok'] ) {
-			return new \WP_Error( 'autopotamus_provider', $reply['message'] );
+			$failed[] = $provider->name();
+			$last     = $reply['message'];
+			foreach ( array_slice( self::chain( $module ), 1 ) as $next_id ) {
+				$next = Registry::get( $next_id );
+				$nkey = Secrets::get( ConnectionsPage::secret_id( $next_id ) );
+				if ( ! $next || null === $nkey ) {
+					continue;
+				}
+				$ncfg  = Settings::provider_cfg( $next_id );
+				$reply = $next->generate( $nkey, $ncfg['model'], $prompt, $max_tokens );
+				if ( $reply['ok'] ) {
+					$id       = $next_id;
+					$provider = $next;
+					$cfg      = $ncfg;
+					break;
+				}
+				$failed[] = $next->name();
+				$last     = $reply['message'];
+			}
+			if ( ! $reply['ok'] ) {
+				return new \WP_Error( 'autopotamus_provider', $last );
+			}
 		}
 		return array(
 			'text'    => $reply['text'],
 			/* translators: 1: provider name, 2: model name. */
-			'summary' => sprintf( __( 'Generated text with %1$s, model %2$s.', 'autopotamus' ), $provider->name(), $cfg['model'] ),
+			'summary' => sprintf( __( 'Generated text with %1$s, model %2$s.', 'autopotamus' ), $provider->name(), $cfg['model'] ) . ( $failed ? ' ' . sprintf( /* translators: %s: provider names that failed. */ __( 'Tried first and failed: %s.', 'autopotamus' ), implode( ', ', $failed ) ) : '' ),
 			'log'     => array(
 				'provider'   => $id,
 				'tokens_in'  => $reply['tokens_in'],

@@ -109,7 +109,7 @@ final class BulkPage {
 			echo '<p class="ap-muted">' . esc_html__( 'Every active keyword already has a draft, a waiting request or a place in the queue.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'keywords' ) ) . '">' . esc_html__( 'Add keywords in Keyword Research', 'autopotamus' ) . '</a></p></form>';
 		} else {
 			echo '<p class="ap-muted">' . esc_html__( 'Switch on the keywords to write about. Only keywords without a draft are listed.', 'autopotamus' ) . '</p>';
-			foreach ( array_slice( $free, 0, Bulk::MAX_ITEMS ) as $row ) {
+			foreach ( array_slice( $free, 0, Bulk::max_items() ) as $row ) {
 				Ui::toggle( 'kw[' . (int) $row['id'] . ']', false, $row['keyword'] );
 			}
 			$templates = Templates::all();
@@ -121,7 +121,7 @@ final class BulkPage {
 				echo '</select></p>';
 			}
 			echo '<p><label for="ap-bulk-start">' . esc_html__( 'Start (site time)', 'autopotamus' ) . '</label><br /><input type="datetime-local" id="ap-bulk-start" name="start" value="' . esc_attr( wp_date( 'Y-m-d\TH:i', time() + HOUR_IN_SECONDS ) ) . '" required="required" /></p>';
-			echo '<p><label for="ap-bulk-perday">' . esc_html__( 'Requests per day', 'autopotamus' ) . '</label><br /><input type="number" id="ap-bulk-perday" name="per_day" class="small-text" min="1" max="' . esc_attr( (string) Bulk::MAX_DAILY ) . '" step="1" value="1" /></p>';
+			echo '<p><label for="ap-bulk-perday">' . esc_html__( 'Requests per day', 'autopotamus' ) . '</label><br /><input type="number" id="ap-bulk-perday" name="per_day" class="small-text" min="1" max="' . esc_attr( (string) Bulk::max_daily() ) . '" step="1" value="1" /></p>';
 			echo '<p class="ap-muted">' . esc_html__( 'Nothing is written when a time comes. Each due keyword becomes a request in the Approval Queue, and you approve it there. Approving sends the outline and article prompts to your provider. The check runs once an hour and waits while "Pause all AI" is on or the monthly budget is not set or used up.', 'autopotamus' ) . '</p>';
 			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Add to queue', 'autopotamus' ) . '</button></p></form>';
 		}

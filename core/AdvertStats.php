@@ -128,6 +128,21 @@ final class AdvertStats {
 	}
 
 	/**
+	 * Views today (UTC) per advert, for add-on daily caps.
+	 *
+	 * @return array<int,int> Advert id => views.
+	 */
+	public static function views_today(): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT offer_id, SUM(views) AS views FROM %i WHERE day = %s GROUP BY offer_id LIMIT 500', Db::table( 'advert_stats' ), gmdate( 'Y-m-d' ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, kept by the add-on for ten minutes.
+		$out  = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[ (int) $row['offer_id'] ] = (int) $row['views'];
+		}
+		return $out;
+	}
+
+	/**
 	 * Totals per advert over all slots for the last days.
 	 *
 	 * @param int $days Days back.

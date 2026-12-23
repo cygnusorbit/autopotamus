@@ -62,5 +62,6 @@ final class Assets {
 		wp_add_inline_style( self::TOKENS_HANDLE, Skins\Skin::css() );
 		wp_enqueue_style( 'autopotamus-shell', AUTOPOTAMUS_URL . 'assets/css/admin-shell.css', array( self::TOKENS_HANDLE ), self::ver( 'assets/css/admin-shell.css' ) );
 		wp_enqueue_style( 'autopotamus-ui', AUTOPOTAMUS_URL . 'assets/css/admin-ui.css', array( self::TOKENS_HANDLE ), self::ver( 'assets/css/admin-ui.css' ) );
+		wp_enqueue_script( 'autopotamus-shell', AUTOPOTAMUS_URL . 'assets/js/admin-shell.js', array(), self::ver( 'assets/js/admin-shell.js' ), true );
 	}
 }

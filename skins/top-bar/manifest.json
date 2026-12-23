@@ -1,0 +1,8 @@
+{
+	"id": "top-bar",
+	"name": "Top bar",
+	"version": "1.0.0",
+	"api": 1,
+	"description": "The module menu as one bar across the top, in rose.",
+	"structure": "top"
+}

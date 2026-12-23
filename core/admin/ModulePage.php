@@ -36,7 +36,7 @@ final class ModulePage {
 		if ( 'content' === $group ) {
 			self::content();
 		} elseif ( 'settings' === $group ) {
-			DashboardPage::health();
+			self::settings_home();
 		} elseif ( 'autopilot' === $group ) {
 			self::autopilot();
 		} elseif ( 'seo' === $group ) {
@@ -51,6 +51,59 @@ final class ModulePage {
 			self::social();
 		} else {
 			self::links( $group );
+		}
+	}
+
+	/**
+	 * Settings home: setup and health, then a card for every Settings screen with a plain description.
+	 */
+	private static function settings_home(): void {
+		DashboardPage::health();
+		$notes   = array(
+			'wizard'          => __( 'Answer a few questions about your site, its topic, readers and writing voice, so the AI writes the way you do. You can change the answers any time.', 'autopotamus' ),
+			'set_modules'     => __( 'Switch whole parts of Autopotamus on or off. Off hides its screens and stops its background work. Nothing is deleted.', 'autopotamus' ),
+			'set_performance' => __( 'See what Autopotamus adds to your public pages and which scheduled jobs it runs, so you can keep the site fast. Read only.', 'autopotamus' ),
+			'set_languages'   => __( 'Shows the language the AI writes in, your site and admin language, and whether Autopotamus itself is translated.', 'autopotamus' ),
+			'appearance'      => __( 'Pick a skin (colours and page layout), dark mode and compact spacing, or make your own skin.', 'autopotamus' ),
+			'set_mcp'         => __( 'Choose what an outside AI assistant may ask this site to do, and see how to connect one. Everything is off until you switch it on.', 'autopotamus' ),
+			'set_api'         => __( 'Let your other tools read the site status and add leads with a key. Off until you switch it on.', 'autopotamus' ),
+			'status'          => __( 'Checks that the background jobs run, shows when each runs next, and lets you run them now.', 'autopotamus' ),
+			'set_debug'       => __( 'Errors and failed runs, kept while WordPress debugging is on. Filter them by level and module, or clear them.', 'autopotamus' ),
+			'set_io'          => __( 'Download your settings as a file, or load a file on another site. Keys, passwords and contacts are never included.', 'autopotamus' ),
+			'set_privacy'     => __( 'How long the Activity Log is kept, what Autopotamus stores, and links to the WordPress tools for exporting or erasing personal data.', 'autopotamus' ),
+			'settings'        => __( 'The main switches: pause all AI, and delete all Autopotamus data when the plugin is deleted.', 'autopotamus' ),
+		);
+		$intro   = array(
+			'Site'     => __( 'How Autopotamus looks and which parts run.', 'autopotamus' ),
+			'Connect'  => __( 'Let other tools and AI assistants work with this site.', 'autopotamus' ),
+			'Maintain' => __( 'Keep an eye on it and look after your data.', 'autopotamus' ),
+		);
+		$modules = Menu::modules();
+		$pages   = isset( $modules['settings']['pages'] ) ? $modules['settings']['pages'] : array();
+		foreach ( Menu::sections( 'settings' ) as $label => $ids ) {
+			$ids = array_values( array_filter( $ids, static function ( $id ) use ( $pages ): bool {
+				return isset( $pages[ $id ] ) && '' === $pages[ $id ]['parent'];
+			} ) );
+			if ( ! $ids ) {
+				continue;
+			}
+			$key = array_search( $label, array( 'Site' => __( 'Site', 'autopotamus' ), 'Connect' => __( 'Connect', 'autopotamus' ), 'Maintain' => __( 'Maintain', 'autopotamus' ) ), true );
+			echo '<h2 class="ap-subtitle">' . esc_html( (string) $label ) . '</h2>';
+			if ( false !== $key && isset( $intro[ $key ] ) ) {
+				echo '<p class="ap-muted">' . esc_html( $intro[ $key ] ) . '</p>';
+			}
+			echo '<div class="ap-modules ap-modules--hub">';
+			foreach ( $ids as $id ) {
+				$url = Menu::url( $id );
+				echo '<div class="ap-card" data-module="settings">';
+				Ui::card_head( (string) $pages[ $id ]['title'], '', 'info', $url );
+				$note = isset( $notes[ $id ] ) ? $notes[ $id ] : ( isset( $pages[ $id ]['note'] ) && is_string( $pages[ $id ]['note'] ) ? $pages[ $id ]['note'] : '' );
+				if ( '' !== $note ) {
+					echo '<p class="ap-muted">' . esc_html( $note ) . '</p>';
+				}
+				echo '<p class="ap-card__foot"><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Open', 'autopotamus' ) . '</a></p></div>';
+			}
+			echo '</div>';
 		}
 	}
 
@@ -166,12 +219,22 @@ final class ModulePage {
 			)
 		);
 		echo '<div class="ap-split"><div class="ap-split__main"><div class="ap-card">';
-		Ui::card_head( __( 'Earnings', 'autopotamus' ), __( 'Not enough data', 'autopotamus' ), 'info' );
-		echo '<p class="ap-muted">' . esc_html__( 'Earnings by source need link tracking and adverts on your pages. Those come with Advert Manager and the Monetization Engine, and nothing is guessed until then.', 'autopotamus' ) . '</p>';
+		$earned = \Autopotamus\Core\Earnings::totals( 30 );
+		Ui::card_head( __( 'Earnings, last 30 days', 'autopotamus' ), $earned ? '' : __( 'Not enough data', 'autopotamus' ), 'info', Menu::url( 'revenue_report' ) );
+		if ( $earned ) {
+			echo '<ul class="ap-list">';
+			foreach ( $earned as $currency => $total ) {
+				echo '<li><strong>' . esc_html( \Autopotamus\Core\Earnings::format( $total['amount'], $currency ) ) . '</strong></li>';
+			}
+			echo '</ul><p><a href="' . esc_url( Menu::url( 'revenue_report' ) ) . '">' . esc_html__( 'Open the Revenue Report', 'autopotamus' ) . '</a></p>';
+		} else {
+			echo '<p class="ap-muted">' . esc_html__( 'No earnings yet. Type them in, import a CSV file from your network, or let another tool add them. Nothing is guessed.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'rev_earnings' ) ) . '">' . esc_html__( 'Add an earning', 'autopotamus' ) . '</a></p>';
+		}
 		echo '</div></div><div class="ap-split__side"><div class="ap-card">';
 		$adverts_url = add_query_arg( 'view', 'groups', Menu::url( 'rev_adverts' ) );
 		$steps       = array(
 			array( __( 'Add an offer', 'autopotamus' ), $sum['active'] > 0, Menu::url( 'rev_offers' ) ),
+			array( __( 'Add an earning (optional)', 'autopotamus' ), \Autopotamus\Core\Earnings::count() > 0, Menu::url( 'rev_earnings' ) ),
 			array( __( 'Switch on a network', 'autopotamus' ), count( Networks::enabled() ) > 0, Menu::url( 'rev_networks' ) ),
 			array( __( 'Make a group of offers', 'autopotamus' ), count( Adverts::groups() ) > 0, $adverts_url ),
 			array( __( 'Make a slot and switch it on', 'autopotamus' ), count( array_filter( Adverts::slots(), static function ( array $slot ): bool { return ! empty( $slot['on'] ); } ) ) > 0, Menu::url( 'rev_adverts' ) ),

@@ -14,6 +14,7 @@ use Autopotamus\Core\ContentHealth;
 use Autopotamus\Core\Dashboard;
 use Autopotamus\Core\Images;
 use Autopotamus\Core\Keywords;
+use Autopotamus\Core\Layout\Screens;
 use Autopotamus\Core\Leads;
 use Autopotamus\Core\Mailer;
 use Autopotamus\Core\Offers;
@@ -40,23 +41,125 @@ final class DashboardPage {
 	 * Render the screen.
 	 */
 	public static function render(): void {
+		Screens::render(
+			'dashboard',
+			array(
+				'banner'  => array( self::class, 'block_banner' ),
+				'modules' => array( self::class, 'block_modules' ),
+				'head'    => array( self::class, 'block_head' ),
+				'kpis'    => array( self::class, 'block_kpis' ),
+				'split'   => array( self::class, 'block_split' ),
+				'chart'   => array( self::class, 'block_chart' ),
+				'needs'   => array( self::class, 'block_needs' ),
+				'month'   => array( self::class, 'block_month' ),
+			),
+			array(),
+			array( 'banner', 'modules', 'head', 'kpis', 'split', 'month' )
+		);
+	}
+
+	/**
+	 * The numbers every block of this screen reads, taken once per request.
+	 */
+	private static function state(): array {
+		static $state = null;
+		if ( null === $state ) {
+			$days  = Dashboard::range();
+			$state = array(
+				'days'   => $days,
+				'data'   => Dashboard::snapshot( $days ),
+				'health' => ContentHealth::summary( ContentHealth::rows() ),
+			);
+		}
+		return $state;
+	}
+
+	/**
+	 * Block: the setup banner.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_banner( array $props = array(), array $ctx = array() ): void {
 		if ( ! WizardPage::is_done() ) {
 			echo '<div class="ap-card ap-banner"><div class="ap-banner__text"><h2 class="ap-banner__title">' . esc_html__( 'Finish setup to start writing', 'autopotamus' ) . '</h2><p class="ap-muted">' . esc_html__( 'AI does not run until you choose a provider and set a monthly budget.', 'autopotamus' ) . '</p></div><a class="button button-primary" href="' . esc_url( Menu::url( 'wizard' ) ) . '">' . esc_html__( 'Open the Setup Wizard', 'autopotamus' ) . '</a></div>';
 		}
-		$days   = Dashboard::range();
-		$data   = Dashboard::snapshot( $days );
-		$health = ContentHealth::summary( ContentHealth::rows() );
-		self::head( $days );
-		self::kpis( $days, $data, $health );
+	}
+
+	/**
+	 * Block: one card for each module.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_modules( array $props = array(), array $ctx = array() ): void {
+		$s = self::state();
+		self::modules( $s['days'], $s['data'], $s['health'] );
+	}
+
+	/**
+	 * Block: period switch and status chips.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_head( array $props = array(), array $ctx = array() ): void {
+		self::head( self::state()['days'] );
+	}
+
+	/**
+	 * Block: the number tiles.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_kpis( array $props = array(), array $ctx = array() ): void {
+		$s = self::state();
+		self::kpis( $s['days'], $s['data'], $s['health'] );
+	}
+
+	/**
+	 * Block: the AI cost chart and Needs you side by side (the classic pair).
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_split( array $props = array(), array $ctx = array() ): void {
 		echo '<div class="ap-split"><div class="ap-split__main">';
-		self::chart( $data['days'] );
+		self::block_chart();
 		echo '</div><div class="ap-split__side">';
-		self::needs_you( $data, true );
+		self::block_needs();
 		echo '</div></div>';
-		self::month( $data );
-		self::modules( $days, $data, $health );
-		self::health( $health );
-		self::recent( $data['recent'] );
+	}
+
+	/**
+	 * Block: the AI cost chart alone.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_chart( array $props = array(), array $ctx = array() ): void {
+		self::chart( self::state()['data']['days'] );
+	}
+
+	/**
+	 * Block: Needs you alone.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_needs( array $props = array(), array $ctx = array() ): void {
+		self::needs_you( self::state()['data'], true );
+	}
+
+	/**
+	 * Block: this month.
+	 *
+	 * @param array $props Props from the layout (none).
+	 * @param array $ctx   Context.
+	 */
+	public static function block_month( array $props = array(), array $ctx = array() ): void {
+		self::month( self::state()['data'] );
 	}
 
 	/**
@@ -167,7 +270,17 @@ final class DashboardPage {
 				$sum   = Offers::summary();
 				$slots = count( array_filter( \Autopotamus\Core\Adverts::slots(), static function ( array $slot ): bool { return ! empty( $slot['on'] ); } ) );
 				/* translators: 1: active offers, 2: advert slots switched on. */
-				return sprintf( __( 'Active offers: %1$d. Advert slots on: %2$d.', 'autopotamus' ), (int) $sum['active'], $slots );
+				$text   = sprintf( __( 'Active offers: %1$d. Advert slots on: %2$d.', 'autopotamus' ), (int) $sum['active'], $slots );
+				$earned = \Autopotamus\Core\Earnings::totals( 30 );
+				if ( $earned ) {
+					$parts = array();
+					foreach ( array_slice( $earned, 0, 2, true ) as $currency => $total ) {
+						$parts[] = \Autopotamus\Core\Earnings::format( $total['amount'], $currency );
+					}
+					/* translators: %s: amounts earned in the last 30 days. */
+					$text .= ' ' . sprintf( __( 'Earned in 30 days: %s.', 'autopotamus' ), implode( ', ', $parts ) );
+				}
+				return $text;
 			case 'seo':
 				/* translators: 1: keywords tracked, 2: posts flagged, 3: posts checked. */
 				return sprintf( __( 'Keywords: %1$d. Posts flagged: %2$d of %3$d.', 'autopotamus' ), Keywords::total( 'active' ), (int) $health['flagged'], (int) $health['total'] );
@@ -332,19 +445,20 @@ final class DashboardPage {
 		}
 		$health      = $health ?? ContentHealth::summary( ContentHealth::rows() );
 		$rows        = array(
-			array( __( 'AI provider', 'autopotamus' ), $provider ? $provider->name() . ( $key_ok ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None chosen', 'autopotamus' ), (bool) ( $provider && $key_ok ), 'connections' ),
-			array( __( 'Monthly budget (USD)', 'autopotamus' ), $cap > 0 ? Budget::format( $cap ) : __( 'Not set, so AI does not run', 'autopotamus' ), $cap > 0, 'connections' ),
-			array( __( 'Pause all AI', 'autopotamus' ), Settings::get( 'pause_ai' ) ? __( 'On, AI is paused', 'autopotamus' ) : __( 'Off', 'autopotamus' ), ! Settings::get( 'pause_ai' ), 'settings' ),
-			array( __( 'Image source', 'autopotamus' ), isset( $sources[ $source_id ] ) ? (string) ( $sources[ $source_id ]['name'] ?? $source_id ) . ( Images::ready() ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None', 'autopotamus' ), null, 'connections' ),
-			array( __( 'SEO plugin fields', 'autopotamus' ), $seo ? implode( ', ', array_map( 'strval', $seo ) ) : __( 'No supported SEO plugin found', 'autopotamus' ), null, 'seo_adapters' ),
+			array( __( 'AI provider', 'autopotamus' ), $provider ? $provider->name() . ( $key_ok ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None chosen', 'autopotamus' ), (bool) ( $provider && $key_ok ), 'connections', __( 'The AI service that writes for you. It needs a saved key.', 'autopotamus' ) ),
+			array( __( 'Monthly budget (USD)', 'autopotamus' ), $cap > 0 ? Budget::format( $cap ) : __( 'Not set, so AI does not run', 'autopotamus' ), $cap > 0, 'connections', __( 'The most AI may cost each month. Until you set it, no AI request runs.', 'autopotamus' ) ),
+			array( __( 'Pause all AI', 'autopotamus' ), Settings::get( 'pause_ai' ) ? __( 'On, AI is paused', 'autopotamus' ) : __( 'Off', 'autopotamus' ), ! Settings::get( 'pause_ai' ), 'settings', __( 'A master switch. While it is on, nothing uses AI.', 'autopotamus' ) ),
+			array( __( 'Image source', 'autopotamus' ), isset( $sources[ $source_id ] ) ? (string) ( $sources[ $source_id ]['name'] ?? $source_id ) . ( Images::ready() ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None', 'autopotamus' ), null, 'connections', __( 'Where article pictures come from.', 'autopotamus' ) ),
+			array( __( 'SEO plugin fields', 'autopotamus' ), $seo ? implode( ', ', array_map( 'strval', $seo ) ) : __( 'No supported SEO plugin found', 'autopotamus' ), null, 'seo_adapters', __( 'The SEO plugin that Autopotamus writes titles and descriptions into.', 'autopotamus' ) ),
 			/* translators: 1: flagged posts, 2: posts checked. */
-			array( __( 'Content Health', 'autopotamus' ), sprintf( __( '%1$d of %2$d published posts flagged', 'autopotamus' ), $health['flagged'], $health['total'] ), 0 === $health['flagged'], 'content_health' ),
+			array( __( 'Content Health', 'autopotamus' ), sprintf( __( '%1$d of %2$d published posts flagged', 'autopotamus' ), $health['flagged'], $health['total'] ), 0 === $health['flagged'], 'content_health', __( 'Published posts that may need a refresh.', 'autopotamus' ) ),
 		);
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Setup and health', 'autopotamus' ) );
+		echo '<p class="ap-muted">' . esc_html__( 'A quick check that Autopotamus is ready to work. Each row says what it checks. Open takes you to the screen where you change it.', 'autopotamus' ) . '</p>';
 		echo '<table class="ap-table"><tbody>';
 		foreach ( $rows as $row ) {
-			echo '<tr><th scope="row">' . esc_html( $row[0] ) . '</th><td>' . esc_html( (string) $row[1] );
+			echo '<tr><th scope="row">' . esc_html( $row[0] ) . ( ! empty( $row[4] ) ? '<span class="ap-rowhelp">' . esc_html( (string) $row[4] ) . '</span>' : '' ) . '</th><td>' . esc_html( (string) $row[1] );
 			if ( null !== $row[2] ) {
 				echo ' <span class="ap-badge ' . ( $row[2] ? 'ap-badge--ok' : 'ap-badge--bad' ) . '">' . ( $row[2] ? esc_html__( 'OK', 'autopotamus' ) : esc_html__( 'Needs attention', 'autopotamus' ) ) . '</span>';
 			}

@@ -583,6 +583,23 @@ final class Social {
 	}
 
 	/**
+	 * Add an X account connected with one click (OAuth 2.0). The token pair is stored together, encrypted, and never shown again.
+	 *
+	 * @param string $name    Name for the owner.
+	 * @param string $user_id X user ID.
+	 * @param string $secret  JSON with the access token, refresh token and expiry.
+	 * @return string|\WP_Error Account id.
+	 */
+	public static function add_x_oauth( string $name, string $user_id, string $secret ) {
+		$name = Leads::cut( trim( sanitize_text_field( $name ) ), 80 );
+		if ( '' === $name || ! preg_match( '/^\d{1,25}$/', $user_id ) ) {
+			return new \WP_Error( 'name', __( 'X did not say which account this is.', 'autopotamus' ) );
+		}
+		$id = 'x' . substr( md5( 'o2:' . $user_id ), 0, 8 );
+		return self::store_account( $id, array( 'id' => $id, 'network' => 'x', 'name' => $name, 'page_id' => $user_id ), $secret );
+	}
+
+	/**
 	 * Send one post to its network.
 	 *
 	 * @param array $post Post row.
@@ -719,14 +736,25 @@ final class Social {
 	 * @return array|\WP_Error Decoded JSON that holds "data".
 	 */
 	private static function x_request( string $method, string $url, string $id, ?array $json = null ) {
-		$c = self::x_creds( $id );
-		if ( null === $c ) {
-			return new \WP_Error( 'token', __( 'The saved keys cannot be read. Remove the account and add it again.', 'autopotamus' ) );
+		$raw = Secrets::get( self::secret_id( $id ) );
+		$j   = null === $raw ? null : json_decode( $raw, true );
+		if ( is_array( $j ) && 2 === (int) ( $j['v'] ?? 0 ) ) {
+			$bearer = SocialConnect::x_access_token( $id );
+			if ( is_wp_error( $bearer ) ) {
+				return $bearer;
+			}
+			$auth = 'Bearer ' . $bearer;
+		} else {
+			$c = self::x_creds( $id );
+			if ( null === $c ) {
+				return new \WP_Error( 'token', __( 'The saved keys cannot be read. Remove the account and add it again.', 'autopotamus' ) );
+			}
+			$auth = self::oauth_header( $method, $url, $c );
 		}
 		$args = array(
 			'method'  => $method,
 			'timeout' => 20,
-			'headers' => array( 'Authorization' => self::oauth_header( $method, $url, $c ) ),
+			'headers' => array( 'Authorization' => $auth ),
 		);
 		if ( null !== $json ) {
 			$args['headers']['Content-Type'] = 'application/json';

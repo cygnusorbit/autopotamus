@@ -1,0 +1,47 @@
+{
+	"id": "page",
+	"type": "page",
+	"children": [
+		{
+			"id": "hdr",
+			"type": "region",
+			"region": "header",
+			"children": [
+				{
+					"id": "hdr-bar",
+					"type": "component",
+					"component": "shell.bar"
+				}
+			]
+		},
+		{
+			"id": "side",
+			"type": "region",
+			"region": "sidebar",
+			"children": [
+				{
+					"id": "side-nav",
+					"type": "component",
+					"component": "shell.nav"
+				}
+			]
+		},
+		{
+			"id": "main",
+			"type": "region",
+			"region": "main",
+			"children": [
+				{
+					"id": "main-title",
+					"type": "component",
+					"component": "shell.title"
+				},
+				{
+					"id": "main-screen",
+					"type": "component",
+					"component": "shell.screen"
+				}
+			]
+		}
+	]
+}

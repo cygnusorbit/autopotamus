@@ -10,6 +10,7 @@ namespace Autopotamus\Core\Admin;
 use Autopotamus\Core\Caps;
 use Autopotamus\Core\Secrets;
 use Autopotamus\Core\Social;
+use Autopotamus\Core\SocialConnect;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,6 +23,7 @@ final class SocialAccountsPage {
 	 */
 	public static function init(): void {
 		add_action( 'admin_post_' . self::ACTION, array( self::class, 'handle' ) );
+		add_action( 'admin_post_' . SocialConnect::CALLBACK, array( self::class, 'callback' ) );
 	}
 
 	/**
@@ -57,12 +59,158 @@ final class SocialAccountsPage {
 				/* translators: 1: network, 2: account name. */
 				Notices::flash( 'success', sprintf( __( 'Connected. %1$s knows this account as: %2$s', 'autopotamus' ), $net, $res ) );
 			}
+		} elseif ( 'save_app' === $op || 'forget_app' === $op || 'connect' === $op ) {
+			$net = SocialConnect::net( $text( 'net' ) );
+			if ( 'forget_app' === $op ) {
+				SocialConnect::forget_app( $net );
+				Notices::flash( 'success', __( 'The app details were removed.', 'autopotamus' ) );
+			} elseif ( 'save_app' === $op ) {
+				$res = SocialConnect::save_app( $net, $text( 'app_id' ), $text( 'app_secret' ) );
+				Notices::flash( is_wp_error( $res ) ? 'error' : 'success', is_wp_error( $res ) ? $res->get_error_message() : __( 'The app details were saved. Now click Connect.', 'autopotamus' ) );
+			} else {
+				$url = SocialConnect::begin( $net );
+				if ( ! is_wp_error( $url ) ) {
+					wp_redirect( $url ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the owner's own click sends him to Meta's sign-in page.
+					exit;
+				}
+				Notices::flash( 'error', $url->get_error_message() );
+			}
+		} elseif ( 'pick' === $op || 'discard' === $op ) {
+			if ( 'discard' === $op ) {
+				SocialConnect::discard();
+				Notices::flash( 'success', __( 'The list was discarded. Nothing was connected.', 'autopotamus' ) );
+			} else {
+				$chosen = array();
+				$raw    = isset( $_POST['pages'] ) && is_array( $_POST['pages'] ) ? wp_unslash( $_POST['pages'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked above; keys and values are checked one by one below.
+				foreach ( $raw as $page_id => $on ) {
+					if ( '1' === (string) $on && preg_match( '/^\d{5,25}$/', (string) $page_id ) ) {
+						$chosen[] = (string) $page_id;
+					}
+				}
+				$res = SocialConnect::save_pages( $chosen );
+				if ( is_wp_error( $res ) ) {
+					Notices::flash( 'error', $res->get_error_message() );
+				} elseif ( $res['errors'] ) {
+					Notices::flash( 'error', implode( ' ', $res['errors'] ) );
+				} else {
+					/* translators: %s: number of Pages. */
+					Notices::flash( 'success', sprintf( _n( '%s Page was connected. Click Test connection to check it.', '%s Pages were connected. Click Test connection to check them.', $res['added'], 'autopotamus' ), number_format_i18n( $res['added'] ) ) );
+				}
+			}
 		} elseif ( 'remove' === $op ) {
 			$res = Social::remove_account( $id );
 			Notices::flash( is_wp_error( $res ) ? 'error' : 'success', is_wp_error( $res ) ? $res->get_error_message() : __( 'The account and its saved token were removed.', 'autopotamus' ) );
 		}
 		wp_safe_redirect( Menu::url( 'social_accounts' ) );
 		exit;
+	}
+
+	/**
+	 * Meta sends the owner back here after the sign-in. The one-time check value, not a nonce, proves the return is ours.
+	 */
+	public static function callback(): void {
+		if ( ! Caps::can( 'admin' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'autopotamus' ), '', array( 'response' => 403 ) );
+		}
+		$q = array();
+		foreach ( array( 'state', 'code', 'error', 'error_description' ) as $key ) {
+			$q[ $key ] = isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( (string) $_GET[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Meta's return carries no nonce; SocialConnect::finish() checks the one-time state value.
+		}
+		$res = SocialConnect::finish( $q );
+		if ( is_wp_error( $res ) ) {
+			Notices::flash( 'error', $res->get_error_message() );
+		} elseif ( 'instagram' === $res['kind'] || 'x' === $res['kind'] ) {
+			/* translators: 1: network, 2: account name. */
+			Notices::flash( 'success', sprintf( __( '%1$s account %2$s is connected. Click Test connection to check it.', 'autopotamus' ), 'x' === $res['kind'] ? 'X' : 'Instagram', $res['name'] ) );
+		} else {
+			/* translators: %s: number of Pages. */
+			Notices::flash( 'success', sprintf( _n( 'Facebook found %s Page. Tick it below to connect it.', 'Facebook found %s Pages. Tick the ones to connect below.', $res['count'], 'autopotamus' ), number_format_i18n( $res['count'] ) ) );
+		}
+		wp_safe_redirect( Menu::url( 'social_accounts' ) );
+		exit;
+	}
+
+	/**
+	 * Short note under the token badge: when a one-click Instagram token ends, or why its renewal failed.
+	 *
+	 * @param array $acc Account row.
+	 */
+	private static function expiry_note( array $acc ): string {
+		if ( empty( $acc['expires'] ) ) {
+			return '';
+		}
+		/* translators: %s: date. */
+		$out = '<br /><span class="ap-muted">' . esc_html( sprintf( __( 'Renews itself before %s', 'autopotamus' ), wp_date( get_option( 'date_format' ), (int) $acc['expires'] ) ) ) . '</span>';
+		if ( ! empty( $acc['note'] ) ) {
+			/* translators: %s: reason from Instagram. */
+			$out .= '<br /><span class="ap-muted">' . esc_html( sprintf( __( 'Last renewal failed: %s', 'autopotamus' ), (string) $acc['note'] ) ) . '</span>';
+		}
+		return $out;
+	}
+
+	/**
+	 * The connect card for one network: app details, then the Connect button.
+	 *
+	 * @param string $net fb or ig.
+	 */
+	private static function app_block( string $net ): void {
+		$label = SocialConnect::label( $net );
+		$apps  = SocialConnect::apps();
+		$ready = SocialConnect::ready( $net );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-field">';
+		echo '<h3 class="ap-subtitle">' . esc_html( $label ) . '</h3>';
+		if ( 'x' === $net ) {
+			echo '<p class="ap-muted">' . esc_html__( 'In the X developer console, open your app, set up User authentication with OAuth 2.0, choose Web App (confidential client) with permission Read and write, add the return address above as the callback URL, then copy the OAuth 2.0 Client ID and Client Secret from Keys and tokens. X bills your own developer account for each post (about $0.015, or $0.20 with a link; it can change).', 'autopotamus' ) . '</p>';
+		} elseif ( 'ig' === $net ) {
+			echo '<p class="ap-muted">' . esc_html__( 'In your Meta app, add Instagram with Instagram Login. Use the Instagram app ID and Instagram app secret shown there (they differ from the Meta app ID), add your account as an Instagram tester or owner, and add the return address above under Business login settings.', 'autopotamus' ) . '</p>';
+		} else {
+			echo '<p class="ap-muted">' . esc_html__( 'In your Meta Business app, add Facebook Login, paste the return address above under Valid OAuth redirect URIs, and copy the app ID and app secret from App settings, Basic.', 'autopotamus' ) . '</p>';
+		}
+		if ( $ready ) {
+			/* translators: %s: app ID. */
+			echo '<p><span class="ap-badge ap-badge--ok">' . esc_html__( 'App details saved', 'autopotamus' ) . '</span> <span class="ap-muted">' . esc_html( sprintf( __( 'App ID %s, secret hidden', 'autopotamus' ), $apps[ $net ] ) ) . '</span></p>';
+		}
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="net" value="' . esc_attr( $net ) . '" />';
+		wp_nonce_field( self::ACTION );
+		$names = array( 'fb' => array( __( 'App ID', 'autopotamus' ), __( 'App secret', 'autopotamus' ) ), 'ig' => array( __( 'Instagram app ID', 'autopotamus' ), __( 'Instagram app secret', 'autopotamus' ) ), 'x' => array( __( 'OAuth 2.0 Client ID', 'autopotamus' ), __( 'OAuth 2.0 Client Secret', 'autopotamus' ) ) );
+		self::field( 'ap-app-' . $net . '-id', $names[ $net ][0], 'app_id', 'x' === $net ? 'text' : 'numeric', 'x' === $net ? 100 : 25 );
+		self::field( 'ap-app-' . $net . '-secret', $names[ $net ][1], 'app_secret', 'password', 'x' === $net ? 100 : 64 );
+		echo '<p><button type="submit" class="button" name="op" value="save_app">' . esc_html__( 'Save app details', 'autopotamus' ) . '</button>';
+		if ( $ready ) {
+			/* translators: %s: network name. */
+			echo ' <button type="submit" class="button button-primary" name="op" value="connect">' . esc_html( sprintf( __( 'Connect with %s', 'autopotamus' ), $label ) ) . '</button> <button type="submit" class="button" name="op" value="forget_app">' . esc_html__( 'Remove app details', 'autopotamus' ) . '</button>';
+		}
+		echo '</p></form>';
+	}
+
+	/**
+	 * The Pages that wait for a choice, then the one-click connect card.
+	 */
+	private static function connect_card(): void {
+		$pending = SocialConnect::pending();
+		if ( $pending ) {
+			$room = max( 0, Social::MAX_ACCOUNTS - count( Social::accounts() ) );
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+			Ui::card_head( __( 'Choose the Pages to connect', 'autopotamus' ), number_format_i18n( count( $pending ) ), 'info' );
+			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
+			wp_nonce_field( self::ACTION );
+			/* translators: %s: number of accounts that can still be added. */
+			echo '<p class="ap-muted">' . esc_html( sprintf( __( 'You can connect up to 5 accounts; %s more can be added. The list waits for 15 minutes.', 'autopotamus' ), number_format_i18n( $room ) ) ) . '</p>';
+			foreach ( $pending as $i => $page ) {
+				/* translators: %s: Facebook Page ID. */
+				Ui::toggle( 'pages[' . $page['id'] . ']', $i < $room, $page['name'], sprintf( __( 'Page ID %s', 'autopotamus' ), $page['id'] ) );
+			}
+			echo '<p><button type="submit" class="button button-primary" name="op" value="pick">' . esc_html__( 'Connect the ticked Pages', 'autopotamus' ) . '</button> <button type="submit" class="button" name="op" value="discard">' . esc_html__( 'Discard the list', 'autopotamus' ) . '</button></p></form>';
+		}
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Connect with one click', 'autopotamus' ), 'Facebook, Instagram, X', 'info' );
+		echo '<p class="ap-muted">' . esc_html__( 'You use your own developer app, so no account of ours is involved. Save your app details once, then click Connect: the network asks you to sign in and allow posting, and brings you back here. Nothing is sent before you click Connect.', 'autopotamus' ) . '</p>';
+		echo '<p><label for="ap-oauth-return">' . esc_html__( 'Return address to add in your developer app', 'autopotamus' ) . '</label><br /><input type="text" readonly="readonly" class="large-text code" id="ap-oauth-return" value="' . esc_attr( SocialConnect::redirect_uri() ) . '" onfocus="this.select();" /></p>';
+		echo '<p class="ap-muted">' . esc_html__( 'Meta and X usually accept only secure (https) return addresses; a local test site may need the network\'s development mode.', 'autopotamus' ) . '</p>';
+		self::app_block( 'fb' );
+		self::app_block( 'ig' );
+		self::app_block( 'x' );
+		echo '</div>';
 	}
 
 	/**
@@ -106,7 +254,7 @@ final class SocialAccountsPage {
 			echo '<table class="ap-table"><thead><tr><th>' . esc_html__( 'Name', 'autopotamus' ) . '</th><th>' . esc_html__( 'Network', 'autopotamus' ) . '</th><th>' . esc_html__( 'ID', 'autopotamus' ) . '</th><th>' . esc_html__( 'Token', 'autopotamus' ) . '</th><th></th></tr></thead><tbody>';
 			foreach ( $accounts as $acc ) {
 				$state = Secrets::status( Social::secret_id( $acc['id'] ) );
-				echo '<tr><td>' . esc_html( $acc['name'] ) . '</td><td>' . esc_html( Social::network_label( (string) $acc['network'] ) ) . '</td><td class="ap-nowrap">' . esc_html( '' !== (string) $acc['page_id'] ? $acc['page_id'] : '-' ) . '</td><td><span class="ap-badge ap-badge--' . ( 'ok' === $state ? 'ok' : 'bad' ) . '">' . esc_html( 'ok' === $state ? __( 'Saved, hidden', 'autopotamus' ) : __( 'Unreadable', 'autopotamus' ) ) . '</span></td><td>';
+				echo '<tr><td>' . esc_html( $acc['name'] ) . '</td><td>' . esc_html( Social::network_label( (string) $acc['network'] ) ) . '</td><td class="ap-nowrap">' . esc_html( '' !== (string) $acc['page_id'] ? $acc['page_id'] : '-' ) . '</td><td><span class="ap-badge ap-badge--' . ( 'ok' === $state ? 'ok' : 'bad' ) . '">' . esc_html( 'ok' === $state ? __( 'Saved, hidden', 'autopotamus' ) : __( 'Unreadable', 'autopotamus' ) ) . '</span>' . self::expiry_note( $acc ) . '</td><td>';
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-inline"><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="id" value="' . esc_attr( $acc['id'] ) . '" />';
 				wp_nonce_field( self::ACTION );
 				echo '<button type="submit" class="button" name="op" value="test">' . esc_html__( 'Test connection', 'autopotamus' ) . '</button> <button type="submit" class="button" name="op" value="remove" onclick="' . esc_attr( 'return confirm(' . wp_json_encode( __( 'Remove this account and its saved token?', 'autopotamus' ) ) . ');' ) . '">' . esc_html__( 'Remove', 'autopotamus' ) . '</button></form></td></tr>';
@@ -114,6 +262,9 @@ final class SocialAccountsPage {
 			echo '</tbody></table>';
 		}
 		echo '</div>';
+
+		self::connect_card();
+		echo '<details class="ap-details"><summary>' . esc_html__( 'Advanced: paste a token yourself', 'autopotamus' ) . '</summary>';
 
 		self::form_open( __( 'Add a Facebook Page', 'autopotamus' ), 'Facebook' );
 		echo '<ol class="ap-muted"><li>' . esc_html__( 'Create a Business app at developers.facebook.com.', 'autopotamus' ) . '</li><li>' . esc_html__( 'In the Graph API Explorer, make a Page access token with the permissions pages_show_list, pages_manage_posts and pages_read_engagement. The person who makes it must be able to create content on the Page.', 'autopotamus' ) . '</li><li>' . esc_html__( 'Paste the Page name, Page ID and token below.', 'autopotamus' ) . '</li></ol>';
@@ -138,6 +289,7 @@ final class SocialAccountsPage {
 		self::field( 'ap-x-tsecret', __( 'Access token secret', 'autopotamus' ), 'access_secret', 'password', 200 );
 		echo '<p class="ap-muted">' . esc_html__( 'X bills your own developer account for each call under its own pricing (the X pricing page lists about $0.015 for a post and $0.20 for a post with a link; it can change). Test connection is also a call to X.', 'autopotamus' ) . '</p>';
 		echo '<p><button type="submit" class="button button-primary" name="op" value="add_x">' . esc_html__( 'Add X account', 'autopotamus' ) . '</button></p></form>';
-		echo '<p class="ap-muted">' . esc_html__( 'Tokens and keys are sent to the network only when you click Test connection and when a post you approved is due.', 'autopotamus' ) . '</p>';
+		echo '</details>';
+		echo '<p class="ap-muted">' . esc_html__( 'Tokens and keys are sent to the network only when you click Connect or Test connection, when a post you approved is due, and (Instagram, connected with one click) once a day to renew the token before it ends.', 'autopotamus' ) . '</p>';
 	}
 }

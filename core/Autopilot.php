@@ -83,7 +83,10 @@ final class Autopilot {
 	 * @param string $source Request source.
 	 */
 	public static function runs_directly( string $id, string $source ): bool {
-		return self::direct_rule( $id, $source, self::$running, (bool) Settings::get( 'autopilot_balanced' ) );
+		if ( self::direct_rule( $id, $source, self::$running, (bool) Settings::get( 'autopilot_balanced' ) ) ) {
+			return true;
+		}
+		return self::$running && 'cron' === $source && 'approve_draft' === $id && true === apply_filters( 'autopotamus_autopilot_direct', false, $id, $source );
 	}
 
 	/**
@@ -186,6 +189,10 @@ final class Autopilot {
 		if ( Settings::get( 'pause_ai' ) ) {
 			return self::result( 'skipped', __( 'Skipped: "Pause all AI" is on.', 'autopotamus' ) );
 		}
+		$hold = apply_filters( 'autopotamus_autopilot_hold', '', $now, $manual );
+		if ( is_string( $hold ) && '' !== $hold ) {
+			return self::result( 'skipped', $hold );
+		}
 		$cap = Budget::cap_micro();
 		if ( $cap < 1 || Budget::spent_micro() >= $cap ) {
 			return self::result( 'skipped', __( 'Skipped: no monthly budget is set, or it is used up.', 'autopotamus' ) );
@@ -213,6 +220,9 @@ final class Autopilot {
 		self::$running = true;
 		try {
 			$reply = Abilities::run( 'generate_article', array( 'keyword_id' => (int) $keyword['id'] ), 'cron' );
+			if ( ! is_wp_error( $reply ) && Settings::get( 'autopilot_balanced' ) && ! empty( $reply['post_id'] ) ) {
+				do_action( 'autopotamus_autopilot_drafted', (int) $reply['post_id'], $keyword );
+			}
 		} finally {
 			self::$running = false;
 			wp_set_current_user( $previous );

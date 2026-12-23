@@ -95,7 +95,7 @@
 .ap-card {
 	box-sizing: border-box;
 	max-width: none;
-	margin: 0 0 calc(var(--wee-space) * 4);
+	margin: 0 0 var(--wee-gap);
 	padding: var(--wee-card-py) var(--wee-card-px);
 	border: 1px solid var(--wee-color-border);
 	border-radius: var(--wee-radius-lg);
@@ -103,6 +103,15 @@
 	color: var(--wee-color-card-foreground);
 	box-shadow: var(--wee-shadow-sm);
 	overflow-x: auto;
+}
+
+/* Compact spacing (P132): paragraphs in a card use the field-gap token; the last one adds nothing at the card edge. Later, more specific rules (for example .ap-fieldrow > p) still win. */
+.ap-card p {
+	margin: var(--wee-field-gap) 0;
+}
+
+.ap-card > p:last-child {
+	margin-bottom: 0;
 }
 
 /* Small forms that sit next to each other, such as Approve and Reject (P034). */
@@ -228,7 +237,7 @@
 .ap-chart {
 	display: block;
 	width: 100%;
-	max-width: calc(var(--wee-space) * 160);
+	max-width: none;
 	height: auto;
 }
 
@@ -313,13 +322,14 @@
 /* Appearance screen (P040). Tokens only. */
 .ap-skins {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	grid-auto-rows: 1fr;
+	grid-template-columns: repeat(auto-fit, minmax(calc(var(--wee-space) * 44), 1fr));
 	gap: calc(var(--wee-space) * 3);
 	margin: 0 0 calc(var(--wee-space) * 5);
 }
 
 .ap-skin {
-	display: block;
+	display: flex;
 	position: relative;
 	cursor: pointer;
 }
@@ -334,7 +344,9 @@
 
 .ap-skin__body {
 	display: flex;
+	flex: 1 1 auto;
 	flex-direction: column;
+	min-width: 0;
 	gap: var(--wee-space);
 	padding: calc(var(--wee-space) * 3);
 	border: 2px solid var(--wee-color-border);
@@ -600,6 +612,354 @@
 	min-width: 0;
 }
 
+/* Module column, measure for measure like the MxChat sidebar (P112, plan D): fixed, full height, 220px wide. Tokens and the module accent only. */
+.ap-shell[data-module] .ap-page {
+	max-width: none;
+	padding: 0;
+}
+
+.ap-shell[data-module] .ap-layout {
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 0;
+	min-height: 70vh;
+}
+
+.ap-shell[data-module] .ap-layout__body {
+	box-sizing: border-box;
+	max-width: none;
+	margin-left: calc(var(--wee-space) * 55);
+	padding: calc(var(--wee-space) * 6);
+}
+
+body.ap-has-sidebar #wpfooter {
+	padding-left: calc(var(--wee-space, 4px) * 60);
+}
+
+.ap-shell[data-module] .ap-tabs {
+	--wee-sidebar-accent: var(--wee-module-accent);
+	position: fixed;
+	top: 32px;
+	bottom: 0;
+	left: 160px;
+	z-index: 99;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: calc(var(--wee-space) * 55);
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: none;
+	border: 0;
+	border-radius: 0;
+	background: var(--wee-color-sidebar);
+	box-shadow: none;
+	color: var(--wee-color-sidebar-foreground);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+	.ap-shell[data-module] .ap-tabs {
+		--wee-sidebar-accent: color-mix(in srgb, var(--wee-module-accent) 65%, var(--wee-color-primary-foreground));
+	}
+}
+
+body.folded .ap-shell[data-module] .ap-tabs {
+	left: 36px;
+}
+
+@media (min-width: 783px) and (max-width: 960px) {
+	body.auto-fold .ap-shell[data-module] .ap-tabs {
+		left: 36px;
+	}
+}
+
+.ap-shell[data-module] .ap-tabs::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: var(--wee-color-sidebar-hover);
+	pointer-events: none;
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+	.ap-shell[data-module] .ap-tabs::before {
+		background: radial-gradient(circle, color-mix(in srgb, var(--wee-sidebar-accent) 8%, transparent) 0%, color-mix(in srgb, var(--wee-sidebar-accent) 4%, transparent) 100%);
+	}
+}
+
+.ap-tabs > * {
+	position: relative;
+}
+
+.ap-tabs__head {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	padding: calc(var(--wee-space) * 6);
+	border-bottom: var(--wee-space) solid transparent;
+}
+
+.ap-tabs__head .ap-bar__logo {
+	width: calc(var(--wee-space) * 12);
+	height: calc(var(--wee-space) * 12);
+}
+
+.ap-tabs__brand {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: calc(var(--wee-space) * 0.5);
+	min-width: 0;
+}
+
+.ap-tabs__name {
+	color: var(--wee-color-primary-foreground);
+	font-size: var(--wee-fs-xl);
+	font-weight: var(--wee-fw-bold);
+	letter-spacing: calc(var(--wee-space) * -0.125);
+	line-height: calc(var(--wee-space) * 6);
+}
+
+.ap-tabs__version {
+	padding: calc(var(--wee-space) * 0.5) calc(var(--wee-space) * 2);
+	border-radius: calc(var(--wee-space) * 2.5);
+	background: var(--wee-color-sidebar-pill);
+	color: var(--wee-color-sidebar-muted);
+	font-size: var(--wee-fs-xs);
+	line-height: 1.4;
+}
+
+.ap-tabs__toggle {
+	display: none;
+	padding: var(--wee-space) calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-sidebar-border);
+	border-radius: var(--wee-radius-md);
+	background: transparent;
+	color: var(--wee-color-sidebar-foreground);
+	font-size: var(--wee-fs-sm);
+	cursor: pointer;
+}
+
+.ap-tabs__body {
+	flex: 1 1 auto;
+	padding: calc(var(--wee-space) * 4) 0;
+}
+
+.ap-tabs .ap-tabs__label {
+	margin: 0;
+	padding: calc(var(--wee-space) * 4) calc(var(--wee-space) * 6) calc(var(--wee-space) * 2);
+	color: var(--wee-color-sidebar-muted);
+	font-size: var(--wee-fs-xs);
+	font-weight: var(--wee-fw-semibold);
+	letter-spacing: calc(var(--wee-space) * 0.125);
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.ap-tabs .ap-tabs__list,
+.ap-tabs .ap-tabs__sub {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ap-tabs .ap-tabs__row {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.ap-shell[data-module] .ap-tabs a.ap-tabs__link {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	box-sizing: border-box;
+	gap: calc(var(--wee-space) * 2);
+	min-height: calc(var(--wee-space) * 10);
+	margin: 0;
+	padding: calc(var(--wee-space) * 2.5) calc(var(--wee-space) * 6);
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--wee-color-sidebar-muted);
+	font-size: var(--wee-fs-base);
+	font-weight: var(--wee-fw-medium);
+	line-height: normal;
+	text-decoration: none;
+}
+
+.ap-shell[data-module] .ap-tabs a.ap-tabs__link:hover {
+	background: var(--wee-color-sidebar-hover);
+	color: var(--wee-color-primary-foreground);
+}
+
+.ap-shell[data-module] .ap-tabs a.ap-tabs__link:focus-visible,
+.ap-tabs .ap-tabs__chev:focus-visible,
+.ap-tabs .ap-tabs__toggle:focus-visible {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: -2px;
+}
+
+.ap-shell[data-module] .ap-tabs a.ap-tabs__link.is-current,
+.ap-shell[data-module] .ap-tabs a.ap-tabs__link.is-open {
+	background: var(--wee-color-sidebar-active);
+	box-shadow: inset calc(var(--wee-space) * -0.75) 0 0 var(--wee-sidebar-accent);
+	color: var(--wee-color-primary-foreground);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+	.ap-shell[data-module] .ap-tabs a.ap-tabs__link.is-current,
+	.ap-shell[data-module] .ap-tabs a.ap-tabs__link.is-open {
+		background: color-mix(in srgb, var(--wee-sidebar-accent) 15%, transparent);
+	}
+}
+
+.ap-tabs .dashicons {
+	flex: 0 0 auto;
+	width: calc(var(--wee-space) * 5);
+	height: calc(var(--wee-space) * 5);
+	font-size: calc(var(--wee-space) * 4.5);
+	line-height: calc(var(--wee-space) * 5);
+	opacity: 0.8;
+}
+
+.ap-tabs a.ap-tabs__link.is-current .dashicons,
+.ap-tabs a.ap-tabs__link.is-open .dashicons {
+	color: var(--wee-sidebar-accent);
+	opacity: 1;
+}
+
+.ap-tabs .ap-tabs__chev {
+	position: absolute;
+	top: 0;
+	right: calc(var(--wee-space) * 5);
+	width: calc(var(--wee-space) * 8);
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--wee-color-sidebar-muted);
+	cursor: pointer;
+}
+
+.ap-tabs .is-expanded > .ap-tabs__row .ap-tabs__chev {
+	color: var(--wee-color-primary-foreground);
+}
+
+.ap-tabs .ap-tabs__chev::before {
+	content: "";
+	display: block;
+	width: calc(var(--wee-space) * 1.5);
+	height: calc(var(--wee-space) * 1.5);
+	margin: 0 auto;
+	border-right: 2px solid currentcolor;
+	border-bottom: 2px solid currentcolor;
+	transform: rotate(-45deg);
+}
+
+.ap-tabs .ap-tabs__chev[aria-expanded="true"]::before {
+	transform: rotate(45deg);
+}
+
+.ap-tabs .ap-tabs__sub {
+	background: var(--wee-color-sidebar-sub);
+}
+
+.ap-tabs .ap-tabs__sub[hidden] {
+	display: none;
+}
+
+.ap-shell[data-module] .ap-tabs .ap-tabs__sub a.ap-tabs__link {
+	min-height: calc(var(--wee-space) * 8);
+	padding: calc(var(--wee-space) * 2) calc(var(--wee-space) * 6) calc(var(--wee-space) * 2) calc(var(--wee-space) * 13);
+	color: var(--wee-color-sidebar-muted);
+	font-size: var(--wee-fs-md);
+	font-weight: var(--wee-fw-normal);
+}
+
+.ap-shell[data-module] .ap-tabs .ap-tabs__sub a.ap-tabs__link::before {
+	content: "";
+	flex: 0 0 auto;
+	width: calc(var(--wee-space) * 1.5);
+	height: calc(var(--wee-space) * 1.5);
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+.ap-shell[data-module] .ap-tabs .ap-tabs__sub a.ap-tabs__link.is-current {
+	background: var(--wee-color-sidebar-active);
+	box-shadow: none;
+	color: var(--wee-sidebar-accent);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+	.ap-shell[data-module] .ap-tabs .ap-tabs__sub a.ap-tabs__link.is-current {
+		background: color-mix(in srgb, var(--wee-sidebar-accent) 10%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ap-shell[data-module] .ap-tabs a.ap-tabs__link {
+		transition: background var(--wee-motion), color var(--wee-motion);
+	}
+
+	.ap-tabs .ap-tabs__chev::before {
+		transition: transform var(--wee-motion) ease;
+	}
+}
+
+@media (max-width: 782px) {
+	.ap-shell[data-module] .ap-layout {
+		flex-wrap: wrap;
+	}
+
+	.ap-shell[data-module] .ap-tabs {
+		position: static;
+		flex: 1 1 100%;
+		width: auto;
+		overflow: visible;
+	}
+
+	.ap-tabs__head {
+		padding: calc(var(--wee-space) * 3) calc(var(--wee-space) * 4);
+	}
+
+	.ap-tabs__head .ap-bar__logo {
+		width: calc(var(--wee-space) * 10);
+		height: calc(var(--wee-space) * 10);
+	}
+
+	.ap-tabs__toggle {
+		display: block;
+	}
+
+	.ap-tabs__body {
+		display: none;
+		padding-bottom: calc(var(--wee-space) * 4);
+	}
+
+	.ap-tabs.is-open .ap-tabs__body {
+		display: block;
+	}
+
+	.ap-shell[data-module] .ap-layout__body {
+		flex: 1 1 100%;
+		margin-left: 0;
+		padding: calc(var(--wee-space) * 3);
+	}
+
+	body.ap-has-sidebar #wpfooter {
+		padding-left: calc(var(--wee-space, 4px) * 5);
+	}
+}
+
 /* Dashboard setup banner (P046, plan 4I D2-4): one heading, one line, one main button. Tokens only. */
 .ap-card.ap-banner {
 	display: flex;
@@ -759,7 +1119,64 @@
 
 /* Request previews can hold a whole post: box them and let them scroll (P052). Tokens only. */
 .ap-table .ap-change {
-	min-width: calc(var(--wee-space) * 60);
+	min-width: calc(var(--wee-space) * 40);
+	overflow-wrap: anywhere;
+}
+
+/* Approval Queue rows and article preview (P109, plan A): title with a small line under it, wrapped buttons, the article as it reads. Tokens only. */
+.ap-table .ap-draft__title {
+	display: block;
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-table .ap-draft__meta {
+	display: block;
+	font-size: var(--wee-fs-sm);
+	overflow-wrap: anywhere;
+}
+
+.ap-table .ap-actions,
+p.ap-actions {
+	min-width: calc(var(--wee-space) * 30);
+}
+
+.ap-change__sum {
+	display: block;
+	margin-bottom: calc(var(--wee-space) * 2);
+}
+
+.ap-article {
+	max-width: calc(var(--wee-space) * 190);
+	padding: calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	color: var(--wee-color-foreground);
+	overflow-wrap: anywhere;
+}
+
+.ap-article img {
+	max-width: 100%;
+	height: auto;
+}
+
+.ap-article h2 {
+	font-size: var(--wee-fs-xl);
+}
+
+.ap-article h3 {
+	font-size: var(--wee-fs-lg);
+}
+
+.ap-article p,
+.ap-article li {
+	font-size: var(--wee-fs-body);
+}
+
+.ap-article blockquote {
+	margin-left: 0;
+	padding-left: calc(var(--wee-space) * 3);
+	border-left: calc(var(--wee-space) * 1) solid var(--wee-color-border);
+	color: var(--wee-color-muted-foreground);
 }
 
 .ap-table .ap-change code {
@@ -872,4 +1289,971 @@
 
 .ap-modules .ap-card {
 	border-top: calc(var(--wee-space) * 1) solid var(--wee-module-accent);
+}
+
+/* Tables (P119, plan 4I D3-2): sortable headers, and on a phone a table with 3 or more columns becomes stacked cards. Tokens only. */
+.ap-table th.ap-sortable {
+	cursor: pointer;
+	user-select: none;
+}
+
+.ap-table th.ap-sortable::after {
+	content: "";
+	display: inline-block;
+	margin-left: var(--wee-space);
+	border: 4px solid transparent;
+	vertical-align: middle;
+	opacity: 0.35;
+	border-top-color: currentColor;
+}
+
+.ap-table th.ap-sortable[aria-sort="ascending"]::after {
+	border-top-color: transparent;
+	border-bottom-color: currentColor;
+	margin-top: calc(var(--wee-space) * -1);
+	opacity: 1;
+}
+
+.ap-table th.ap-sortable[aria-sort="descending"]::after {
+	opacity: 1;
+}
+
+.ap-table th.ap-sortable:focus-visible {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+	.ap-table.ap-table--cards,
+	.ap-table.ap-table--cards tbody,
+	.ap-table.ap-table--cards tr,
+	.ap-table.ap-table--cards td {
+		display: block;
+		width: 100%;
+	}
+
+	.ap-table.ap-table--cards thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.ap-table.ap-table--cards tbody tr {
+		margin: 0 0 calc(var(--wee-space) * 3);
+		border: 1px solid var(--wee-color-border);
+		border-radius: var(--wee-radius-md);
+		background: var(--wee-color-card);
+	}
+
+	.ap-table.ap-table--cards td {
+		display: flex;
+		justify-content: space-between;
+		gap: calc(var(--wee-space) * 3);
+		border-top: 1px solid var(--wee-color-border);
+		text-align: right;
+	}
+
+	.ap-table.ap-table--cards tr td:first-child {
+		border-top: 0;
+	}
+
+	.ap-table.ap-table--cards td::before {
+		content: attr(data-label);
+		flex: 0 0 40%;
+		color: var(--wee-color-muted-foreground);
+		font-weight: var(--wee-fw-medium);
+		text-align: left;
+	}
+}
+
+/* Filter forms in one row (P121): fields sit side by side, labels above, wrapping on narrow screens. Tokens only. */
+.ap-card.ap-fieldrow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: calc(var(--wee-space) * 2) calc(var(--wee-space) * 4);
+}
+
+.ap-fieldrow > .ap-card__head {
+	flex: 0 0 calc(100% + var(--wee-card-px) * 2);
+	margin-bottom: 0;
+}
+
+.ap-fieldrow > p {
+	margin: 0;
+}
+
+.ap-fieldrow > p input.regular-text {
+	max-width: 100%;
+}
+
+/* Short fields share a row (P122): in a card form that has drop-downs or number boxes, those fields sit side by side; every other block keeps its full row. Tokens only. */
+@supports selector(:has(a)) {
+	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		column-gap: calc(var(--wee-space) * 4);
+	}
+
+	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > * {
+		flex: 0 0 100%;
+		box-sizing: border-box;
+		min-width: 0;
+	}
+
+	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > :is(p:has(> select), p:has(> input[type=number]), p:has(> input.small-text)) {
+		flex: 0 1 auto;
+	}
+}
+
+/* Full width (P123): long text fields fill their card; short fields in a row keep their own width. */
+form.ap-card:not(.ap-fieldrow) input.regular-text,
+form.ap-card:not(.ap-fieldrow) input.large-text,
+form.ap-card:not(.ap-fieldrow) textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+/* Filter row stretches to 100% (P124): every field shares the row width; the search box gets double; the button keeps its size. */
+.ap-fieldrow > p {
+	flex: 1 1 calc(var(--wee-space) * 40);
+	min-width: 0;
+}
+
+.ap-fieldrow > p:has(> input[type=search], > input[type=text]) {
+	flex-grow: 2;
+}
+
+.ap-fieldrow > p:has(> button, > input[type=submit]) {
+	flex: 0 0 auto;
+}
+
+.ap-fieldrow > p > select,
+.ap-fieldrow > p > input[type=search],
+.ap-fieldrow > p > input[type=text] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+/* Secondary buttons stand out (P125): tinted fill, primary-colour border, accent text; hover fills with primary. */
+.ap-page .button:not(.button-primary) {
+	border-color: var(--wee-color-primary);
+	background: var(--wee-color-accent);
+	color: var(--wee-color-accent-foreground);
+}
+
+.ap-page .button:not(.button-primary):hover,
+.ap-page .button:not(.button-primary):focus {
+	border-color: var(--wee-color-primary);
+	background: var(--wee-color-primary);
+	color: var(--wee-color-primary-foreground);
+}
+
+/* AI Writer and other short-field forms, clean-up (P128): the card head divider runs the full card width; short fields share the row evenly. */
+@supports selector(:has(a)) {
+	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > .ap-card__head {
+		flex: 0 0 calc(100% + var(--wee-card-px) * 2);
+	}
+
+	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > :is(p:has(> select), p:has(> input[type=number])) {
+		flex: 1 1 calc(var(--wee-space) * 40);
+	}
+}
+
+/* Profile fields (P130): quick-pick words, help line and character count under a field. */
+.ap-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--wee-space) * 2);
+	margin-top: calc(var(--wee-space) * 2);
+}
+
+.ap-chip {
+	box-sizing: border-box;
+	min-height: calc(var(--wee-space) * 8);
+	padding: 0 calc(var(--wee-space) * 3);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-card);
+	color: var(--wee-color-foreground);
+	font: inherit;
+	font-size: var(--wee-fs-sm);
+	cursor: pointer;
+	transition: background var(--wee-motion) ease, border-color var(--wee-motion) ease;
+}
+
+.ap-chip:hover {
+	border-color: var(--wee-color-primary);
+	background: var(--wee-color-accent);
+	color: var(--wee-color-accent-foreground);
+}
+
+.ap-chip:focus-visible {
+	outline: 2px solid var(--wee-color-ring);
+	outline-offset: 2px;
+}
+
+.ap-chip[aria-pressed="true"] {
+	border-color: var(--wee-color-primary);
+	background: var(--wee-color-primary);
+	color: var(--wee-color-primary-foreground);
+}
+
+.ap-profile-field .ap-fieldhelp,
+.ap-profile-field .ap-count {
+	display: block;
+	margin-top: calc(var(--wee-space) * 2);
+	font-size: var(--wee-fs-sm);
+}
+
+.ap-profile-field .ap-count {
+	text-align: right;
+}
+
+.ap-profile-field .ap-count:empty {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ap-chip {
+		transition: none;
+	}
+}
+
+/* Layout engine (P133): regions, 12-column rows and the free canvas. The class names come from core/layout/Renderer.php. */
+.ap-lay { max-width: 100%; }
+.ap-lay-region { margin: 0 0 var(--wee-gap); }
+.ap-lay-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--wee-gap); margin: 0 0 var(--wee-gap); }
+.ap-lay-col { grid-column: span var(--ap-lay-span-d, 12); min-width: 0; }
+.ap-lay-comp { min-width: 0; }
+.ap-lay-free { position: relative; height: calc(var(--ap-lay-free-h, 0) * 1px); }
+.ap-lay-free__item { position: absolute; left: calc(var(--x, 0) * 1px); top: calc(var(--y, 0) * 1px); width: calc(var(--w, 100) * 1px); height: calc(var(--h, 100) * 1px); z-index: var(--z, 0); }
+@media (max-width: 1024px) {
+	.ap-lay-col { grid-column: span var(--ap-lay-span-t, var(--ap-lay-span-d, 12)); }
+	.ap-lay-free__item { left: calc(var(--x-t, var(--x, 0)) * 1px); top: calc(var(--y-t, var(--y, 0)) * 1px); width: calc(var(--w-t, var(--w, 100)) * 1px); height: calc(var(--h-t, var(--h, 100)) * 1px); z-index: var(--z-t, var(--z, 0)); }
+	.ap-lay-hide-tablet { display: none !important; }
+}
+@media (max-width: 640px) {
+	.ap-lay-col { grid-column: span var(--ap-lay-span-m, 12); }
+	.ap-lay-free__item { left: calc(var(--x-m, var(--x-t, var(--x, 0))) * 1px); top: calc(var(--y-m, var(--y-t, var(--y, 0))) * 1px); width: calc(var(--w-m, var(--w-t, var(--w, 100))) * 1px); height: calc(var(--h-m, var(--h-t, var(--h, 100))) * 1px); z-index: var(--z-m, var(--z-t, var(--z, 0))); }
+	.ap-lay-free--stack { display: flex; flex-direction: column; gap: var(--wee-gap); height: auto; }
+	.ap-lay-free--stack > .ap-lay-free__item { position: static; width: auto; height: auto; }
+	.ap-lay-hide-mobile { display: none !important; }
+}
+@media (min-width: 1025px) {
+	.ap-lay-hide-desktop { display: none !important; }
+}
+
+/* Frame from the layout engine (P134): the regions of the frame layout take the measures the old column and body had. Tokens only. */
+.ap-lay--frame > .ap-lay-page > .ap-lay-region {
+	margin: 0;
+}
+
+.ap-shell[data-module] .ap-lay--frame > .ap-lay-page {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 0;
+	min-height: 70vh;
+}
+
+.ap-shell[data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--main {
+	box-sizing: border-box;
+	flex: 1 1 calc(var(--wee-space) * 130);
+	min-width: 0;
+	max-width: none;
+	margin-left: calc(var(--wee-space) * 55);
+	padding: calc(var(--wee-space) * 6);
+}
+
+@media (max-width: 782px) {
+	.ap-shell[data-module] .ap-lay--frame > .ap-lay-page {
+		flex-wrap: wrap;
+	}
+
+	.ap-shell[data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--sidebar {
+		flex: 1 1 100%;
+	}
+
+	.ap-shell[data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--main {
+		flex: 1 1 100%;
+		margin-left: 0;
+		padding: calc(var(--wee-space) * 3);
+	}
+}
+
+/* Screens as slots (P135): the blocks of a screen stack in their layout; a screen's regions add no gap of their own, the cards keep theirs. */
+.ap-lay[data-ap-slot^="screen-"] .ap-lay-region {
+	margin: 0;
+}
+
+/* Skin editor (P140). Tokens only. */
+.ap-skinacts form.ap-inline {
+	display: inline;
+}
+
+.ap-tokgrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: var(--wee-field-gap) var(--wee-gap);
+	margin: 0 0 var(--wee-gap);
+}
+
+.ap-tokrow {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	min-width: 0;
+}
+
+.ap-tokrow__name {
+	flex: 0 0 8.5em;
+	font-size: var(--wee-fs-sm);
+	color: var(--wee-color-muted-foreground);
+}
+
+.ap-tokrow input[type="text"],
+.ap-tokrow select {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+}
+
+.ap-tokrow__pick {
+	flex: 0 0 auto;
+	width: var(--wee-control-h-sm);
+	height: var(--wee-control-h-sm);
+	padding: 0;
+	border: 1px solid var(--wee-color-input);
+	border-radius: var(--wee-radius-sm);
+	background: var(--wee-color-card);
+	cursor: pointer;
+}
+
+.ap-tokset {
+	margin: 0 0 var(--wee-gap);
+}
+
+.ap-skinprev-wrap {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: var(--wee-gap);
+	margin: 0 0 var(--wee-gap);
+}
+
+.ap-skinprev {
+	padding: var(--wee-card-pad);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-card);
+	color: var(--wee-color-card-foreground);
+	font-family: var(--wee-font);
+	font-size: var(--wee-fs-base);
+}
+
+.ap-skinprev p {
+	margin: 0 0 var(--wee-field-gap);
+}
+
+.ap-skinprev__title {
+	font-weight: var(--wee-fw-semibold);
+}
+
+.ap-skinprev__muted {
+	color: var(--wee-color-muted-foreground);
+}
+
+.ap-skinprev__btn {
+	display: inline-block;
+	padding: 0 var(--wee-control-px);
+	line-height: var(--wee-control-h);
+	border-radius: var(--wee-radius);
+	background: var(--wee-color-primary);
+	color: var(--wee-color-primary-foreground);
+}
+
+.ap-skinprev__link {
+	color: var(--wee-color-link);
+	text-decoration: underline;
+}
+
+/* Skin editor tidy (P145). Tokens only. */
+.ap-skinedit__cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) calc(var(--wee-space) * 72);
+	gap: var(--wee-gap);
+	align-items: start;
+}
+
+.ap-skinedit__aside {
+	position: sticky;
+	top: calc(var(--wee-space) * 12);
+}
+
+.ap-skinedit__aside .ap-skinprev-wrap {
+	grid-template-columns: 1fr;
+}
+
+.ap-skinedit__actions {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	margin: var(--wee-gap) calc(var(--wee-card-px) * -1) calc(var(--wee-card-py) * -1);
+	padding: calc(var(--wee-space) * 3) var(--wee-card-px);
+	border-top: 1px solid var(--wee-color-border);
+	background: var(--wee-color-card);
+}
+
+.ap-tokgroup {
+	margin: 0 0 var(--wee-field-gap);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-md);
+}
+
+.ap-tokgroup > summary {
+	display: flex;
+	align-items: baseline;
+	gap: calc(var(--wee-space) * 2);
+	padding: calc(var(--wee-space) * 2) calc(var(--wee-space) * 3);
+	font-weight: var(--wee-fw-semibold);
+	cursor: pointer;
+}
+
+.ap-tokgroup__count {
+	padding: 0 calc(var(--wee-space) * 1.5);
+	border-radius: calc(var(--wee-space) * 2.5);
+	background: var(--wee-color-muted);
+	color: var(--wee-color-muted-foreground);
+	font-size: var(--wee-fs-xs);
+	font-weight: var(--wee-fw-medium);
+}
+
+.ap-tokgroup__hint {
+	margin-left: auto;
+	color: var(--wee-color-muted-foreground);
+	font-size: var(--wee-fs-sm);
+	font-weight: var(--wee-fw-normal);
+}
+
+.ap-tokgroup .ap-tokgrid {
+	margin: 0;
+	padding: calc(var(--wee-space) * 3);
+	border-top: 1px solid var(--wee-color-border);
+}
+
+.ap-tokgrid--colours {
+	grid-template-columns: repeat(auto-fill, minmax(calc(var(--wee-space) * 80), 1fr));
+}
+
+.ap-tokrow--colour .ap-tokrow__name {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+	color: var(--wee-color-foreground);
+	font-size: var(--wee-fs-base);
+}
+
+.ap-tokrow__hint {
+	color: var(--wee-color-muted-foreground);
+	font-size: var(--wee-fs-xs);
+}
+
+.ap-tokrow--colour input[type="text"] {
+	flex: 0 0 calc(var(--wee-space) * 46);
+	width: calc(var(--wee-space) * 46);
+}
+
+.ap-skinprev__tags,
+.ap-skinprev__menu,
+.ap-skinprev__chart {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--wee-space) * 1.5);
+}
+
+.ap-skinprev__tag {
+	padding: 0 calc(var(--wee-space) * 2);
+	border: 1px solid transparent;
+	border-radius: calc(var(--wee-space) * 2.5);
+	font-size: var(--wee-fs-xs);
+}
+
+.ap-skinprev__tag--ok {
+	border-color: var(--wee-color-success-border);
+	background: var(--wee-color-success-bg);
+	color: var(--wee-color-success);
+}
+
+.ap-skinprev__tag--warn {
+	border-color: var(--wee-color-warning-border);
+	background: var(--wee-color-warning-bg);
+	color: var(--wee-color-warning);
+}
+
+.ap-skinprev__tag--bad {
+	border-color: var(--wee-color-danger-border);
+	background: var(--wee-color-danger-bg);
+	color: var(--wee-color-danger);
+}
+
+.ap-skinprev__menu {
+	padding: calc(var(--wee-space) * 2);
+	border-radius: var(--wee-radius-md);
+	background: var(--wee-color-sidebar);
+	color: var(--wee-color-sidebar-foreground);
+	font-size: var(--wee-fs-sm);
+}
+
+.ap-skinprev__menu span {
+	padding: 0 calc(var(--wee-space) * 2);
+	border-radius: var(--wee-radius-sm);
+}
+
+.ap-skinprev__menu .is-current {
+	background: var(--wee-color-sidebar-active);
+}
+
+.ap-skinprev__chart i {
+	display: block;
+	width: calc(var(--wee-space) * 5);
+	height: calc(var(--wee-space) * 5);
+	border-radius: 50%;
+}
+
+.ap-skinprev__chart i:nth-child(1) { background: var(--wee-color-chart-1); }
+.ap-skinprev__chart i:nth-child(2) { background: var(--wee-color-chart-2); }
+.ap-skinprev__chart i:nth-child(3) { background: var(--wee-color-chart-3); }
+.ap-skinprev__chart i:nth-child(4) { background: var(--wee-color-chart-4); }
+.ap-skinprev__chart i:nth-child(5) { background: var(--wee-color-chart-5); }
+.ap-skinprev__chart i:nth-child(6) { background: var(--wee-color-chart-6); }
+
+@media (max-width: 960px) {
+	.ap-skinedit__cols {
+		grid-template-columns: 1fr;
+	}
+
+	.ap-skinedit__aside {
+		position: static;
+		order: -1;
+	}
+
+	.ap-tokrow--colour input[type="text"] {
+		flex-basis: calc(var(--wee-space) * 30);
+		width: calc(var(--wee-space) * 30);
+	}
+}
+
+/* Skin editor alignment (P147). Tokens only. */
+.ap-skinedit__field {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--wee-space) * 1.5);
+	margin: 0 0 var(--wee-gap);
+}
+
+.ap-skinedit__field input[type="text"] {
+	width: 100%;
+	max-width: none;
+}
+
+.ap-skinedit__main .ap-skins {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ap-tokgrid--colours {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ap-tokrow--colour {
+	padding: calc(var(--wee-space) * 1.5) 0;
+	border-bottom: 1px solid var(--wee-color-border);
+}
+
+.ap-tokrow--colour:last-child {
+	border-bottom: 0;
+}
+
+/* Appearance row and right-aligned buttons (P149). Tokens only. */
+.ap-prefrow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--wee-gap) calc(var(--wee-space) * 8);
+}
+
+.ap-prefrow__item {
+	flex: 1 1 calc(var(--wee-space) * 60);
+	min-width: 0;
+}
+
+.ap-prefrow__save {
+	margin: 0 0 0 auto;
+}
+
+.ap-prefrow__save .button {
+	margin: 0;
+}
+
+.ap-skinedit__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: calc(var(--wee-space) * 3);
+}
+
+/* Appearance tabs (P150): buttons in a card head sit at the right; the import button is right-aligned. Tokens only. */
+.ap-card__tools {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--wee-space) * 3);
+	margin-left: auto;
+}
+
+.ap-skinimport__save {
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* Structure sketch (P151): a mini drawing of where the module menu sits. Tokens only. */
+.ap-skin__top {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: calc(var(--wee-space) * 2);
+	min-width: 0;
+	max-width: 100%;
+}
+
+.ap-sketch {
+	display: grid;
+	flex: none;
+	grid-template-columns: 28% minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-areas: "bar bar" "nav main";
+	gap: calc(var(--wee-space) / 2);
+	box-sizing: border-box;
+	width: calc(var(--wee-space) * 22);
+	height: calc(var(--wee-space) * 14);
+	padding: calc(var(--wee-space) / 2);
+	border: 1px solid var(--wee-color-border);
+	border-radius: var(--wee-radius-sm);
+}
+
+.ap-sketch__bar {
+	grid-area: bar;
+	height: calc(var(--wee-space) * 2);
+	border-radius: 1px;
+	background: var(--wee-color-muted-foreground);
+}
+
+.ap-sketch__nav {
+	grid-area: nav;
+	border-radius: 1px;
+	background: var(--wee-color-primary);
+}
+
+.ap-sketch__main {
+	grid-area: main;
+	border-radius: 1px;
+	background: var(--wee-color-border);
+}
+
+.ap-sketch--rail {
+	grid-template-columns: 10% minmax(0, 1fr);
+}
+
+.ap-sketch--right {
+	grid-template-columns: minmax(0, 1fr) 28%;
+	grid-template-areas: "bar bar" "main nav";
+}
+
+.ap-sketch--top {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto minmax(0, 1fr);
+	grid-template-areas: "bar" "nav" "main";
+}
+
+.ap-sketch--top .ap-sketch__nav {
+	height: calc(var(--wee-space) * 2);
+}
+
+/* Settings home (P153): a short description under a row name, and cards with the button at the bottom right. Tokens only. */
+.ap-table th .ap-rowhelp {
+	display: block;
+	font-size: var(--wee-fs-sm);
+	font-weight: normal;
+	color: var(--wee-color-muted-foreground);
+}
+
+.ap-modules--hub .ap-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.ap-card__foot {
+	display: flex;
+	justify-content: flex-end;
+	margin: auto 0 0;
+	padding-top: calc(var(--wee-space) * 2);
+}
+
+/* Setup Wizard (P155): full-width progress bar, buttons in a bar at the right, one footer line; help text and counter share a line. Tokens only. */
+.ap-wizard progress {
+	display: block;
+	width: 100%;
+	height: calc(var(--wee-space) * 2);
+	margin: 0 0 var(--wee-gap);
+	accent-color: var(--wee-color-primary);
+}
+
+.ap-wizard__nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	margin-top: var(--wee-gap);
+}
+
+.ap-wizard__nav .ap-inline,
+.ap-wizard__foot .ap-inline {
+	margin: 0;
+}
+
+.ap-wizard__intro {
+	margin: 0 0 var(--wee-gap);
+}
+
+.ap-wizard__foot > .ap-muted {
+	flex: 1 1 0;
+	min-width: min(100%, calc(var(--wee-space) * 60));
+}
+
+.ap-wizard__foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	margin-top: var(--wee-gap);
+}
+
+.ap-profile-field .ap-fieldmeta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: calc(var(--wee-space) * 4);
+	margin-top: calc(var(--wee-space) * 2);
+}
+
+.ap-profile-field .ap-fieldmeta > * {
+	margin-top: 0;
+}
+
+.ap-profile-field .ap-fieldmeta > .ap-fieldhelp {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.ap-profile-field .ap-fieldmeta > .ap-count {
+	flex: 0 0 auto;
+}
+
+/* Top bar structure (P143): the module column becomes one bar under the WordPress toolbar; the screen starts below it at full width. Desktop only. */
+@media (min-width: 783px) {
+	.ap-shell[data-structure="top"][data-module] .ap-tabs {
+		right: 0;
+		bottom: auto;
+		flex-direction: row;
+		align-items: stretch;
+		width: auto;
+		min-width: 0;
+		height: calc(var(--wee-space) * 12);
+		overflow: hidden;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__head {
+		padding: 0 calc(var(--wee-space) * 4);
+		border-bottom: 0;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__head .ap-bar__logo {
+		width: calc(var(--wee-space) * 8);
+		height: calc(var(--wee-space) * 8);
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__version,
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__toggle,
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__chev,
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__sub {
+		display: none;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__name {
+		font-size: var(--wee-fs-base);
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__body {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: stretch;
+		min-width: 0;
+		padding: 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+		scrollbar-color: var(--wee-color-sidebar-active) transparent;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__section {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: stretch;
+		border-left: 1px solid var(--wee-color-sidebar-border);
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs .ap-tabs__list {
+		display: flex;
+		align-items: stretch;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs__item {
+		display: flex;
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-tabs a.ap-tabs__link {
+		white-space: nowrap;
+		padding-inline: calc(var(--wee-space) * 3);
+	}
+
+	.ap-shell[data-structure="top"][data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--main {
+		margin-top: calc(var(--wee-space) * 12);
+		margin-left: 0;
+	}
+}
+
+/* Folding sections of the module column (P158). Tokens only. */
+.ap-shell[data-module] .ap-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.ap-tabs button.ap-tabs__group {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	font-family: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.ap-tabs .ap-tabs__group:hover {
+	color: var(--wee-color-sidebar-foreground);
+}
+
+.ap-tabs .ap-tabs__group:focus-visible {
+	outline: 2px solid var(--wee-sidebar-accent, var(--wee-color-primary));
+	outline-offset: calc(var(--wee-space) * -0.5);
+}
+
+.ap-tabs .ap-tabs__caret {
+	flex: 0 0 auto;
+	width: calc(var(--wee-space) * 1.5);
+	height: calc(var(--wee-space) * 1.5);
+	border-right: 2px solid currentcolor;
+	border-bottom: 2px solid currentcolor;
+	transform: rotate(45deg);
+	transition: transform var(--wee-motion) ease;
+}
+
+.ap-tabs .is-collapsed > .ap-tabs__group .ap-tabs__caret {
+	transform: rotate(-45deg);
+}
+
+.ap-shell:not([data-structure="top"]):not([data-structure="rail"]) .ap-tabs .ap-tabs__section.is-collapsed > .ap-tabs__list {
+	display: none;
+}
+
+.ap-shell[data-structure="top"] .ap-tabs .ap-tabs__caret,
+.ap-shell[data-structure="rail"] .ap-tabs .ap-tabs__caret {
+	display: none;
+}
+
+/* Page structures (P141). The module column is fixed beside the WordPress menu; a structure changes its width or side. Tokens only. */
+@media (min-width: 783px) {
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs {
+		min-width: 0;
+		width: calc(var(--wee-space) * 16);
+		transition: width var(--wee-motion) ease;
+	}
+
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:hover,
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:focus-within {
+		width: calc(var(--wee-space) * 55);
+		box-shadow: var(--wee-shadow-sm);
+	}
+
+	.ap-shell[data-structure="rail"][data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--main {
+		margin-left: calc(var(--wee-space) * 16);
+	}
+
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:not(:hover):not(:focus-within) .ap-tabs__text,
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:not(:hover):not(:focus-within) .ap-tabs__brand {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:not(:hover):not(:focus-within) :is(.ap-tabs__label, .ap-tabs__chev, .ap-tabs__sub) {
+		display: none;
+	}
+
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:not(:hover):not(:focus-within) .ap-tabs__head {
+		justify-content: center;
+		padding-inline: 0;
+	}
+
+	.ap-shell[data-structure="rail"][data-module] .ap-tabs:not(:hover):not(:focus-within) a.ap-tabs__link {
+		justify-content: center;
+		padding-inline: 0;
+	}
+
+	.ap-shell[data-structure="right"][data-module] .ap-tabs {
+		right: 0;
+		left: auto;
+	}
+
+	.ap-shell[data-structure="right"][data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--main {
+		margin-right: calc(var(--wee-space) * 55);
+		margin-left: 0;
+	}
+}
+
+@media (max-width: 782px) {
+	.ap-shell[data-structure="right"][data-module] .ap-lay--frame > .ap-lay-page > .ap-lay-region--sidebar {
+		order: -1;
+	}
 }
