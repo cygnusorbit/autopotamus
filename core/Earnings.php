@@ -306,6 +306,20 @@ final class Earnings {
 	 */
 	public static function init(): void {
 		add_filter( 'autopotamus_abilities', array( self::class, 'register' ) );
+		add_filter( 'autopotamus_approval_hint', array( self::class, 'approval_hint' ), 10, 2 );
+	}
+
+	/**
+	 * A line under an earning request in the Approval Queue: the source name is typed by the sender and is not checked.
+	 *
+	 * @param mixed  $hint    Hint so far.
+	 * @param string $ability Ability id.
+	 */
+	public static function approval_hint( $hint, $ability ): string {
+		if ( 'earning_add' === $ability ) {
+			return __( 'The source name is text typed by the sender. Autopotamus does not check it against a network or a payment.', 'autopotamus' );
+		}
+		return is_string( $hint ) ? $hint : '';
 	}
 
 	/**

@@ -1,6 +1,6 @@
 {
   "name": "autopotamus",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Autopotamus: AI-powered self-SEO-ranking WordPress plugin (dev scripts only; uses the shared global wp-env).",
   "license": "GPL-2.0-or-later",
   "private": true,

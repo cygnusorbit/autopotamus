@@ -3,7 +3,7 @@ Tags: seo, ai, content, keywords, leads
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.0.5
+Stable tag: 0.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 2. Activate it through the Plugins screen.
 
 == Changelog ==
+
+= 0.0.6 =
+* Approval Queue: each request now says in plain words where it came from (a screen, an outside tool through the REST address, an AI tool, a scheduled job), shows the sender's note if there is one, and earning requests say the source name is typed by the sender and not checked.
 
 = 0.0.5 =
 * Earnings, AdSense sync: a Remove the saved client button deletes a saved Google client ID and secret before you connect.
@@ -224,6 +227,9 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 * SEO Adapters: new AI drafts get the focus keyword and a meta description filled in for Yoast SEO, Rank Math or SEOPress when one is active. Existing values are never changed. A switch in the SEO Adapters screen turns it off. Nothing is sent anywhere and no AI is used.
 
 == Upgrade Notice ==
+
+= 0.0.6 =
+The Approval Queue now shows where each request came from. No settings change.
 
 = 0.0.5 =
 Adds the Earnings ledger (manual, CSV, Affigato and an optional AdSense sync), skins with page structures and a skin editor, a flat module menu and compact spacing. The AdSense sync is off until you connect it.

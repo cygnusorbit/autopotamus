@@ -447,6 +447,22 @@ final class ApprovalsPage {
 	}
 
 	/**
+	 * Plain-words origin of a request, for the Requests view.
+	 *
+	 * @param string $source One of Runs::SOURCES.
+	 */
+	private static function origin( string $source ): string {
+		$map = array(
+			'admin' => __( 'sent from a screen in this dashboard', 'autopotamus' ),
+			'rest'  => __( 'sent by an outside tool through the REST address, not from a screen', 'autopotamus' ),
+			'mcp'   => __( 'sent by an AI tool through MCP', 'autopotamus' ),
+			'cron'  => __( 'sent by a scheduled job', 'autopotamus' ),
+			'bulk'  => __( 'sent by a bulk action', 'autopotamus' ),
+		);
+		return $map[ $source ] ?? $source;
+	}
+
+	/**
 	 * The Requests view: abilities waiting for a decision.
 	 */
 	private static function render_requests(): void {
@@ -485,7 +501,18 @@ final class ApprovalsPage {
 		foreach ( $rows as $row ) {
 			$user  = (int) $row['user_id'] ? get_userdata( (int) $row['user_id'] ) : false;
 			$label = isset( $abilities[ $row['ability'] ] ) ? $abilities[ $row['ability'] ]['label'] : $row['ability'];
-			echo '<tr><td><strong>' . esc_html( $label ) . '</strong> (#' . esc_html( $row['id'] ) . ')<span class="ap-muted ap-draft__meta">' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) . ', ' . $row['source'] . ( $user ? ', ' . $user->display_name : '' ) ) . '</span></td>';
+			$input = json_decode( (string) $row['input'], true );
+			$input = is_array( $input ) ? $input : array();
+			$hint  = apply_filters( 'autopotamus_approval_hint', '', (string) $row['ability'], $input );
+			echo '<tr><td><strong>' . esc_html( $label ) . '</strong> (#' . esc_html( $row['id'] ) . ')<span class="ap-muted ap-draft__meta">' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i' ) . ', ' . self::origin( (string) $row['source'] ) . ( $user ? ', ' . sprintf( /* translators: %s: WordPress user name. */ __( 'as user %s', 'autopotamus' ), $user->display_name ) : '' ) ) . '</span>';
+			if ( ! empty( $input['note'] ) && is_scalar( $input['note'] ) ) {
+				/* translators: %s: note typed by the sender. */
+				echo '<span class="ap-muted ap-draft__meta">' . esc_html( sprintf( __( 'Sender note: %s', 'autopotamus' ), wp_html_excerpt( (string) $input['note'], 120, '...' ) ) ) . '</span>';
+			}
+			if ( is_string( $hint ) && '' !== $hint ) {
+				echo '<span class="ap-muted ap-draft__meta">' . esc_html( $hint ) . '</span>';
+			}
+			echo '</td>';
 			echo '<td>' . esc_html( $labels[ $row['status'] ] ?? $row['status'] ) . '</td><td class="ap-change">';
 			if ( '' !== $row['preview_before'] || '' !== $row['preview_after'] ) {
 				$short = '' !== $row['preview_after'] ? $row['preview_after'] : $row['preview_before'];
