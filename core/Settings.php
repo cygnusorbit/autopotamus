@@ -67,6 +67,7 @@ final class Settings {
 			'autopilot_hour'   => 3,
 			'autopilot_user'   => 0,
 			'autopilot_balanced' => 0,
+			'autopilot_publish' => 0,
 			'weekly_email_on'  => 0,
 			'weekly_email_to'  => '',
 			'weekly_email_day' => 1,
@@ -77,6 +78,8 @@ final class Settings {
 			'module_provider'  => array(),
 			'ai_image_model'   => '',
 			'ai_image_price'   => '',
+			'gemini_image_model' => '',
+			'gemini_image_price' => '',
 			'module_budget'    => array(),
 			'ai_timeout'       => 60,
 			'provider_cfg'     => array(),
@@ -116,12 +119,12 @@ final class Settings {
 	}
 
 	/**
-	 * Model name and prices for one provider (empty strings when not set).
+	 * What the owner typed for one provider (empty strings when left automatic).
 	 *
 	 * @param string $provider_id Provider id.
 	 * @return array{model:string,price_in:string,price_out:string}
 	 */
-	public static function provider_cfg( string $provider_id ): array {
+	public static function provider_saved( string $provider_id ): array {
 		$all = self::get( 'provider_cfg' );
 		$one = is_array( $all ) && isset( $all[ $provider_id ] ) && is_array( $all[ $provider_id ] ) ? $all[ $provider_id ] : array();
 		return array(
@@ -129,6 +132,29 @@ final class Settings {
 			'price_in'  => (string) ( $one['price_in'] ?? '' ),
 			'price_out' => (string) ( $one['price_out'] ?? '' ),
 		);
+	}
+
+	/**
+	 * Model name and prices in use for one provider: the owner's own values, else the defaults in ModelDefaults.
+	 * A price stays empty for a model that is not in the list.
+	 *
+	 * @param string $provider_id Provider id.
+	 * @return array{model:string,price_in:string,price_out:string}
+	 */
+	public static function provider_cfg( string $provider_id ): array {
+		$cfg      = self::provider_saved( $provider_id );
+		$defaults = ModelDefaults::all()[ $provider_id ] ?? array();
+		if ( '' === $cfg['model'] ) {
+			$cfg['model'] = (string) ( $defaults['default'] ?? '' );
+		}
+		$listed = $defaults['models'][ $cfg['model'] ] ?? array();
+		if ( '' === $cfg['price_in'] ) {
+			$cfg['price_in'] = (string) ( $listed[0] ?? '' );
+		}
+		if ( '' === $cfg['price_out'] ) {
+			$cfg['price_out'] = (string) ( $listed[1] ?? '' );
+		}
+		return $cfg;
 	}
 
 	/**
@@ -188,6 +214,7 @@ final class Settings {
 		$out['autopilot_weekly'] = $weekly > 0 ? min( 50, $weekly ) : (int) $old['autopilot_weekly'];
 		$out['autopilot_hour']   = array_key_exists( 'autopilot_hour', $raw ) ? min( 23, absint( $raw['autopilot_hour'] ) ) : (int) $old['autopilot_hour'];
 		$out['autopilot_balanced'] = array_key_exists( 'autopilot_balanced', $raw ) ? ( empty( $raw['autopilot_balanced'] ) ? 0 : 1 ) : (int) $old['autopilot_balanced'];
+		$out['autopilot_publish']  = array_key_exists( 'autopilot_publish', $raw ) ? ( empty( $raw['autopilot_publish'] ) ? 0 : 1 ) : (int) $old['autopilot_publish'];
 		$out['weekly_email_on'] = array_key_exists( 'weekly_email_on', $raw ) ? ( empty( $raw['weekly_email_on'] ) ? 0 : 1 ) : (int) $old['weekly_email_on'];
 		$out['weekly_email_to'] = (string) $old['weekly_email_to'];
 		if ( array_key_exists( 'weekly_email_to', $raw ) ) {
@@ -211,6 +238,9 @@ final class Settings {
 		$image_model = array_key_exists( 'ai_image_model', $raw ) ? trim( (string) $raw['ai_image_model'] ) : (string) $old['ai_image_model'];
 		$out['ai_image_model'] = preg_match( '/^[A-Za-z0-9._-]{1,80}$/', $image_model ) ? $image_model : '';
 		$out['ai_image_price'] = array_key_exists( 'ai_image_price', $raw ) ? self::number( $raw['ai_image_price'], 1000 ) : (string) $old['ai_image_price'];
+		$gemini_model = array_key_exists( 'gemini_image_model', $raw ) ? trim( (string) $raw['gemini_image_model'] ) : (string) $old['gemini_image_model'];
+		$out['gemini_image_model'] = preg_match( '/^[A-Za-z0-9._-]{1,80}$/', $gemini_model ) ? $gemini_model : '';
+		$out['gemini_image_price'] = array_key_exists( 'gemini_image_price', $raw ) ? self::number( $raw['gemini_image_price'], 1000 ) : (string) $old['gemini_image_price'];
 		$out['provider_fallback'] = array_key_exists( 'provider_fallback', $raw ) ? ( empty( $raw['provider_fallback'] ) ? 0 : 1 ) : (int) $old['provider_fallback'];
 		$timeout = array_key_exists( 'ai_timeout', $raw ) ? absint( $raw['ai_timeout'] ) : 0;
 		$out['ai_timeout'] = $timeout > 0 ? max( 10, min( 180, $timeout ) ) : (int) $old['ai_timeout'];

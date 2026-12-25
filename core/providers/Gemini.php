@@ -82,7 +82,7 @@ final class Gemini extends Base {
 		return array(
 			'text'       => $text,
 			'tokens_in'  => absint( $json['usageMetadata']['promptTokenCount'] ?? 0 ),
-			'tokens_out' => absint( $json['usageMetadata']['candidatesTokenCount'] ?? 0 ),
+			'tokens_out' => absint( $json['usageMetadata']['candidatesTokenCount'] ?? 0 ) + absint( $json['usageMetadata']['thoughtsTokenCount'] ?? 0 ),
 		);
 	}
 }

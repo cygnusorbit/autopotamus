@@ -71,7 +71,14 @@
 			table.classList.add( 'ap-table--cards' );
 			Array.prototype.forEach.call( info.rows, function ( row ) {
 				for ( var c = 0; c < info.cols; c++ ) {
-					row.children[ c ].setAttribute( 'data-label', labels[ c ] );
+					var cell = row.children[ c ];
+					var holder = document.createElement( 'span' );
+					holder.className = 'ap-cell';
+					while ( cell.firstChild ) {
+						holder.appendChild( cell.firstChild );
+					}
+					cell.appendChild( holder );
+					cell.setAttribute( 'data-label', labels[ c ] );
 				}
 			} );
 		}
@@ -258,4 +265,81 @@
 	} );
 
 	document.querySelectorAll( '.ap-profile-field input, .ap-profile-field select, .ap-profile-field textarea' ).forEach( refreshField );
+
+	/* Repeating fields: a form marked data-ap-repeat grows with data-ap-add and shrinks with data-ap-remove. */
+	function renumber( form ) {
+		var rows = form.querySelectorAll( '[data-ap-repeat-row]' );
+		rows.forEach( function ( row, index ) {
+			var label = row.querySelector( 'label' );
+			var input = row.querySelector( 'input' );
+			input.id = input.id.replace( /\d+$/, index + 1 );
+			label.htmlFor = input.id;
+			label.textContent = label.getAttribute( 'data-ap-label' ).replace( '%d', index + 1 );
+			row.querySelector( '[data-ap-remove]' ).hidden = rows.length < 2;
+		} );
+	}
+
+	document.querySelectorAll( 'form[data-ap-repeat]' ).forEach( function ( form ) {
+		form.querySelector( '[data-ap-add]' ).hidden = false;
+		renumber( form );
+		form.addEventListener( 'click', function ( event ) {
+			var add = event.target.closest( '[data-ap-add]' );
+			var remove = event.target.closest( '[data-ap-remove]' );
+			if ( ! add && ! remove ) {
+				return;
+			}
+			var rows = form.querySelectorAll( '[data-ap-repeat-row]' );
+			if ( add ) {
+				var last = rows[ rows.length - 1 ];
+				var copy = last.cloneNode( true );
+				copy.querySelector( 'input' ).value = '';
+				last.parentNode.insertBefore( copy, last.nextSibling );
+				renumber( form );
+				copy.querySelector( 'input' ).focus();
+			} else if ( rows.length > 1 ) {
+				remove.closest( '[data-ap-repeat-row]' ).remove();
+				renumber( form );
+			}
+		} );
+	} );
+
+	/* A row marked data-ap-row opens or closes wherever it is clicked; its buttons and the open leads keep their own clicks. */
+	document.addEventListener( 'click', function ( event ) {
+		var head = event.target.closest ? event.target.closest( '.ap-row__head' ) : null;
+		if ( ! head || event.target.closest( 'a, button, input, select, textarea, label, dialog' ) ) {
+			return;
+		}
+		var link = head.querySelector( '[data-ap-row-link]' );
+		if ( link ) {
+			link.click();
+		}
+	} );
+
+	/* Popups: data-ap-open names a dialog, data-ap-close closes the one it is in. Escape is built into the dialog. */
+	document.addEventListener( 'click', function ( event ) {
+		if ( ! event.target.closest ) {
+			return;
+		}
+		var opener = event.target.closest( '[data-ap-open]' );
+		var box = opener ? document.getElementById( opener.getAttribute( 'data-ap-open' ) ) : null;
+		if ( box && box.showModal ) {
+			box.showModal();
+			return;
+		}
+		var closer = event.target.closest( '[data-ap-close]' );
+		if ( closer && closer.closest( 'dialog' ) ) {
+			closer.closest( 'dialog' ).close();
+		}
+	} );
+
+	/* A drop-down marked data-ap-picker shows the one card whose data-ap-pick matches it. */
+	document.addEventListener( 'change', function ( event ) {
+		var picker = event.target;
+		if ( ! picker.hasAttribute || ! picker.hasAttribute( 'data-ap-picker' ) ) {
+			return;
+		}
+		document.querySelectorAll( '[data-ap-pick]' ).forEach( function ( card ) {
+			card.hidden = card.getAttribute( 'data-ap-pick' ) !== picker.value;
+		} );
+	} );
 }() );

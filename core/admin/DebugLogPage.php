@@ -71,7 +71,7 @@ final class DebugLogPage {
 			echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Time (UTC)', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Level', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Module', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Message', 'autopotamus' ) . '</th></tr></thead><tbody>';
 			foreach ( $rows as $row ) {
 				$variant = 'error' === $row['level'] ? 'bad' : ( 'warning' === $row['level'] ? 'warn' : 'info' );
-				echo '<tr><td>' . esc_html( $row['at'] ) . '</td><td><span class="ap-badge ap-badge--' . esc_attr( $variant ) . '">' . esc_html( $row['level'] ) . '</span></td><td>' . esc_html( $row['module'] ) . '</td><td>' . esc_html( $row['message'] ) . '</td></tr>';
+				echo '<tr><td>' . esc_html( $row['at'] ) . '</td><td><span class="ap-badge ap-badge--' . esc_attr( $variant ) . '">' . esc_html( $row['level'] ) . '</span></td><td>' . esc_html( $row['module'] ) . '</td><td class="ap-logmsg">' . esc_html( $row['message'] ) . '</td></tr>';
 			}
 			echo '</tbody></table>';
 		} else {

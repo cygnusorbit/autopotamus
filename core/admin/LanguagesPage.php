@@ -34,7 +34,7 @@ final class LanguagesPage {
 		echo '<tr><th scope="row">' . esc_html__( 'Your admin language', 'autopotamus' ) . '</th><td>' . esc_html( $user ) . '</td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Autopotamus text translated', 'autopotamus' ) . '</th><td><span class="ap-badge ap-badge--' . ( $loaded ? 'ok' : 'info' ) . '">' . ( $loaded ? esc_html__( 'Yes', 'autopotamus' ) : esc_html__( 'English only', 'autopotamus' ) ) . '</span></td></tr>';
 		echo '</tbody></table>';
-		echo '<p class="ap-muted">' . esc_html__( 'Translations of this plugin come from translate.wordpress.org and install with WordPress language updates; no language packs are bundled. Articles are written in the writing language above.', 'autopotamus' ) . '</p>';
+		echo '<p class="ap-muted">' . esc_html__( 'Thai comes with the plugin and is still being completed. Other languages come from translate.wordpress.org through WordPress language updates. Articles are written in the writing language above.', 'autopotamus' ) . '</p>';
 		echo '<p><a href="' . esc_url( Menu::url( 'wizard' ) ) . '">' . esc_html__( 'Change the writing language in the Setup Wizard', 'autopotamus' ) . '</a> &middot; <a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Site language (WordPress Settings)', 'autopotamus' ) . '</a> &middot; <a href="' . esc_url( admin_url( 'profile.php' ) ) . '">' . esc_html__( 'Your language (Profile)', 'autopotamus' ) . '</a></p></div>';
 	}
 }

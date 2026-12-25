@@ -22,6 +22,7 @@ use Autopotamus\Core\Secrets;
 use Autopotamus\Core\Settings;
 use Autopotamus\Core\Social;
 use Autopotamus\Core\WeeklyReview;
+use Autopotamus\Core\ZapPopPop;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -69,7 +70,7 @@ final class ModulePage {
 			'set_api'         => __( 'Let your other tools read the site status and add leads with a key. Off until you switch it on.', 'autopotamus' ),
 			'status'          => __( 'Checks that the background jobs run, shows when each runs next, and lets you run them now.', 'autopotamus' ),
 			'set_debug'       => __( 'Errors and failed runs, kept while WordPress debugging is on. Filter them by level and module, or clear them.', 'autopotamus' ),
-			'set_io'          => __( 'Download your settings as a file, or load a file on another site. Keys, passwords and contacts are never included.', 'autopotamus' ),
+			'set_io'          => __( 'Download your settings as a file, or load a file on another site. Keys, passwords and leads are never included.', 'autopotamus' ),
 			'set_privacy'     => __( 'How long the Activity Log is kept, what Autopotamus stores, and links to the WordPress tools for exporting or erasing personal data.', 'autopotamus' ),
 			'settings'        => __( 'The main switches: pause all AI, and delete all Autopotamus data when the plugin is deleted.', 'autopotamus' ),
 		);
@@ -175,7 +176,7 @@ final class ModulePage {
 			)
 		);
 		echo '<div class="ap-split"><div class="ap-split__main"><div class="ap-card">';
-		Ui::card_head( __( 'Newest keywords', 'autopotamus' ), '', 'info', Menu::url( 'seo_vault' ) );
+		Ui::card_head( __( 'Newest keywords', 'autopotamus' ), '', 'info', Menu::url( 'keywords' ) );
 		$recent = Keywords::query( 'active', '', '', 1, 5 );
 		if ( $recent ) {
 			$intents = Keywords::intents();
@@ -419,6 +420,7 @@ final class ModulePage {
 			Ui::card_head( __( 'No leads yet', 'autopotamus' ), '', 'info' );
 			echo '<p class="ap-muted">' . esc_html__( 'Leads appear here once visitors use your sign-up form. Switch the form on in Lead Capture, or place it yourself with a shortcode.', 'autopotamus' ) . '</p>';
 			echo '<p><a class="button button-primary" href="' . esc_url( Menu::url( 'leads_capture' ) ) . '">' . esc_html__( 'Set up the form', 'autopotamus' ) . '</a></p></div>';
+			self::popup_results( $days );
 			return;
 		}
 		$tabs = array();
@@ -431,9 +433,54 @@ final class ModulePage {
 			(string) $days,
 			static function () use ( $days ): void {
 				self::lead_tables( $days );
+				self::popup_results( $days );
 			},
 			__( 'Period', 'autopotamus' )
 		);
+	}
+
+	/**
+	 * Views, sign-ups and sign-up rate per popup and per article, when ZapPopPop is here.
+	 *
+	 * @param int $days 7, 30 or 90.
+	 */
+	private static function popup_results( int $days ): void {
+		if ( ! ZapPopPop::available() ) {
+			return;
+		}
+		$data = ZapPopPop::results( $days );
+		$cell = static function ( $value, string $suffix = '' ): string {
+			return null === $value ? '&ndash;' : esc_html( number_format_i18n( $value, '' === $suffix ? 0 : 1 ) . $suffix );
+		};
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Popup results', 'autopotamus' ), number_format_i18n( array_sum( wp_list_pluck( $data['popups'], 'signups' ) ) ), 'info' );
+		if ( ! $data['popups'] ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No popups yet.', 'autopotamus' ) . '</p></div>';
+			return;
+		}
+		/* translators: %d: number of days. */
+		$note = sprintf( __( 'Sign-ups of the last %d days, from ZapPopPop.', 'autopotamus' ), $days );
+		if ( ! $data['by_day'] ) {
+			$note .= ' ' . __( 'Views and sign-up rate are all time, because daily views need ZapPopPop Pro.', 'autopotamus' );
+		}
+		echo '<p class="ap-muted">' . esc_html( $note ) . '</p>';
+		echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Popup', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Views', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Sign-ups', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Confirmed', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Sign-up rate', 'autopotamus' ) . '</th></tr></thead><tbody>';
+		foreach ( $data['popups'] as $row ) {
+			echo '<tr><td>' . esc_html( $row['title'] ) . '</td><td class="ap-num">' . $cell( $row['views'] ) . '</td><td class="ap-num">' . $cell( $row['signups'] ) . '</td><td class="ap-num">' . $cell( $row['confirmed'] ) . '</td><td class="ap-num">' . $cell( $row['rate'], '%' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cell escapes.
+		}
+		echo '</tbody></table></div>';
+		echo '<div class="ap-card">';
+		Ui::card_head( __( 'Popup results by article', 'autopotamus' ), '', 'info' );
+		if ( ! $data['articles'] ) {
+			echo '<p class="ap-muted">' . esc_html__( 'No views counted yet. Counting by article starts with the next popup view.', 'autopotamus' ) . '</p></div>';
+			return;
+		}
+		echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Article', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Views', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Sign-ups', 'autopotamus' ) . '</th><th scope="col" class="ap-num">' . esc_html__( 'Sign-up rate', 'autopotamus' ) . '</th></tr></thead><tbody>';
+		foreach ( $data['articles'] as $row ) {
+			$title = $row['post_id'] > 0 ? get_the_title( $row['post_id'] ) : __( 'Unknown page', 'autopotamus' );
+			echo '<tr><td>' . esc_html( '' !== $title ? $title : __( '(deleted post)', 'autopotamus' ) ) . '</td><td class="ap-num">' . $cell( $row['views'] ) . '</td><td class="ap-num">' . $cell( $row['signups'] ) . '</td><td class="ap-num">' . $cell( $row['rate'], '%' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cell escapes.
+		}
+		echo '</tbody></table></div>';
 	}
 
 	/**

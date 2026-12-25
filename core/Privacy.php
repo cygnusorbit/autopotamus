@@ -27,7 +27,7 @@ final class Privacy {
 	 */
 	public static function register_exporter( $exporters ) {
 		$exporters                  = is_array( $exporters ) ? $exporters : array();
-		$exporters['autopotamus'] = array( 'exporter_friendly_name' => __( 'Autopotamus contacts', 'autopotamus' ), 'callback' => array( self::class, 'export' ) );
+		$exporters['autopotamus'] = array( 'exporter_friendly_name' => __( 'Autopotamus leads', 'autopotamus' ), 'callback' => array( self::class, 'export' ) );
 		return $exporters;
 	}
 
@@ -39,7 +39,7 @@ final class Privacy {
 	 */
 	public static function register_eraser( $erasers ) {
 		$erasers                  = is_array( $erasers ) ? $erasers : array();
-		$erasers['autopotamus'] = array( 'eraser_friendly_name' => __( 'Autopotamus contacts', 'autopotamus' ), 'callback' => array( self::class, 'erase' ) );
+		$erasers['autopotamus'] = array( 'eraser_friendly_name' => __( 'Autopotamus leads', 'autopotamus' ), 'callback' => array( self::class, 'erase' ) );
 		return $erasers;
 	}
 
@@ -76,7 +76,7 @@ final class Privacy {
 			}
 		}
 		return array(
-			'data' => array( array( 'group_id' => 'autopotamus-contact', 'group_label' => __( 'Autopotamus contact', 'autopotamus' ), 'group_description' => __( 'What the sign-up form and the site owner saved about this person.', 'autopotamus' ), 'item_id' => 'autopotamus-contact-' . $id, 'data' => $data ) ),
+			'data' => array( array( 'group_id' => 'autopotamus-contact', 'group_label' => __( 'Autopotamus lead', 'autopotamus' ), 'group_description' => __( 'What the sign-up form and the site owner saved about this person.', 'autopotamus' ), 'item_id' => 'autopotamus-contact-' . $id, 'data' => $data ) ),
 			'done' => true,
 		);
 	}

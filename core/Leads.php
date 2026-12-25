@@ -89,9 +89,30 @@ final class Leads {
 	}
 
 	/**
+	 * The article a contact came from, with its keyword. Both are empty when the post is not published.
+	 *
+	 * @param int $post_id Post id.
+	 * @return array{post_id:int,keyword:string}
+	 */
+	public static function source_post( int $post_id ): array {
+		$post_id = $post_id > 0 && 'publish' === get_post_status( $post_id ) ? $post_id : 0;
+		return array( 'post_id' => $post_id, 'keyword' => $post_id > 0 ? (string) get_post_meta( $post_id, Writer::META_KEYWORD, true ) : '' );
+	}
+
+	/**
+	 * A stored UTC time (Y-m-d H:i:s), or an empty string when it is not one.
+	 *
+	 * @param string $time Time.
+	 */
+	public static function utc_time( string $time ): string {
+		$date = \DateTime::createFromFormat( '!Y-m-d H:i:s', $time, new \DateTimeZone( 'UTC' ) );
+		return $date && $date->format( 'Y-m-d H:i:s' ) === $time ? $time : '';
+	}
+
+	/**
 	 * Add a lead. Returns the new id, or a WP_Error: bad_email, or exists (the existing id is in the error data).
 	 *
-	 * @param array $data email, name, post_id, keyword, utm_source, utm_medium, utm_campaign, device, offer_id, consent_text.
+	 * @param array $data email, name, post_id, keyword, utm_source, utm_medium, utm_campaign, device, offer_id, consent_text, owner, consent_at (original UTC time of a consent given elsewhere).
 	 * @return int|\WP_Error
 	 */
 	public static function add( array $data ) {
@@ -107,6 +128,7 @@ final class Leads {
 		}
 		$device = in_array( (string) ( $data['device'] ?? '' ), array( 'mobile', 'desktop' ), true ) ? (string) $data['device'] : '';
 		$now    = gmdate( 'Y-m-d H:i:s' );
+		$given  = self::utc_time( (string) ( $data['consent_at'] ?? '' ) );
 		$row    = array(
 			'created_at'   => $now,
 			'email'        => $email,
@@ -121,7 +143,7 @@ final class Leads {
 			'device'       => $device,
 			'offer_id'     => absint( $data['offer_id'] ?? 0 ),
 			'consent_text' => self::cut( sanitize_text_field( (string) ( $data['consent_text'] ?? '' ) ), 300 ),
-			'consent_at'   => ! empty( $data['owner'] ) ? null : $now,
+			'consent_at'   => '' !== $given ? $given : ( ! empty( $data['owner'] ) ? null : $now ),
 			'notes'        => '',
 			'fields'       => '',
 		);
@@ -241,6 +263,12 @@ final class Leads {
 		if ( '' !== $sub && isset( self::sub_statuses()[ $sub ] ) ) {
 			$sql[]  = 'sub_status = %s';
 			$args[] = $sub;
+		}
+		if ( ! empty( $filters['nolist'] ) ) {
+			$sql[]  = 'id NOT IN (SELECT m.lead_id FROM %i m INNER JOIN %i t ON t.id = m.term_id WHERE t.kind = %s)';
+			$args[] = Db::table( 'term_map' );
+			$args[] = Db::table( 'terms' );
+			$args[] = 'list';
 		}
 		$term = absint( $filters['term'] ?? 0 );
 		if ( $term > 0 ) {
@@ -438,6 +466,39 @@ final class Leads {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * A contact confirmed with consent: move Pending to Subscribed and record when, if no consent was recorded yet.
+	 *
+	 * @param int    $id   Contact id.
+	 * @param string $text Consent wording shown.
+	 */
+	public static function confirm( int $id, string $text ): void {
+		global $wpdb;
+		$row = self::get( $id );
+		if ( null === $row || 'pending' !== $row['sub_status'] ) {
+			return;
+		}
+		$data = array( 'sub_status' => 'subscribed' );
+		if ( empty( $row['consent_at'] ) ) {
+			$data['consent_at']   = gmdate( 'Y-m-d H:i:s' );
+			$data['consent_text'] = self::cut( sanitize_text_field( $text ), 300 );
+		}
+		$wpdb->update( Db::table( 'leads' ), $data, array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
+	}
+
+	/**
+	 * Set the name of a contact that has none.
+	 *
+	 * @param int    $id   Contact id.
+	 * @param string $name Name.
+	 */
+	public static function fill_name( int $id, string $name ): void {
+		$row = self::get( $id );
+		if ( null !== $row && '' === (string) $row['name'] && '' !== $name ) {
+			self::update_contact( $id, $name, (string) $row['sub_status'] );
+		}
 	}
 
 	/**

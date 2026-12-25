@@ -350,6 +350,22 @@ final class Keywords {
 	}
 
 	/**
+	 * The suggestion request. A seed word is the whole topic, so the site's niche, audience and outcome are left out; without one they are the topic.
+	 *
+	 * @param int      $count  Number of keywords to ask for.
+	 * @param string   $seed   Seed word, or an empty string.
+	 * @param string[] $site   Facts about the site's subject.
+	 * @param string[] $market Target country and language.
+	 */
+	public static function suggest_prompt( int $count, string $seed, array $site, array $market ): string {
+		$seed = trim( str_replace( '"', '', $seed ) );
+		$ask  = '' !== $seed
+			? sprintf( 'Suggest %1$d search keywords that people type into Google about "%2$s". Every keyword must be about "%2$s". %3$s', $count, $seed, implode( '. ', $market ) )
+			: sprintf( 'Suggest %1$d search keywords that people type into Google, for a website with these facts. %2$s', $count, implode( '. ', array_merge( $site, $market ) ) );
+		return rtrim( $ask, '. ' ) . '. Write each keyword on its own line, in the language of the site, with no numbering, no quotes and no commentary.';
+	}
+
+	/**
 	 * Ability keyword_suggest: ask the default provider for keyword ideas from the Site Profile and an optional seed word. Nothing is saved except the review list.
 	 *
 	 * @param array $input seed, country and language (all optional; country and language default to the Site Profile).
@@ -361,27 +377,19 @@ final class Keywords {
 		if ( '' === $seed && '' === $profile['niche'] ) {
 			return new \WP_Error( 'autopotamus_suggest', __( 'Type a seed word, or enter your niche in the Setup Wizard first.', 'autopotamus' ) );
 		}
-		$facts   = SiteProfile::facts( array( 'niche', 'audience', 'outcome' ) );
 		$country = isset( $input['country'] ) && is_scalar( $input['country'] ) ? mb_substr( sanitize_text_field( (string) $input['country'] ), 0, 80 ) : '';
 		$lang    = isset( $input['language'] ) && is_scalar( $input['language'] ) ? mb_substr( sanitize_text_field( (string) $input['language'] ), 0, 40 ) : '';
 		$country = '' !== $country ? $country : (string) $profile['country'];
 		$lang    = '' !== $lang ? $lang : (string) $profile['language'];
+		$market = array();
 		if ( '' !== $country ) {
-			$facts[] = __( 'Target country', 'autopotamus' ) . ': ' . $country;
+			$market[] = __( 'Target country', 'autopotamus' ) . ': ' . $country;
 		}
 		if ( '' !== $lang ) {
-			$facts[] = __( 'Language', 'autopotamus' ) . ': ' . $lang;
-		}
-		if ( '' !== $seed ) {
-			$facts[] = __( 'Seed word', 'autopotamus' ) . ': ' . $seed;
+			$market[] = __( 'Language', 'autopotamus' ) . ': ' . $lang;
 		}
 		$count  = max( 1, min( 30, (int) apply_filters( 'autopotamus_suggest_count', 10 ) ) );
-		$prompt = sprintf(
-			/* translators: 1: number of keywords, 2: facts about the site. */
-			'Suggest %1$d search keywords that people type into Google, for a website with these facts. %2$s. Write each keyword on its own line, in the language of the site, with no numbering, no quotes and no commentary.',
-			$count,
-			implode( '. ', $facts )
-		);
+		$prompt = self::suggest_prompt( $count, $seed, SiteProfile::facts( array( 'niche', 'audience', 'outcome' ) ), $market );
 		$reply = Generator::complete( $prompt, (int) apply_filters( 'autopotamus_suggest_max_tokens', 400 ), 'seo' );
 		if ( is_wp_error( $reply ) ) {
 			return $reply;

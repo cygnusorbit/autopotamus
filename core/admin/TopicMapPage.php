@@ -90,7 +90,7 @@ final class TopicMapPage {
 		}
 		echo '<div class="ap-card">';
 		Ui::card_head( $title, sprintf( /* translators: 1: covered, 2: all. */ __( '%1$d of %2$d covered', 'autopotamus' ), $covered, count( $group['rows'] ) ) );
-		echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Keyword', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Intent', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'State', 'autopotamus' ) . '</th></tr></thead><tbody>';
+		echo '<table class="ap-table ap-topic-table"><thead><tr><th scope="col">' . esc_html__( 'Keyword', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Intent', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'State', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Action', 'autopotamus' ) . '</th></tr></thead><tbody>';
 		$intents = Keywords::intents();
 		foreach ( $rows as $r ) {
 			$row   = $r[0];
@@ -99,9 +99,9 @@ final class TopicMapPage {
 			echo '<td>' . esc_html( $intents[ $row['intent'] ] ?? '' ) . '</td><td>';
 			if ( $cover ) {
 				$link = get_edit_post_link( $cover['id'], 'raw' );
-				echo '<span class="ap-badge ap-badge--ok">' . esc_html__( 'Covered', 'autopotamus' ) . '</span> ' . ( $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $cover['title'] ) . '</a>' : esc_html( $cover['title'] ) );
+				echo '<span class="ap-badge ap-badge--ok">' . esc_html__( 'Covered', 'autopotamus' ) . '</span></td><td>' . ( $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $cover['title'] ) . '</a>' : esc_html( $cover['title'] ) );
 			} else {
-				echo '<span class="ap-badge ap-badge--warn">' . esc_html__( 'Gap', 'autopotamus' ) . '</span> <a class="button" href="' . esc_url( add_query_arg( 'keyword_id', (int) $row['id'], Menu::url( 'writer' ) ) ) . '">' . esc_html__( 'Write it', 'autopotamus' ) . '</a>';
+				echo '<span class="ap-badge ap-badge--warn">' . esc_html__( 'Gap', 'autopotamus' ) . '</span></td><td><a class="button" href="' . esc_url( add_query_arg( 'keyword_id', (int) $row['id'], Menu::url( 'writer' ) ) ) . '">' . esc_html__( 'Write it', 'autopotamus' ) . '</a>';
 			}
 			echo '</td></tr>';
 		}

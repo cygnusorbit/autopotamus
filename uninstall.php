@@ -24,6 +24,7 @@ delete_option( 'autopotamus_settings' );
 delete_option( 'autopotamus_version' );
 delete_option( 'autopotamus_modules' );
 delete_option( 'autopotamus_secrets' );
+delete_option( 'autopotamus_key_checks' );
 delete_option( 'autopotamus_db_version' );
 wp_clear_scheduled_hook( 'autopotamus_prune_runs' );
 global $wpdb;
@@ -38,6 +39,7 @@ $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopo
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_mail' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_earnings' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_sends' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'autopotamus_popup_views' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, removed on uninstall because the owner opted in.
 delete_option( 'autopotamus_mailer' );
 delete_option( 'autopotamus_mail_errors' );
 delete_option( 'autopotamus_mail_next' );
@@ -54,6 +56,7 @@ delete_transient( 'autopotamus_eng_stats' );
 delete_option( 'autopotamus_api' );
 delete_transient( 'autopotamus_api_once' );
 delete_option( 'autopotamus_lead_fields' );
+delete_option( 'autopotamus_form_match' );
 delete_option( 'autopotamus_segments' );
 delete_option( 'autopotamus_scratch' );
 delete_option( 'autopotamus_adsense_sync' );
@@ -75,6 +78,12 @@ delete_option( 'autopotamus_debug_log' );
 delete_option( 'autopotamus_redirects' );
 delete_option( 'autopotamus_modules_off' );
 delete_option( 'autopotamus_mcp_exposed' );
+delete_option( 'autopotamus_agent_publish' );
+delete_option( 'autopotamus_agent_publish_log_saved' );
+delete_option( 'autopotamus_agent_publish_log_published' );
+delete_post_meta_by_key( '_autopotamus_agent' );
+delete_post_meta_by_key( '_autopotamus_agent_published' );
+delete_option( 'autopotamus_agent_publish_lock' );
 wp_clear_scheduled_hook( 'autopotamus_bulk_tick' );
 delete_option( 'autopotamus_profile' );
 delete_option( 'autopotamus_user_skins' );

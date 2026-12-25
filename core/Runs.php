@@ -152,7 +152,7 @@ final class Runs {
 	public static function page_writing( int $page, int $per_page ): array {
 		global $wpdb;
 		$offset = max( 0, ( max( 1, $page ) - 1 ) * $per_page );
-		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ability IN ('generate_article','refresh_propose') ORDER BY id DESC LIMIT %d OFFSET %d", Db::table( 'runs' ), $per_page, $offset ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ability IN ('generate_article','refresh_propose','draft_save','draft_publish') ORDER BY id DESC LIMIT %d OFFSET %d", Db::table( 'runs' ), $per_page, $offset ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
 		return is_array( $rows ) ? $rows : array();
 	}
 
@@ -161,7 +161,7 @@ final class Runs {
 	 */
 	public static function total_writing(): int {
 		global $wpdb;
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ability IN ('generate_article','refresh_propose')", Db::table( 'runs' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ability IN ('generate_article','refresh_propose','draft_save','draft_publish')", Db::table( 'runs' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin list.
 	}
 
 	/**

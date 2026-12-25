@@ -208,10 +208,10 @@ final class DashboardPage {
 		}
 		$tiles = array(
 			array( __( 'Posts published', 'autopotamus' ), number_format_i18n( Dashboard::published_posts( $days ) ), admin_url( 'edit.php' ) ),
-			array( __( 'Keywords tracked', 'autopotamus' ), number_format_i18n( Keywords::total( 'active' ) ), Menu::url( 'seo_vault' ) ),
+			array( __( 'Keywords tracked', 'autopotamus' ), number_format_i18n( Keywords::total( 'active' ) ), Menu::url( 'keywords' ) ),
 			/* translators: 1: flagged posts, 2: posts checked. */
 			array( __( 'Posts flagged', 'autopotamus' ), sprintf( __( '%1$d of %2$d', 'autopotamus' ), (int) $health['flagged'], (int) $health['total'] ), Menu::url( 'content_health' ) ),
-			array( __( 'New leads', 'autopotamus' ), number_format_i18n( array_sum( Leads::daily( $days ) ) ), Menu::url( 'leads_inbox' ) ),
+			array( __( 'New leads', 'autopotamus' ), number_format_i18n( array_sum( Leads::daily( $days ) ) ), LeadsView::url( 'all' ) ),
 			array( __( 'Social posts published', 'autopotamus' ), number_format_i18n( $social ), add_query_arg( 'status', 'published', Menu::url( 'social_posts' ) ) ),
 			array( __( 'AI cost (USD)', 'autopotamus' ), Budget::format( Runs::cost_since( $since ) ), Menu::url( 'ai_usage' ) ),
 		);
@@ -381,7 +381,7 @@ final class DashboardPage {
 		foreach ( $tiles as $tile ) {
 			echo '<div class="ap-stat"><span class="ap-stat__label">' . esc_html( $tile[0] ) . '</span><span class="ap-stat__value">' . esc_html( (string) $tile[1] ) . '</span></div>';
 		}
-		echo '</div><p class="ap-muted">' . esc_html__( 'Costs are estimates from the prices you entered on Connections. Drafts counts AI drafts that were not rejected.', 'autopotamus' ) . '</p></div>';
+		echo '</div><p class="ap-muted">' . esc_html__( 'Costs are estimates from the model prices on Agents. Drafts counts AI drafts that were not rejected.', 'autopotamus' ) . '</p></div>';
 	}
 
 	/**
@@ -448,7 +448,7 @@ final class DashboardPage {
 			array( __( 'AI provider', 'autopotamus' ), $provider ? $provider->name() . ( $key_ok ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None chosen', 'autopotamus' ), (bool) ( $provider && $key_ok ), 'connections', __( 'The AI service that writes for you. It needs a saved key.', 'autopotamus' ) ),
 			array( __( 'Monthly budget (USD)', 'autopotamus' ), $cap > 0 ? Budget::format( $cap ) : __( 'Not set, so AI does not run', 'autopotamus' ), $cap > 0, 'connections', __( 'The most AI may cost each month. Until you set it, no AI request runs.', 'autopotamus' ) ),
 			array( __( 'Pause all AI', 'autopotamus' ), Settings::get( 'pause_ai' ) ? __( 'On, AI is paused', 'autopotamus' ) : __( 'Off', 'autopotamus' ), ! Settings::get( 'pause_ai' ), 'settings', __( 'A master switch. While it is on, nothing uses AI.', 'autopotamus' ) ),
-			array( __( 'Image source', 'autopotamus' ), isset( $sources[ $source_id ] ) ? (string) ( $sources[ $source_id ]['name'] ?? $source_id ) . ( Images::ready() ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None', 'autopotamus' ), null, 'connections', __( 'Where article pictures come from.', 'autopotamus' ) ),
+			array( __( 'Image source', 'autopotamus' ), isset( $sources[ $source_id ] ) ? (string) ( $sources[ $source_id ]['name'] ?? $source_id ) . ( Images::ready() ? '' : ' (' . __( 'no key saved', 'autopotamus' ) . ')' ) : __( 'None', 'autopotamus' ), null, 'ai_modules', __( 'Where article pictures come from.', 'autopotamus' ) ),
 			array( __( 'SEO plugin fields', 'autopotamus' ), $seo ? implode( ', ', array_map( 'strval', $seo ) ) : __( 'No supported SEO plugin found', 'autopotamus' ), null, 'seo_adapters', __( 'The SEO plugin that Autopotamus writes titles and descriptions into.', 'autopotamus' ) ),
 			/* translators: 1: flagged posts, 2: posts checked. */
 			array( __( 'Content Health', 'autopotamus' ), sprintf( __( '%1$d of %2$d published posts flagged', 'autopotamus' ), $health['flagged'], $health['total'] ), 0 === $health['flagged'], 'content_health', __( 'Published posts that may need a refresh.', 'autopotamus' ) ),

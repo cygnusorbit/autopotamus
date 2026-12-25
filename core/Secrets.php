@@ -14,6 +14,9 @@ final class Secrets {
 
 	public const OPTION = 'autopotamus_secrets';
 
+	/** Result of the last connection test per secret id: ok and time. Holds no key material. */
+	public const CHECKS = 'autopotamus_key_checks';
+
 	/**
 	 * Whether an id is acceptable (lowercase letters, digits, underscore).
 	 *
@@ -41,6 +44,7 @@ final class Secrets {
 		$all        = self::all();
 		$all[ $id ] = $stored;
 		update_option( self::OPTION, $all, false );
+		self::forget_test( $id ); // A new value has not been tested.
 		return true;
 	}
 
@@ -68,6 +72,16 @@ final class Secrets {
 	}
 
 	/**
+	 * The last 4 characters, to show which key is saved. Empty for a missing, unreadable or short (under 12 characters) secret, so little of it is ever revealed.
+	 *
+	 * @param string $id Secret id.
+	 */
+	public static function tail( string $id ): string {
+		$value = self::get( $id );
+		return null !== $value && strlen( $value ) >= 12 ? substr( $value, -4 ) : '';
+	}
+
+	/**
 	 * Remove a secret.
 	 *
 	 * @param string $id Secret id.
@@ -77,6 +91,53 @@ final class Secrets {
 		if ( isset( $all[ $id ] ) ) {
 			unset( $all[ $id ] );
 			update_option( self::OPTION, $all, false );
+		}
+		self::forget_test( $id );
+	}
+
+	/**
+	 * Remember a connection test of a stored secret. A pass or a rejection of the key is kept; any other failure (service not reached) clears the record, because the key was not judged.
+	 *
+	 * @param string $id     Secret id.
+	 * @param array  $result Test result: ok, and rejected when the service refused the key.
+	 */
+	public static function record_test( string $id, array $result ): void {
+		self::forget_test( $id );
+		if ( ! isset( self::all()[ $id ] ) || ( empty( $result['ok'] ) && empty( $result['rejected'] ) ) ) {
+			return;
+		}
+		$checks        = (array) get_option( self::CHECKS, array() );
+		$checks[ $id ] = array(
+			'ok' => ! empty( $result['ok'] ),
+			'at' => time(),
+		);
+		update_option( self::CHECKS, $checks, false );
+	}
+
+	/**
+	 * The last remembered test, or null if the stored value has not been tested.
+	 *
+	 * @param string $id Secret id.
+	 * @return array{ok:bool,at:int}|null
+	 */
+	public static function checked( string $id ): ?array {
+		$checks = (array) get_option( self::CHECKS, array() );
+		return isset( $checks[ $id ]['ok'], $checks[ $id ]['at'] ) ? array(
+			'ok' => (bool) $checks[ $id ]['ok'],
+			'at' => (int) $checks[ $id ]['at'],
+		) : null;
+	}
+
+	/**
+	 * Drop the remembered test of a secret.
+	 *
+	 * @param string $id Secret id.
+	 */
+	private static function forget_test( string $id ): void {
+		$checks = (array) get_option( self::CHECKS, array() );
+		if ( isset( $checks[ $id ] ) ) {
+			unset( $checks[ $id ] );
+			update_option( self::CHECKS, $checks, false );
 		}
 	}
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Autopilot, Careful level: once a day, queue one article request for the Approval Queue. It never writes, publishes or spends anything by itself.
+ * Autopilot: once a day, queue one article request (Careful) or write the draft (Balanced). It publishes only when the owner switched that on and the draft meets the publishing conditions.
  *
  * @package Autopotamus
  */
@@ -20,6 +20,13 @@ final class Autopilot {
 	 * @var bool
 	 */
 	private static $running = false;
+
+	/**
+	 * The draft Autopilot is publishing right now: array( post id, text hash as written ).
+	 *
+	 * @var array{0:int,1:string}|null
+	 */
+	private static $publishing = null;
 
 	/**
 	 * Hook registration.
@@ -77,6 +84,28 @@ final class Autopilot {
 	}
 
 	/**
+	 * May Autopilot publish now instead of waiting for a person?
+	 *
+	 * @param string $id       Ability id.
+	 * @param string $source   admin, rest, mcp or cron.
+	 * @param bool   $running  Autopilot is making this call.
+	 * @param bool   $balanced The Balanced switch is on.
+	 * @param bool   $publish  The publishing switch is on.
+	 */
+	public static function publish_rule( string $id, string $source, bool $running, bool $balanced, bool $publish ): bool {
+		return $running && $balanced && $publish && 'cron' === $source && 'draft_publish' === $id;
+	}
+
+	/**
+	 * Text hash of a draft while Autopilot is publishing it, otherwise null.
+	 *
+	 * @param int $post_id Post id.
+	 */
+	public static function publishing_hash( int $post_id ): ?string {
+		return ( self::$publishing && self::$publishing[0] === $post_id ) ? self::$publishing[1] : null;
+	}
+
+	/**
 	 * Same rule with the live state.
 	 *
 	 * @param string $id     Ability id.
@@ -84,6 +113,9 @@ final class Autopilot {
 	 */
 	public static function runs_directly( string $id, string $source ): bool {
 		if ( self::direct_rule( $id, $source, self::$running, (bool) Settings::get( 'autopilot_balanced' ) ) ) {
+			return true;
+		}
+		if ( self::publish_rule( $id, $source, self::$running, (bool) Settings::get( 'autopilot_balanced' ), (bool) Settings::get( 'autopilot_publish' ) ) ) {
 			return true;
 		}
 		return self::$running && 'cron' === $source && 'approve_draft' === $id && true === apply_filters( 'autopotamus_autopilot_direct', false, $id, $source );
@@ -221,14 +253,28 @@ final class Autopilot {
 		try {
 			$reply = Abilities::run( 'generate_article', array( 'keyword_id' => (int) $keyword['id'] ), 'cron' );
 			if ( ! is_wp_error( $reply ) && Settings::get( 'autopilot_balanced' ) && ! empty( $reply['post_id'] ) ) {
+				$written = get_post( (int) $reply['post_id'] );
+				$hash    = $written ? Versions::post_hash( $written ) : '';
 				do_action( 'autopotamus_autopilot_drafted', (int) $reply['post_id'], $keyword );
+				if ( Settings::get( 'autopilot_publish' ) ) {
+					self::$publishing = array( (int) $reply['post_id'], $hash );
+					$published        = Abilities::run( 'draft_publish', array( 'post_id' => (int) $reply['post_id'] ), 'cron' );
+				}
 			}
 		} finally {
-			self::$running = false;
+			self::$running    = false;
+			self::$publishing = null;
 			wp_set_current_user( $previous );
 		}
 		if ( is_wp_error( $reply ) ) {
 			return self::result( 'error', $reply->get_error_message() );
+		}
+		if ( isset( $published ) ) {
+			if ( is_wp_error( $published ) ) {
+				/* translators: 1: keyword, 2: reason it was not published. */
+				return self::result( 'queued', sprintf( __( 'Wrote a draft for "%1$s". Not published: %2$s', 'autopotamus' ), $keyword['keyword'], $published->get_error_message() ) );
+			}
+			return self::result( 'queued', (string) $published['summary'] );
 		}
 		if ( Settings::get( 'autopilot_balanced' ) ) {
 			/* translators: %s: keyword. */

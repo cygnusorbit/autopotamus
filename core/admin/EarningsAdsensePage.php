@@ -133,7 +133,7 @@ final class EarningsAdsensePage {
 			echo '<p><input type="text" class="large-text code" readonly="readonly" aria-label="' . esc_attr__( 'Redirect address', 'autopotamus' ) . '" value="' . esc_attr( EarningsAdsense::redirect_uri() ) . '" /></p>';
 			echo '<p><label for="ap-as-id">' . esc_html__( 'Client ID', 'autopotamus' ) . '</label><br /><input type="text" id="ap-as-id" class="large-text" name="client_id" autocomplete="off" value="' . esc_attr( $st['client_id'] ) . '" /></p>';
 			echo '<p><label for="ap-as-secret">' . esc_html__( 'Client secret', 'autopotamus' ) . '</label><br /><input type="password" id="ap-as-secret" class="large-text" name="client_secret" autocomplete="off" value="" placeholder="' . esc_attr( EarningsAdsense::has_client() ? __( 'Saved. Leave empty to keep it.', 'autopotamus' ) : '' ) . '" /></p>';
-			echo '<p><button type="submit" class="button">' . esc_html__( 'Save client', 'autopotamus' ) . '</button></p></form>';
+			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save client', 'autopotamus' ) . '</button></p></form>';
 			if ( EarningsAdsense::has_client() ) {
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::CONNECT ) . '" />';
 				wp_nonce_field( self::CONNECT );

@@ -332,7 +332,7 @@ final class ApprovalsPage {
 		}
 		echo wp_kses_post( apply_filters( 'the_content', (string) $post->post_content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
 		echo '</div></div>';
-		echo '<p class="ap-muted">' . esc_html__( 'This is the text as saved. Your theme may style it differently. Nothing is published until you publish it yourself.', 'autopotamus' ) . '</p>';
+		echo '<p class="ap-muted">' . esc_html__( 'This is the text as saved. Your theme may style it differently. It is not published yet.', 'autopotamus' ) . '</p>';
 	}
 
 	/**

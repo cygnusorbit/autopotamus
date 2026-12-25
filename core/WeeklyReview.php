@@ -64,7 +64,7 @@ final class WeeklyReview {
 		$changes = self::changes( 500, $now );
 		$drafts  = 0;
 		foreach ( $changes as $row ) {
-			if ( 'generate_article' === $row['ability'] ) {
+			if ( in_array( $row['ability'], array( 'generate_article', 'draft_save' ), true ) ) {
 				++$drafts;
 			}
 		}

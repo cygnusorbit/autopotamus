@@ -53,6 +53,6 @@ final class ContentSettingsPage {
 		echo '</form>';
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Fixed on purpose', 'autopotamus' ), '', 'info' );
-		echo '<p class="ap-muted">' . esc_html__( 'A new AI article is always a draft and always a post. Nothing is published until you approve it in the Approval Queue and publish it yourself, so there is no setting for the post type or the status.', 'autopotamus' ) . '</p></div>';
+		echo '<p class="ap-muted">' . esc_html__( 'A new AI article is always saved as a draft and always a post, so there is no setting for the post type or the status. You publish it yourself, unless you let your agent publish its own drafts (Settings, MCP and Abilities).', 'autopotamus' ) . '</p></div>';
 	}
 }

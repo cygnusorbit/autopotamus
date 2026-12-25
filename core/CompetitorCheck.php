@@ -12,8 +12,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class CompetitorCheck {
 
-	public const MAX_PAGES = 3;
-	public const MAX_BYTES = 1500000;
+	public const MAX_BYTES    = 1500000;
+	public const TIMEOUT      = 10;
+	public const TIME_BUDGET  = 45; // Seconds for one check, so the screen answers before the server gives up.
 
 	/**
 	 * Figures for one page of HTML. Pure function, no WordPress calls except text helpers.
@@ -108,6 +109,34 @@ final class CompetitorCheck {
 	}
 
 	/**
+	 * Request every address in turn. There is no limit on how many; a request is not started when it could run past the time budget.
+	 *
+	 * @param string[]      $urls    Addresses typed by the owner.
+	 * @param int           $seconds Time budget.
+	 * @param callable|null $fetch   Replaces fetch() in tests.
+	 * @param callable|null $clock   Replaces time() in tests.
+	 * @return array<int,array> One row per address: figures, or url and error.
+	 */
+	public static function fetch_all( array $urls, int $seconds = self::TIME_BUDGET, ?callable $fetch = null, ?callable $clock = null ): array {
+		$fetch = $fetch ?? array( self::class, 'fetch' );
+		$clock = $clock ?? 'time';
+		$start = $clock();
+		$pages = array();
+		foreach ( $urls as $url ) {
+			if ( $clock() - $start + self::TIMEOUT > $seconds ) {
+				$pages[] = array(
+					'url'   => esc_url_raw( $url ),
+					'error' => __( 'Not checked: the time for one check ran out. Check this address again.', 'autopotamus' ),
+				);
+				continue;
+			}
+			$res     = $fetch( $url );
+			$pages[] = is_wp_error( $res ) ? array( 'url' => esc_url_raw( $url ), 'error' => $res->get_error_message() ) : $res;
+		}
+		return $pages;
+	}
+
+	/**
 	 * Request one page and analyse it. Refuses local and private addresses.
 	 *
 	 * @param string $url Address typed by the owner.
@@ -121,7 +150,7 @@ final class CompetitorCheck {
 		$res = wp_safe_remote_get(
 			$url,
 			array(
-				'timeout'             => 10,
+				'timeout'             => self::TIMEOUT,
 				'redirection'         => 3,
 				'limit_response_size' => self::MAX_BYTES,
 				'user-agent'          => 'Autopotamus/' . AUTOPOTAMUS_VERSION . '; ' . home_url(),

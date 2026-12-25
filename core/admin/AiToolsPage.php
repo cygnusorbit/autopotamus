@@ -107,7 +107,7 @@ final class AiToolsPage {
 		Ui::card_head( __( 'Write with AI', 'autopotamus' ), __( 'Uses your AI provider', 'autopotamus' ), 'warn' );
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
 		wp_nonce_field( self::ACTION );
-		echo '<p class="ap-muted">' . esc_html__( 'Your own AI provider writes a draft that is saved as a Template. It is never sent. Only the topic below and your site description from the Setup Wizard go to the provider, never your contacts. The cost counts toward your budget.', 'autopotamus' ) . '</p>';
+		echo '<p class="ap-muted">' . esc_html__( 'Your own AI provider writes a draft that is saved as a Template. It is never sent. Only the topic below and your site description from the Setup Wizard go to the provider, never your leads. The cost counts toward your budget.', 'autopotamus' ) . '</p>';
 		echo '<p><label for="ap-ai-topic">' . esc_html__( 'What is the email about?', 'autopotamus' ) . '</label><br /><input type="text" class="large-text" maxlength="200" id="ap-ai-topic" name="topic" value="" /></p>';
 		foreach ( array( 'goal' => __( 'Kind of email', 'autopotamus' ), 'tone' => __( 'Tone', 'autopotamus' ) ) as $key => $label ) {
 			echo '<p><label for="ap-ai-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label><br /><select id="ap-ai-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '">';

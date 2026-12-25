@@ -106,7 +106,7 @@ final class SettingsIoPage {
 		Notices::show();
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Export settings', 'autopotamus' ), 'JSON', 'info' );
-		echo '<p>' . esc_html__( 'Download your settings as a file to keep or to load on another site. The file holds no API keys, tokens or passwords, no contacts and no email addresses.', 'autopotamus' ) . '</p>';
+		echo '<p>' . esc_html__( 'Download your settings as a file to keep or to load on another site. The file holds no API keys, tokens or passwords, no leads and no email addresses.', 'autopotamus' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::EXPORT ) . '" />';
 		wp_nonce_field( self::EXPORT );

@@ -89,10 +89,10 @@ final class MailTemplatesPage {
 		$items = Mail::all( 'template' );
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Email templates', 'autopotamus' ), number_format_i18n( count( $items ) ) );
-		echo '<p><a class="button button-primary" href="' . esc_url( add_query_arg( 'add', '1', Menu::url( 'leads_templates' ) ) ) . '">' . esc_html__( 'New template', 'autopotamus' ) . '</a> ';
+		echo '<div class="ap-btnrow"><a class="button button-primary" href="' . esc_url( add_query_arg( 'add', '1', Menu::url( 'leads_templates' ) ) ) . '">' . esc_html__( 'New template', 'autopotamus' ) . '</a> ';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-inline"><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
 		wp_nonce_field( self::ACTION );
-		echo '<button type="submit" class="button" name="op" value="defaults">' . esc_html__( 'Install ready templates', 'autopotamus' ) . '</button></form></p>';
+		echo '<button type="submit" class="button" name="op" value="defaults">' . esc_html__( 'Install ready templates', 'autopotamus' ) . '</button></form></div>';
 		if ( ! $items ) {
 			echo '<p class="ap-muted">' . esc_html__( 'No templates yet. Install the six ready ones, or write your own.', 'autopotamus' ) . '</p></div>';
 			return;

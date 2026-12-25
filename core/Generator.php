@@ -89,16 +89,28 @@ final class Generator {
 	public static function check_budget( string $module ): ?\WP_Error {
 		$cap = Budget::cap_micro();
 		if ( $cap < 1 ) {
-			return new \WP_Error( 'autopotamus_budget', __( 'Set a monthly budget on the Connections screen first. AI does not run without one.', 'autopotamus' ) );
+			return new \WP_Error( 'autopotamus_budget', __( 'Set a monthly budget on the Agents screen first. AI does not run without one.', 'autopotamus' ) );
 		}
 		if ( Budget::spent_micro() >= $cap ) {
-			return new \WP_Error( 'autopotamus_budget', __( 'The monthly budget is used up. Raise it on the Connections screen to continue.', 'autopotamus' ) );
+			return new \WP_Error( 'autopotamus_budget', __( 'The monthly budget is used up. Raise it on the Agents screen to continue.', 'autopotamus' ) );
 		}
 		$module_cap = '' !== $module ? Budget::module_cap_micro( $module ) : 0;
 		if ( $module_cap > 0 && Budget::module_spent_micro( $module ) >= $module_cap ) {
 			return new \WP_Error( 'autopotamus_budget', __( 'This module has used its monthly cap. Raise it on the Budget and Limits screen in AI Settings to continue.', 'autopotamus' ) );
 		}
 		return null;
+	}
+
+	/** Smallest reply limit sent to a provider: some models spend reply tokens on reasoning before any text. A limit, not a charge. */
+	public const MIN_REPLY_TOKENS = 2000;
+
+	/**
+	 * The reply limit to send for a task that asked for $max_tokens. Filter autopotamus_min_reply_tokens.
+	 *
+	 * @param int $max_tokens Limit the task asked for.
+	 */
+	public static function reply_room( int $max_tokens ): int {
+		return max( $max_tokens, (int) apply_filters( 'autopotamus_min_reply_tokens', self::MIN_REPLY_TOKENS ) );
 	}
 
 	/**
@@ -110,18 +122,19 @@ final class Generator {
 	 * @return array{text:string,summary:string,log:array<string,mixed>}|\WP_Error
 	 */
 	public static function complete( string $prompt, int $max_tokens, string $module = '' ) {
+		$max_tokens = self::reply_room( $max_tokens );
 		$id       = self::provider_for( $module );
 		$provider = '' !== $id ? Registry::get( $id ) : null;
 		if ( ! $provider ) {
-			return new \WP_Error( 'autopotamus_provider', __( 'Choose a default provider on the Connections screen first.', 'autopotamus' ) );
+			return new \WP_Error( 'autopotamus_provider', __( 'Choose a default provider on the Agents screen first.', 'autopotamus' ) );
 		}
 		$key = Secrets::get( ConnectionsPage::secret_id( $id ) );
 		if ( null === $key ) {
-			return new \WP_Error( 'autopotamus_key', __( 'The default provider has no readable key. Save it again on the Connections screen.', 'autopotamus' ) );
+			return new \WP_Error( 'autopotamus_key', __( 'The default provider has no readable key. Save it again on the Agents screen.', 'autopotamus' ) );
 		}
 		$cfg = Settings::provider_cfg( $id );
 		if ( '' === $cfg['model'] || '' === $cfg['price_in'] || '' === $cfg['price_out'] ) {
-			return new \WP_Error( 'autopotamus_cfg', __( 'Enter the model name and both prices for the default provider on the Connections screen first.', 'autopotamus' ) );
+			return new \WP_Error( 'autopotamus_cfg', __( 'The default provider uses a model with no known price. Enter both prices under Advanced on the Agents screen.', 'autopotamus' ) );
 		}
 		$guard = self::check_budget( $module );
 		if ( $guard ) {

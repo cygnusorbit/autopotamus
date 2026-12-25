@@ -1,6 +1,6 @@
 <?php
 /**
- * Images screen (Content Generation): where article images come from and the settings for AI-generated images. Keys and the image source choice stay on Connections.
+ * Images screen (Content Generation): where article images come from and the settings for AI-generated images. The image source is chosen on Agent Module; keys stay on Agents.
  *
  * @package Autopotamus
  */
@@ -25,21 +25,28 @@ final class ImagesPage {
 		$source_id = (string) Settings::get( 'image_source' );
 		$ready     = Images::ready();
 		echo '<div class="ap-card">';
-		Ui::card_head( __( 'Image source', 'autopotamus' ), isset( $sources[ $source_id ] ) ? ( $ready ? __( 'Ready', 'autopotamus' ) : __( 'Needs setup', 'autopotamus' ) ) : __( 'None', 'autopotamus' ), isset( $sources[ $source_id ] ) ? ( $ready ? 'ok' : 'warn' ) : 'info', Menu::url( 'connections' ) );
+		Ui::card_head( __( 'Image source', 'autopotamus' ), isset( $sources[ $source_id ] ) ? ( $ready ? __( 'Ready', 'autopotamus' ) : __( 'Needs setup', 'autopotamus' ) ) : __( 'None', 'autopotamus' ), isset( $sources[ $source_id ] ) ? ( $ready ? 'ok' : 'warn' ) : 'info', Menu::url( 'ai_modules' ) );
 		echo '<table class="ap-table"><tbody>';
 		echo '<tr><th scope="row">' . esc_html__( 'Source', 'autopotamus' ) . '</th><td>' . esc_html( isset( $sources[ $source_id ] ) ? (string) ( $sources[ $source_id ]['name'] ?? $source_id ) : __( 'None chosen', 'autopotamus' ) ) . '</td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Convert to WebP', 'autopotamus' ) . '</th><td>' . ( Settings::get( 'image_webp' ) ? esc_html__( 'On', 'autopotamus' ) : esc_html__( 'Off', 'autopotamus' ) ) . '</td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Add an image when a draft is created', 'autopotamus' ) . '</th><td>' . ( Settings::get( 'image_auto' ) ? esc_html__( 'On', 'autopotamus' ) : esc_html__( 'Off', 'autopotamus' ) ) . '</td></tr>';
-		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'Choose the source and the two switches on Connections. Pixabay images are licensed stock photos. AI-generated images are made for each draft.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'connections' ) ) . '">' . esc_html__( 'Open Connections', 'autopotamus' ) . '</a></p></div>';
+		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'Choose the source and the two switches on Agent Module. Pixabay images are licensed stock photos. AI-generated images are made for each draft.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'ai_modules' ) ) . '">' . esc_html__( 'Open Agent Module', 'autopotamus' ) . '</a></p></div>';
 
-		echo '<form method="post" action="options.php" class="ap-card">';
-		Ui::card_head( __( 'AI-generated images (OpenAI)', 'autopotamus' ) );
-		settings_fields( Settings::GROUP );
-		echo '<p><label for="ap-ai-image-model">' . esc_html__( 'Image model name', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" id="ap-ai-image-model" name="' . esc_attr( Settings::OPTION ) . '[ai_image_model]" value="' . esc_attr( (string) Settings::get( 'ai_image_model' ) ) . '" spellcheck="false" /></p>';
-		echo '<p><label for="ap-ai-image-price">' . esc_html__( 'Price per image (USD)', 'autopotamus' ) . '</label><br /><input type="number" min="0" step="any" class="small-text" id="ap-ai-image-price" name="' . esc_attr( Settings::OPTION ) . '[ai_image_price]" value="' . esc_attr( (string) Settings::get( 'ai_image_price' ) ) . '" /></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'Use a GPT image model from your OpenAI price page and enter its price for one landscape image. Pressing Add image on a draft sends your OpenAI key, this model name and a prompt built from the draft title to OpenAI, and the cost counts in your monthly budget and the Content Generation cap. It uses the OpenAI key saved on Connections.', 'autopotamus' ) . '</p>';
-		submit_button();
-		echo '</form>';
+		$ai = Images::ai_config( $source_id );
+		if ( 0 === strpos( $source_id, 'ai_' ) && isset( $sources[ $source_id ] ) ) {
+			$key     = 'ai_gemini' === $source_id ? 'gemini_image' : 'ai_image';
+			$default = \Autopotamus\Core\ModelDefaults::images()[ (string) $sources[ $source_id ]['uses_provider'] ] ?? array( 'model' => '', 'price' => '' );
+			echo '<form method="post" action="options.php" class="ap-card">';
+			Ui::card_head( (string) $sources[ $source_id ]['name'] );
+			settings_fields( Settings::GROUP );
+			echo '<p class="ap-muted">' . ( $ai ? esc_html( sprintf( /* translators: 1: model name, 2: price in USD. */ __( 'Uses %1$s. Estimated price per image: $%2$s. It counts in your monthly budget.', 'autopotamus' ), $ai['model'], $ai['price'] ) ) : esc_html__( 'Enter a price for your own model, or clear the model name.', 'autopotamus' ) ) . '</p>';
+			echo '<details' . ( $ai ? '' : ' open' ) . '><summary>' . esc_html__( 'Advanced', 'autopotamus' ) . '</summary><div class="ap-fields">';
+			echo '<p><label for="ap-image-model">' . esc_html__( 'Image model name', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" id="ap-image-model" name="' . esc_attr( Settings::OPTION . '[' . $key . '_model]' ) . '" value="' . esc_attr( (string) Settings::get( $key . '_model' ) ) . '" placeholder="' . esc_attr( $default['model'] ) . '" spellcheck="false" /></p>';
+			echo '<p><label for="ap-image-price">' . esc_html__( 'Price per image (USD)', 'autopotamus' ) . '</label><br /><input type="number" min="0" step="any" class="small-text" id="ap-image-price" name="' . esc_attr( Settings::OPTION . '[' . $key . '_price]' ) . '" value="' . esc_attr( (string) Settings::get( $key . '_price' ) ) . '" placeholder="' . esc_attr( $default['price'] ) . '" /></p>';
+			echo '</div></details>';
+			submit_button();
+			echo '</form>';
+		}
 
 		$spent = \Autopotamus\Core\Runs::cost_since_ability( gmdate( 'Y-m-01 00:00:00' ), 'fetch_image' );
 		echo '<div class="ap-card">';

@@ -1,7 +1,7 @@
 <?php
 /**
  * Setup Wizard shell (plan section 5). Progress is saved in one option on this site; nothing is sent anywhere.
- * Only the environment check and Connections steps do real work now. The other steps are placeholders until the features they set up exist.
+ * Only the environment check and Agents steps do real work now. The other steps are placeholders until the features they set up exist.
  *
  * @package Autopotamus
  */
@@ -43,7 +43,7 @@ final class WizardPage {
 			'rules'       => array( 'title' => __( 'Content rules', 'autopotamus' ), 'core' => true, 'desc' => __( 'Set how many articles you plan each week and how long they should be. The Content Score uses these limits to judge each article.', 'autopotamus' ) ),
 			'leads'       => array( 'title' => __( 'Lead goals', 'autopotamus' ), 'core' => false, 'desc' => __( 'Choose what visitors should do after reading, such as joining your list. This step is not built yet, so you can skip it.', 'autopotamus' ) ),
 			'mode'        => array( 'title' => __( 'AI activity mode', 'autopotamus' ), 'core' => false, 'desc' => __( 'Choose how much the AI may do on its own. This step is not built yet, so you can skip it.', 'autopotamus' ) ),
-			'connections' => array( 'title' => __( 'Connections', 'autopotamus' ), 'core' => true, 'desc' => __( 'See which AI providers have a key saved. Keys are optional now; add one on the Connections screen when you want the AI to write.', 'autopotamus' ) ),
+			'connections' => array( 'title' => __( 'Agents', 'autopotamus' ), 'core' => true, 'desc' => __( 'See which AI providers have a key saved. Keys are optional now; add one on the Agents screen when you want the AI to write.', 'autopotamus' ) ),
 			'detect'      => array( 'title' => __( 'Detect and integrate', 'autopotamus' ), 'core' => false, 'desc' => __( 'Autopotamus will look for SEO and popup plugins you already use and connect to them. This step is not built yet, so you can skip it.', 'autopotamus' ) ),
 			'images'      => array( 'title' => __( 'Images and compliance', 'autopotamus' ), 'core' => false, 'desc' => __( 'Choose where article images come from and confirm their licences. This step is not built yet, so you can skip it.', 'autopotamus' ) ),
 			'scan'        => array( 'title' => __( 'Site scan', 'autopotamus' ), 'core' => false, 'desc' => __( 'Autopotamus will read your existing posts to learn your topics. This step is not built yet, so you can skip it.', 'autopotamus' ) ),
@@ -292,7 +292,7 @@ final class WizardPage {
 				echo '<tr><th scope="row">' . esc_html( $provider->name() ) . '</th><td>' . esc_html( $words[ $state_key ] ?? '' ) . ( $default === (string) $pid ? ' (' . esc_html__( 'default', 'autopotamus' ) . ')' : '' ) . '</td></tr>';
 			}
 			echo '</tbody></table>';
-			echo '<p>' . esc_html__( 'Keys are optional now. Add one on the Connections screen to unlock AI features later.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'connections' ) ) . '">' . esc_html__( 'Open Connections', 'autopotamus' ) . '</a></p>';
+			echo '<p>' . esc_html__( 'Keys are optional now. Add one on the Agents screen to unlock AI features later.', 'autopotamus' ) . ' <a href="' . esc_url( Menu::url( 'connections' ) ) . '">' . esc_html__( 'Open Agents', 'autopotamus' ) . '</a></p>';
 		} elseif ( $is_profile ) {
 			self::profile_fields( $id );
 		} else {

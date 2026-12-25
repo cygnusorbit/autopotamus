@@ -39,7 +39,7 @@ final class CoreModules {
 			),
 			'leads'     => array(
 				'name' => __( 'Leads', 'autopotamus' ),
-				'desc' => __( 'Sign-up forms, inbox, contacts and campaigns. Off removes the sign-up form from your pages. The email send queue and the unsubscribe page keep working so nobody is left unable to unsubscribe.', 'autopotamus' ),
+				'desc' => __( 'Sign-up forms, leads and campaigns. Off removes the sign-up form from your pages. The email send queue and the unsubscribe page keep working so nobody is left unable to unsubscribe.', 'autopotamus' ),
 			),
 		);
 	}

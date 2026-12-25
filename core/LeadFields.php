@@ -16,6 +16,7 @@ final class LeadFields {
 	public const MAX       = 20;
 	public const LABEL_MAX = 60;
 	public const CHOICES   = 20;
+	public const CHOICE_MAX = 60;
 	public const VALUE_MAX = 191;
 
 	/**
@@ -76,7 +77,7 @@ final class LeadFields {
 		$options = array();
 		if ( 'select' === $type || 'radio' === $type ) {
 			foreach ( preg_split( '/\r\n|\r|\n/', $choices ) as $line ) {
-				$line = Leads::cut( trim( sanitize_text_field( $line ) ), 60 );
+				$line = Leads::cut( trim( sanitize_text_field( $line ) ), self::CHOICE_MAX );
 				if ( '' !== $line && ! in_array( $line, $options, true ) ) {
 					$options[] = $line;
 				}

@@ -1,0 +1,3926 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: th\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Social Media"
+msgstr "โซเชียลมีเดีย"
+
+msgid "Accounts, posts, calendar and repurposing. Off stops scheduled posting."
+msgstr "บัญชี โพสต์ ปฏิทิน และการนำเนื้อหามาใช้ซ้ำ หากปิด การโพสต์ตามกำหนดเวลาจะหยุด"
+
+msgid "Revenue Manager"
+msgstr "จัดการรายได้"
+
+msgid "Offers, adverts and AdSense. Off stops adverts and AdSense output on your public pages."
+msgstr "ข้อเสนอ โฆษณา และ AdSense หากปิด โฆษณาและ AdSense บนหน้าสาธารณะของคุณจะหยุดแสดง"
+
+msgid "SEO Manager"
+msgstr "จัดการ SEO"
+
+msgid "Keyword Vault, audits, Search Console, rank tracker and redirects. Off stops the Search Console sync and your redirects."
+msgstr "คลังคีย์เวิร์ด การตรวจสอบ Search Console การติดตามอันดับ และการเปลี่ยนเส้นทาง หากปิด การซิงค์ Search Console และการเปลี่ยนเส้นทางจะหยุด"
+
+msgid "Autopilot"
+msgstr "ระบบอัตโนมัติ"
+
+msgid "The daily automatic article requests. Off stops them."
+msgstr "คำขอสร้างบทความอัตโนมัติประจำวัน หากปิด คำขอเหล่านี้จะหยุด"
+
+msgid "Leads"
+msgstr "ลูกค้าเป้าหมาย"
+
+msgid "Sign-up forms, inbox, contacts and campaigns. Off removes the sign-up form from your pages. The email send queue and the unsubscribe page keep working so nobody is left unable to unsubscribe."
+msgstr "แบบฟอร์มสมัคร กล่องข้อความ รายชื่อติดต่อ และแคมเปญ หากปิด แบบฟอร์มสมัครจะถูกนำออกจากหน้าเว็บ คิวส่งอีเมลและหน้ายกเลิกการรับข่าวสารยังทำงานต่อ เพื่อให้ทุกคนยกเลิกการรับได้"
+
+msgid "Activity Log"
+msgstr "บันทึกกิจกรรม"
+
+msgid "Approval Queue"
+msgstr "คิวรออนุมัติ"
+
+msgid "Offers"
+msgstr "ข้อเสนอ"
+
+msgid "Add an earning"
+msgstr "เพิ่มรายได้"
+
+msgid "Friendly"
+msgstr "เป็นกันเอง"
+
+msgid "Professional"
+msgstr "มืออาชีพ"
+
+msgid "Playful"
+msgstr "สนุกสนาน"
+
+msgid "Own offers and lead magnets"
+msgstr "ข้อเสนอของคุณเองและของแจกเพื่อเก็บรายชื่อ"
+
+msgid "Content Generation"
+msgstr "สร้างเนื้อหา"
+
+msgid "Target country"
+msgstr "ประเทศเป้าหมาย"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Email"
+msgstr "อีเมล"
+
+msgid "Won"
+msgstr "ปิดการขายได้"
+
+msgid "Lost"
+msgstr "ไม่สำเร็จ"
+
+msgid "General"
+msgstr "ทั่วไป"
+
+msgid "Autopotamus"
+msgstr "Autopotamus"
+
+msgid "Images"
+msgstr "รูปภาพ"
+
+msgid "Adverts"
+msgstr "โฆษณา"
+
+msgid "Lists"
+msgstr "รายการ"
+
+msgid "Leads by day"
+msgstr "ลูกค้าเป้าหมายรายวัน"
+
+msgid "Site type"
+msgstr "ประเภทเว็บไซต์"
+
+msgid "Pick the closest match."
+msgstr "เลือกข้อที่ใกล้เคียงที่สุด"
+
+msgid "Blog"
+msgstr "บล็อก"
+
+msgid "Store"
+msgstr "ร้านค้า"
+
+msgid "Local business"
+msgstr "ธุรกิจในพื้นที่"
+
+msgid "Agency client"
+msgstr "ลูกค้าของเอเจนซี"
+
+msgid "Niche"
+msgstr "หัวข้อเฉพาะกลุ่ม"
+
+msgid "The subject your site is about, in a few words."
+msgstr "เรื่องที่เว็บไซต์ของคุณนำเสนอ โดยสรุปสั้น ๆ"
+
+msgid "e.g. dog training for first-time owners"
+msgstr "เช่น การฝึกสุนัขสำหรับผู้เลี้ยงมือใหม่"
+
+msgid "Where most of your readers live."
+msgstr "ประเทศที่ผู้อ่านส่วนใหญ่ของคุณอาศัยอยู่"
+
+msgid "e.g. Thailand"
+msgstr "เช่น ประเทศไทย"
+
+msgid "The language your articles are written in."
+msgstr "ภาษาที่ใช้เขียนบทความของคุณ"
+
+msgid "e.g. English"
+msgstr "เช่น อังกฤษ"
+
+msgid "Audience"
+msgstr "กลุ่มผู้อ่าน"
+
+msgid "Who you write for."
+msgstr "คุณเขียนให้ใครอ่าน"
+
+msgid "e.g. busy parents who want quick, practical tips"
+msgstr "เช่น พ่อแม่ที่ไม่ค่อยมีเวลาและต้องการเคล็ดลับที่ใช้ได้จริง"
+
+msgid "Main outcome"
+msgstr "ผลลัพธ์หลัก"
+
+msgid "What you want your articles to achieve most."
+msgstr "สิ่งที่คุณอยากให้บทความทำได้มากที่สุด"
+
+msgid "Traffic"
+msgstr "ผู้เข้าชม"
+
+msgid "Sales"
+msgstr "ยอดขาย"
+
+msgid "Suggest target keywords for me"
+msgstr "แนะนำคีย์เวิร์ดเป้าหมายให้ฉัน"
+
+msgid "Suggestions are shown for you to review. Nothing is saved without your click."
+msgstr "ระบบจะแสดงคำแนะนำให้คุณตรวจสอบก่อน จะไม่บันทึกจนกว่าคุณจะคลิก"
+
+msgid "Tone"
+msgstr "น้ำเสียง"
+
+msgid "How the writing should feel. Click a word or type your own."
+msgstr "ความรู้สึกของงานเขียนที่ต้องการ คลิกคำที่มีให้หรือพิมพ์เอง"
+
+msgid "e.g. friendly and clear, like a helpful expert"
+msgstr "เช่น เป็นกันเองและชัดเจน เหมือนผู้เชี่ยวชาญที่พร้อมช่วยเหลือ"
+
+msgid "Expert"
+msgstr "ผู้เชี่ยวชาญ"
+
+msgid "Warm"
+msgstr "อบอุ่น"
+
+msgid "Straightforward"
+msgstr "ตรงไปตรงมา"
+
+msgid "Reading level"
+msgstr "ระดับการอ่าน"
+
+msgid "How easy the articles are to read."
+msgstr "บทความควรอ่านง่ายเพียงใด"
+
+msgid "The AI picks a level that suits your topic."
+msgstr "AI จะเลือกระดับที่เหมาะกับหัวข้อของคุณ"
+
+msgid "Short sentences and everyday words, easy for anyone."
+msgstr "ประโยคสั้นและคำที่ใช้ในชีวิตประจำวัน ทุกคนอ่านเข้าใจง่าย"
+
+msgid "Clear and friendly for most readers."
+msgstr "ชัดเจนและเป็นมิตรสำหรับผู้อ่านส่วนใหญ่"
+
+msgid "Longer sentences and specialist terms for expert readers."
+msgstr "ประโยคยาวขึ้นและใช้ศัพท์เฉพาะสำหรับผู้อ่านระดับผู้เชี่ยวชาญ"
+
+msgid "Simple"
+msgstr "ง่าย"
+
+msgid "Advanced"
+msgstr "ขั้นสูง"
+
+msgid "Words to avoid"
+msgstr "คำที่ไม่ให้ใช้"
+
+msgid "Words or phrases the AI should never use. Separate them with commas."
+msgstr "คำหรือวลีที่ AI ห้ามใช้ คั่นด้วยเครื่องหมายจุลภาค"
+
+msgid "e.g. cheap, guaranteed, game-changer"
+msgstr "เช่น ราคาถูก, รับประกันผล, พลิกวงการ"
+
+msgid "game-changer"
+msgstr "game-changer"
+
+msgid "unlock"
+msgstr "unlock"
+
+msgid "delve"
+msgstr "delve"
+
+msgid "revolutionary"
+msgstr "revolutionary"
+
+msgid "cutting-edge"
+msgstr "cutting-edge"
+
+msgid "Articles per week"
+msgstr "บทความต่อสัปดาห์"
+
+msgid "How many new articles you plan to publish each week."
+msgstr "จำนวนบทความใหม่ที่คุณวางแผนจะเผยแพร่ในแต่ละสัปดาห์"
+
+msgid "Minimum words per article"
+msgstr "จำนวนคำขั้นต่ำต่อบทความ"
+
+msgid "The Content Score checks each article length against these two numbers."
+msgstr "คะแนนเนื้อหาจะตรวจความยาวของแต่ละบทความเทียบกับตัวเลขสองค่านี้"
+
+msgid "Maximum words per article"
+msgstr "จำนวนคำสูงสุดต่อบทความ"
+
+msgid "This step has nothing to save."
+msgstr "ขั้นตอนนี้ไม่มีอะไรต้องบันทึก"
+
+msgid "The minimum words must not be above the maximum words. Nothing was saved."
+msgstr "จำนวนคำขั้นต่ำต้องไม่มากกว่าจำนวนคำสูงสุด ยังไม่ได้บันทึกข้อมูล"
+
+msgid "Scheduled"
+msgstr "ตั้งเวลาไว้"
+
+msgid "Published"
+msgstr "เผยแพร่แล้ว"
+
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+msgid "Needs you"
+msgstr "รอคุณดำเนินการ"
+
+msgid "Nothing needs you right now."
+msgstr "ตอนนี้ไม่มีอะไรที่ต้องดำเนินการ"
+
+msgid "Changes made"
+msgstr "การเปลี่ยนแปลงที่ทำแล้ว"
+
+msgid "You do not have permission to do this."
+msgstr "คุณไม่มีสิทธิ์ทำรายการนี้"
+
+msgid "OK"
+msgstr "ตกลง"
+
+msgid "Waiting for approval"
+msgstr "รออนุมัติ"
+
+msgid "Recent activity"
+msgstr "กิจกรรมล่าสุด"
+
+msgid "Time"
+msgstr "เวลา"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "AdSense on your public pages"
+msgstr "AdSense บนหน้าสาธารณะของคุณ"
+
+msgid "On"
+msgstr "เปิด"
+
+msgid "Off"
+msgstr "ปิด"
+
+msgid "Action"
+msgstr "การดำเนินการ"
+
+msgid "Adverts on your public pages"
+msgstr "โฆษณาบนหน้าสาธารณะของคุณ"
+
+msgid "Affigato Offers"
+msgstr "ข้อเสนอจาก Affigato"
+
+msgid "Provider"
+msgstr "ผู้ให้บริการ"
+
+msgid "Not set"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+msgid "Spent this month (USD)"
+msgstr "ใช้ไปเดือนนี้ (USD)"
+
+msgid "Monthly budget (USD)"
+msgstr "งบประมาณรายเดือน (USD)"
+
+msgid "Not set, so AI does not run"
+msgstr "ยังไม่ได้ตั้งค่า AI จึงไม่ทำงาน"
+
+msgid "AI Writer"
+msgstr "นักเขียน AI"
+
+msgid "Key"
+msgstr "คีย์"
+
+msgid "None"
+msgstr "ไม่มี"
+
+msgid "Appearance"
+msgstr "รูปลักษณ์"
+
+msgid "No AI drafts yet."
+msgstr "ยังไม่มีฉบับร่างจาก AI"
+
+msgid "Drafts"
+msgstr "ฉบับร่าง"
+
+msgid "Requests"
+msgstr "คำขอ"
+
+msgid "Article Performance"
+msgstr "ประสิทธิภาพบทความ"
+
+msgid "Requests in the last 7 days"
+msgstr "คำขอในช่วง 7 วันที่ผ่านมา"
+
+msgid "%1$d of %2$d"
+msgstr "%1$d จาก %2$d"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "Add keywords in Keyword Research"
+msgstr "เพิ่มคีย์เวิร์ดในหน้าค้นหาคีย์เวิร์ด"
+
+msgid "Campaigns"
+msgstr "แคมเปญ"
+
+msgid "Open"
+msgstr "เปิดดู"
+
+msgid "People"
+msgstr "ผู้คน"
+
+msgid "Back"
+msgstr "ย้อนกลับ"
+
+msgid "Yes"
+msgstr "ใช่"
+
+msgid "Connections"
+msgstr "การเชื่อมต่อ"
+
+msgid "Image source"
+msgstr "แหล่งรูปภาพ"
+
+msgid "No key saved"
+msgstr "ยังไม่ได้บันทึกคีย์"
+
+msgid "Key saved"
+msgstr "บันทึกคีย์แล้ว"
+
+msgid "Needs attention"
+msgstr "ต้องตรวจสอบ"
+
+msgid "Contacts"
+msgstr "รายชื่อติดต่อ"
+
+msgid "Content Calendar"
+msgstr "ปฏิทินเนื้อหา"
+
+msgid "Finish setup to start writing"
+msgstr "ตั้งค่าให้เสร็จเพื่อเริ่มเขียน"
+
+msgid "AI does not run until you choose a provider and set a monthly budget."
+msgstr "AI จะไม่ทำงานจนกว่าคุณจะเลือกผู้ให้บริการและกำหนดงบประมาณรายเดือน"
+
+msgid "Open the Setup Wizard"
+msgstr "เปิดตัวช่วยตั้งค่า"
+
+msgid "AI providers: %d"
+msgstr "ผู้ให้บริการ AI: %d"
+
+msgid "Email sending: ready"
+msgstr "การส่งอีเมล: พร้อมใช้งาน"
+
+msgid "Email sending: needs setup"
+msgstr "การส่งอีเมล: ต้องตั้งค่าก่อน"
+
+msgid "Search Console: connected"
+msgstr "Search Console: เชื่อมต่อแล้ว"
+
+msgid "Search Console: off"
+msgstr "Search Console: ปิด"
+
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "%d วันที่ผ่านมา"
+
+msgid "Posts published"
+msgstr "บทความที่เผยแพร่"
+
+msgid "Keywords tracked"
+msgstr "คีย์เวิร์ดที่ติดตาม"
+
+msgid "Posts flagged"
+msgstr "บทความที่ถูกตั้งธง"
+
+msgid "New leads"
+msgstr "ลูกค้าเป้าหมายใหม่"
+
+msgid "Social posts published"
+msgstr "โพสต์โซเชียลที่เผยแพร่"
+
+msgid "AI cost (USD)"
+msgstr "ค่าใช้จ่าย AI (USD)"
+
+msgid "AI drafts: %1$d. To review: %2$d."
+msgstr "ฉบับร่างจาก AI: %1$d รอตรวจ: %2$d"
+
+msgid "No account connected."
+msgstr "ยังไม่ได้เชื่อมต่อบัญชี"
+
+msgid "Accounts: %1$d. Waiting for approval: %2$d. Failed: %3$d."
+msgstr "บัญชี: %1$d รออนุมัติ: %2$d ล้มเหลว: %3$d"
+
+msgid "Active offers: %1$d. Advert slots on: %2$d."
+msgstr "ข้อเสนอที่ใช้งาน: %1$d ช่องโฆษณาที่เปิด: %2$d"
+
+msgid "Earned in 30 days: %s."
+msgstr "รายได้ใน 30 วัน: %s"
+
+msgid "Keywords: %1$d. Posts flagged: %2$d of %3$d."
+msgstr "คีย์เวิร์ด: %1$d บทความที่ถูกตั้งธง: %2$d จาก %3$d"
+
+msgid "On. Requests in the last 7 days: %d."
+msgstr "เปิดอยู่ คำขอในช่วง 7 วันที่ผ่านมา: %d"
+
+msgid "Off."
+msgstr "ปิดอยู่"
+
+msgid "New leads: %1$d in the last %2$d days."
+msgstr "ลูกค้าเป้าหมายใหม่: %1$d ในช่วง %2$d วันที่ผ่านมา"
+
+msgid "This month: %1$s of %2$s USD."
+msgstr "เดือนนี้: %1$s จาก %2$s USD"
+
+msgid "No monthly budget set, so AI does not run."
+msgstr "ยังไม่ได้กำหนดงบประมาณรายเดือน AI จึงไม่ทำงาน"
+
+msgid "Setup finished."
+msgstr "ตั้งค่าเสร็จแล้ว"
+
+msgid "Setup not finished."
+msgstr "ยังตั้งค่าไม่เสร็จ"
+
+msgid "Requests waiting for a decision"
+msgstr "คำขอที่รอการตัดสินใจ"
+
+msgid "Drafts to review"
+msgstr "ฉบับร่างที่ต้องตรวจ"
+
+msgid "Drafts edited since approval"
+msgstr "ฉบับร่างที่แก้ไขหลังอนุมัติ"
+
+msgid "Refresh proposals waiting for review"
+msgstr "ข้อเสนอปรับปรุงเนื้อหาที่รอตรวจ"
+
+msgid "Social posts that failed"
+msgstr "โพสต์โซเชียลที่ล้มเหลว"
+
+msgid "Email problems in the last 7 days"
+msgstr "ปัญหาอีเมลในช่วง 7 วันที่ผ่านมา"
+
+msgid "Clear"
+msgstr "เรียบร้อย"
+
+msgid "AI cost this month (USD)"
+msgstr "ค่าใช้จ่าย AI เดือนนี้ (USD)"
+
+msgid "Budget used"
+msgstr "งบประมาณที่ใช้ไป"
+
+msgid "No budget set"
+msgstr "ยังไม่ได้กำหนดงบประมาณ"
+
+msgid "AI calls this month"
+msgstr "จำนวนครั้งที่เรียก AI เดือนนี้"
+
+msgid "AI drafts"
+msgstr "ฉบับร่างจาก AI"
+
+msgid "This month"
+msgstr "เดือนนี้"
+
+msgid "Costs are estimates from the model prices on Connections. Drafts counts AI drafts that were not rejected."
+msgstr "ค่าใช้จ่ายเป็นค่าประมาณจากราคาที่คุณกรอกในหน้าการเชื่อมต่อ จำนวนฉบับร่างนับเฉพาะฉบับร่างจาก AI ที่ไม่ถูกปฏิเสธ"
+
+msgid "AI cost per day for the last %1$d days. Total: %2$s USD."
+msgstr "ค่าใช้จ่าย AI ต่อวันในช่วง %1$d วันที่ผ่านมา รวม: %2$s USD"
+
+msgid "AI cost per day"
+msgstr "ค่าใช้จ่าย AI ต่อวัน"
+
+msgid "No AI cost recorded in the last %d days."
+msgstr "ไม่มีการบันทึกค่าใช้จ่าย AI ในช่วง %d วันที่ผ่านมา"
+
+msgid "%1$s: %2$s USD"
+msgstr "%1$s: %2$s USD"
+
+msgid "AI cost per day (USD)"
+msgstr "ค่าใช้จ่าย AI ต่อวัน (USD)"
+
+msgid "AI provider"
+msgstr "ผู้ให้บริการ AI"
+
+msgid "no key saved"
+msgstr "ยังไม่ได้บันทึกคีย์"
+
+msgid "None chosen"
+msgstr "ยังไม่ได้เลือก"
+
+msgid "The AI service that writes for you. It needs a saved key."
+msgstr "บริการ AI ที่เขียนให้คุณ ต้องบันทึกคีย์ก่อน"
+
+msgid "The most AI may cost each month. Until you set it, no AI request runs."
+msgstr "ค่าใช้จ่าย AI สูงสุดต่อเดือน หากยังไม่กำหนด จะไม่มีคำขอ AI ทำงาน"
+
+msgid "Pause all AI"
+msgstr "หยุด AI ทั้งหมด"
+
+msgid "On, AI is paused"
+msgstr "เปิดอยู่ AI ถูกหยุดชั่วคราว"
+
+msgid "A master switch. While it is on, nothing uses AI."
+msgstr "สวิตช์หลัก ขณะเปิดอยู่จะไม่มีส่วนใดใช้ AI"
+
+msgid "Where article pictures come from."
+msgstr "แหล่งที่มาของรูปภาพประกอบบทความ"
+
+msgid "SEO plugin fields"
+msgstr "ช่องข้อมูลของปลั๊กอิน SEO"
+
+msgid "No supported SEO plugin found"
+msgstr "ไม่พบปลั๊กอิน SEO ที่รองรับ"
+
+msgid "The SEO plugin that Autopotamus writes titles and descriptions into."
+msgstr "ปลั๊กอิน SEO ที่ Autopotamus จะเขียนชื่อเรื่องและคำอธิบายลงไป"
+
+msgid "Content Health"
+msgstr "สุขภาพเนื้อหา"
+
+msgid "%1$d of %2$d published posts flagged"
+msgstr "บทความที่เผยแพร่ถูกตั้งธง %1$d จาก %2$d"
+
+msgid "Published posts that may need a refresh."
+msgstr "บทความที่เผยแพร่แล้วซึ่งอาจต้องปรับปรุง"
+
+msgid "Setup and health"
+msgstr "การตั้งค่าและสุขภาพระบบ"
+
+msgid "A quick check that Autopotamus is ready to work. Each row says what it checks. Open takes you to the screen where you change it."
+msgstr "ตรวจอย่างรวดเร็วว่า Autopotamus พร้อมทำงาน แต่ละแถวบอกว่าตรวจอะไร กด “เปิดดู” เพื่อไปยังหน้าที่ใช้แก้ไข"
+
+msgid "No activity yet."
+msgstr "ยังไม่มีกิจกรรม"
+
+msgid "Summary"
+msgstr "สรุป"
+
+msgid "Open the Activity Log"
+msgstr "เปิดบันทึกกิจกรรม"
+
+msgid "(deleted post)"
+msgstr "(บทความถูกลบแล้ว)"
+
+msgid "Monetization Engine"
+msgstr "ระบบสร้างรายได้"
+
+msgid "Done"
+msgstr "เสร็จแล้ว"
+
+msgid "Open Connections"
+msgstr "เปิดหน้าการเชื่อมต่อ"
+
+msgid "Languages"
+msgstr "ภาษา"
+
+msgid "Writing language for articles and emails"
+msgstr "ภาษาที่ใช้เขียนบทความและอีเมล"
+
+msgid "Not set. The AI uses the language of your site."
+msgstr "ยังไม่ได้ตั้งค่า AI จะใช้ภาษาของเว็บไซต์"
+
+msgid "Site language"
+msgstr "ภาษาของเว็บไซต์"
+
+msgid "Your admin language"
+msgstr "ภาษาหน้าผู้ดูแลของคุณ"
+
+msgid "Autopotamus text translated"
+msgstr "ข้อความของ Autopotamus ได้รับการแปล"
+
+msgid "English only"
+msgstr "ภาษาอังกฤษเท่านั้น"
+
+msgid "Thai comes with the plugin and is still being completed. Other languages come from translate.wordpress.org through WordPress language updates. Articles are written in the writing language above."
+msgstr "ภาษาไทยมาพร้อมกับปลั๊กอินและยังแปลไม่ครบ ภาษาอื่นมาจาก translate.wordpress.org ผ่านการอัปเดตภาษาของ WordPress บทความจะเขียนด้วยภาษาที่ใช้เขียนด้านบน"
+
+msgid "Change the writing language in the Setup Wizard"
+msgstr "เปลี่ยนภาษาที่ใช้เขียนในตัวช่วยตั้งค่า"
+
+msgid "Site language (WordPress Settings)"
+msgstr "ภาษาของเว็บไซต์ (การตั้งค่า WordPress)"
+
+msgid "Your language (Profile)"
+msgstr "ภาษาของคุณ (ข้อมูลส่วนตัว)"
+
+msgid "Period"
+msgstr "ช่วงเวลา"
+
+msgid "No new leads in this period."
+msgstr "ไม่มีลูกค้าเป้าหมายใหม่ในช่วงเวลานี้"
+
+msgid "Link Building"
+msgstr "การสร้างลิงก์"
+
+msgid "Dashboard"
+msgstr "แดชบอร์ด"
+
+msgid "AI Settings"
+msgstr "ตั้งค่า AI"
+
+msgid "Reports"
+msgstr "รายงาน"
+
+msgid "Weekly Review"
+msgstr "สรุปประจำสัปดาห์"
+
+msgid "Revenue Report"
+msgstr "รายงานรายได้"
+
+msgid "Lead Report"
+msgstr "รายงานลูกค้าเป้าหมาย"
+
+msgid "Export"
+msgstr "ส่งออก"
+
+msgid "Bulk and Schedule"
+msgstr "เขียนหลายบทความและตั้งเวลา"
+
+msgid "Templates"
+msgstr "เทมเพลต"
+
+msgid "History"
+msgstr "ประวัติ"
+
+msgid "Keyword Research"
+msgstr "ค้นหาคีย์เวิร์ด"
+
+msgid "Keyword Vault"
+msgstr "คลังคีย์เวิร์ด"
+
+msgid "On-Page Audit"
+msgstr "ตรวจสอบ On-Page"
+
+msgid "SEO Adapters"
+msgstr "ตัวเชื่อมปลั๊กอิน SEO"
+
+msgid "Rules"
+msgstr "กฎ"
+
+msgid "Provider for each Module"
+msgstr "ผู้ให้บริการของแต่ละโมดูล"
+
+msgid "Usage and Cost"
+msgstr "การใช้งานและค่าใช้จ่าย"
+
+msgid "Budget and Limits"
+msgstr "งบประมาณและขีดจำกัด"
+
+msgid "Setup Wizard"
+msgstr "ตัวช่วยตั้งค่า"
+
+msgid "MCP and Abilities"
+msgstr "MCP และความสามารถ"
+
+msgid "API and Webhooks"
+msgstr "API และ Webhook"
+
+msgid "Modules"
+msgstr "โมดูล"
+
+msgid "Performance"
+msgstr "ประสิทธิภาพ"
+
+msgid "Import and Export"
+msgstr "นำเข้าและส่งออก"
+
+msgid "Data and Privacy"
+msgstr "ข้อมูลและความเป็นส่วนตัว"
+
+msgid "Topic Map"
+msgstr "แผนผังหัวข้อ"
+
+msgid "Ranking Health"
+msgstr "สุขภาพอันดับ"
+
+msgid "Rank Tracker"
+msgstr "ติดตามอันดับ"
+
+msgid "Competitor Check"
+msgstr "ตรวจสอบคู่แข่ง"
+
+msgid "Redirects"
+msgstr "การเปลี่ยนเส้นทาง"
+
+msgid "Brand Voice"
+msgstr "น้ำเสียงแบรนด์"
+
+msgid "Tags and Segments"
+msgstr "แท็กและกลุ่ม"
+
+msgid "Custom Fields"
+msgstr "ช่องข้อมูลกำหนดเอง"
+
+msgid "Automations"
+msgstr "ระบบทำงานอัตโนมัติ"
+
+msgid "AI Tools"
+msgstr "เครื่องมือ AI"
+
+msgid "Accounts"
+msgstr "บัญชี"
+
+msgid "Posts"
+msgstr "โพสต์"
+
+msgid "New Post"
+msgstr "โพสต์ใหม่"
+
+msgid "Calendar"
+msgstr "ปฏิทิน"
+
+msgid "Repurpose"
+msgstr "นำมาใช้ซ้ำ"
+
+msgid "Sending (SMTP)"
+msgstr "การส่งอีเมล (SMTP)"
+
+msgid "Lead Capture"
+msgstr "เก็บรายชื่อลูกค้า"
+
+msgid "Lead Inbox"
+msgstr "กล่องลูกค้าเป้าหมาย"
+
+msgid "Affiliate Networks"
+msgstr "เครือข่ายพันธมิตร"
+
+msgid "Advert Manager"
+msgstr "จัดการโฆษณา"
+
+msgid "AdSense"
+msgstr "AdSense"
+
+msgid "Smart Placement"
+msgstr "จัดวางอัจฉริยะ"
+
+msgid "Earnings"
+msgstr "รายได้"
+
+msgid "Debug Log"
+msgstr "บันทึกดีบัก"
+
+msgid "Overview"
+msgstr "ภาพรวม"
+
+msgid "Create"
+msgstr "สร้าง"
+
+msgid "Setup"
+msgstr "เตรียมระบบ"
+
+msgid "Publish"
+msgstr "เผยแพร่"
+
+msgid "Research"
+msgstr "ค้นคว้า"
+
+msgid "Improve"
+msgstr "ปรับปรุง"
+
+msgid "Track"
+msgstr "ติดตาม"
+
+msgid "Capture"
+msgstr "เก็บรายชื่อ"
+
+msgid "Connect"
+msgstr "เชื่อมต่อ"
+
+msgid "Spend"
+msgstr "ค่าใช้จ่าย"
+
+msgid "Site"
+msgstr "เว็บไซต์"
+
+msgid "Maintain"
+msgstr "บำรุงรักษา"
+
+msgid "Refresh proposals"
+msgstr "ข้อเสนอปรับปรุงเนื้อหา"
+
+msgid "More"
+msgstr "เพิ่มเติม"
+
+msgid "Answer a few questions about your site, its topic, readers and writing voice, so the AI writes the way you do. You can change the answers any time."
+msgstr "ตอบคำถามสั้น ๆ เกี่ยวกับเว็บไซต์ หัวข้อ ผู้อ่าน และน้ำเสียง เพื่อให้ AI เขียนในแบบของคุณ เปลี่ยนคำตอบได้ทุกเมื่อ"
+
+msgid "Switch whole parts of Autopotamus on or off. Off hides its screens and stops its background work. Nothing is deleted."
+msgstr "เปิดหรือปิด Autopotamus เป็นส่วน ๆ การปิดจะซ่อนหน้าจอและหยุดงานเบื้องหลัง ไม่มีการลบข้อมูล"
+
+msgid "See what Autopotamus adds to your public pages and which scheduled jobs it runs, so you can keep the site fast. Read only."
+msgstr "ดูว่า Autopotamus เพิ่มอะไรในหน้าสาธารณะและรันงานตามเวลาใดบ้าง เพื่อให้เว็บไซต์เร็วอยู่เสมอ (ดูได้อย่างเดียว)"
+
+msgid "Shows the language the AI writes in, your site and admin language, and whether Autopotamus itself is translated."
+msgstr "แสดงภาษาที่ AI ใช้เขียน ภาษาของเว็บไซต์และหน้าผู้ดูแล และสถานะการแปลของ Autopotamus"
+
+msgid "Pick a skin (colours and page layout), dark mode and compact spacing, or make your own skin."
+msgstr "เลือกสกิน (สีและเค้าโครงหน้า) โหมดมืด และระยะห่างแบบกระชับ หรือสร้างสกินของคุณเอง"
+
+msgid "Choose what an outside AI assistant may ask this site to do, and see how to connect one. Everything is off until you switch it on."
+msgstr "เลือกว่าผู้ช่วย AI ภายนอกขอให้เว็บไซต์นี้ทำอะไรได้บ้าง และดูวิธีเชื่อมต่อ ทุกอย่างปิดไว้จนกว่าคุณจะเปิด"
+
+msgid "Let your other tools read the site status and add leads with a key. Off until you switch it on."
+msgstr "ให้เครื่องมืออื่นของคุณอ่านสถานะเว็บไซต์และเพิ่มลูกค้าเป้าหมายด้วยคีย์ ปิดไว้จนกว่าคุณจะเปิด"
+
+msgid "Checks that the background jobs run, shows when each runs next, and lets you run them now."
+msgstr "ตรวจว่างานเบื้องหลังทำงาน แสดงเวลารันครั้งถัดไป และให้คุณสั่งรันทันที"
+
+msgid "Errors and failed runs, kept while WordPress debugging is on. Filter them by level and module, or clear them."
+msgstr "ข้อผิดพลาดและการทำงานที่ล้มเหลว เก็บไว้ขณะเปิดโหมดดีบักของ WordPress กรองตามระดับและโมดูล หรือล้างข้อมูลได้"
+
+msgid "Download your settings as a file, or load a file on another site. Keys, passwords and contacts are never included."
+msgstr "ดาวน์โหลดการตั้งค่าเป็นไฟล์ หรือโหลดไฟล์ในเว็บไซต์อื่น ไม่รวมคีย์ รหัสผ่าน และรายชื่อติดต่อ"
+
+msgid "How long the Activity Log is kept, what Autopotamus stores, and links to the WordPress tools for exporting or erasing personal data."
+msgstr "ระยะเวลาเก็บบันทึกกิจกรรม ข้อมูลที่ Autopotamus จัดเก็บ และลิงก์ไปยังเครื่องมือของ WordPress สำหรับส่งออกหรือลบข้อมูลส่วนบุคคล"
+
+msgid "The main switches: pause all AI, and delete all Autopotamus data when the plugin is deleted."
+msgstr "สวิตช์หลัก: หยุด AI ทั้งหมด และลบข้อมูล Autopotamus ทั้งหมดเมื่อลบปลั๊กอิน"
+
+msgid "How Autopotamus looks and which parts run."
+msgstr "รูปลักษณ์ของ Autopotamus และส่วนที่เปิดใช้งาน"
+
+msgid "Let other tools and AI assistants work with this site."
+msgstr "ให้เครื่องมือและผู้ช่วย AI อื่นทำงานร่วมกับเว็บไซต์นี้"
+
+msgid "Keep an eye on it and look after your data."
+msgstr "คอยตรวจดูระบบและดูแลข้อมูลของคุณ"
+
+msgid "AI cost, last 7 days (USD)"
+msgstr "ค่าใช้จ่าย AI ใน 7 วันที่ผ่านมา (USD)"
+
+msgid "AI calls"
+msgstr "จำนวนครั้งที่เรียก AI"
+
+msgid "Drafts created"
+msgstr "ฉบับร่างที่สร้าง"
+
+msgid "Active keywords"
+msgstr "คีย์เวิร์ดที่ใช้งาน"
+
+msgid "Archived keywords"
+msgstr "คีย์เวิร์ดที่เก็บถาวร"
+
+msgid "Newest keywords"
+msgstr "คีย์เวิร์ดล่าสุด"
+
+msgid "No keywords yet."
+msgstr "ยังไม่มีคีย์เวิร์ด"
+
+msgid "Quick actions"
+msgstr "ทางลัด"
+
+msgid "Research keywords"
+msgstr "ค้นคว้าคีย์เวิร์ด"
+
+msgid "Audit a post"
+msgstr "ตรวจสอบบทความ"
+
+msgid "Check content health"
+msgstr "ตรวจสุขภาพเนื้อหา"
+
+msgid "Active offers"
+msgstr "ข้อเสนอที่ใช้งาน"
+
+msgid "Affiliate links"
+msgstr "ลิงก์พันธมิตร"
+
+msgid "Networks switched on"
+msgstr "เครือข่ายที่เปิดใช้"
+
+msgid "Slots switched on"
+msgstr "ช่องโฆษณาที่เปิดใช้"
+
+msgid "AdSense units switched on"
+msgstr "หน่วยโฆษณา AdSense ที่เปิดใช้"
+
+msgid "Earnings, last 30 days"
+msgstr "รายได้ใน 30 วันที่ผ่านมา"
+
+msgid "Not enough data"
+msgstr "ข้อมูลยังไม่พอ"
+
+msgid "Open the Revenue Report"
+msgstr "เปิดรายงานรายได้"
+
+msgid "No earnings yet. Type them in, import a CSV file from your network, or let another tool add them. Nothing is guessed."
+msgstr "ยังไม่มีข้อมูลรายได้ พิมพ์เอง นำเข้าไฟล์ CSV จากเครือข่ายของคุณ หรือให้เครื่องมืออื่นเพิ่มให้ ระบบไม่เดาตัวเลขเอง"
+
+msgid "Add an offer"
+msgstr "เพิ่มข้อเสนอ"
+
+msgid "Add an earning (optional)"
+msgstr "เพิ่มรายได้ (ไม่บังคับ)"
+
+msgid "Switch on a network"
+msgstr "เปิดใช้เครือข่าย"
+
+msgid "Make a group of offers"
+msgstr "สร้างกลุ่มข้อเสนอ"
+
+msgid "Make a slot and switch it on"
+msgstr "สร้างช่องโฆษณาและเปิดใช้"
+
+msgid "Switch adverts on for your posts"
+msgstr "เปิดโฆษณาในบทความของคุณ"
+
+msgid "Add an AdSense unit (optional)"
+msgstr "เพิ่มหน่วยโฆษณา AdSense (ไม่บังคับ)"
+
+msgid "Switch AdSense on for your posts (optional)"
+msgstr "เปิด AdSense ในบทความของคุณ (ไม่บังคับ)"
+
+msgid "Setup progress"
+msgstr "ความคืบหน้าการตั้งค่า"
+
+msgid "%1$d of %2$d done"
+msgstr "เสร็จแล้ว %1$d จาก %2$d"
+
+msgid "To do"
+msgstr "ต้องทำ"
+
+msgid "AI calls, last 7 days"
+msgstr "จำนวนครั้งที่เรียก AI ใน 7 วันที่ผ่านมา"
+
+msgid "Providers"
+msgstr "ผู้ให้บริการ"
+
+msgid "Role"
+msgstr "บทบาท"
+
+msgid "Saved"
+msgstr "บันทึกแล้ว"
+
+msgid "Not saved"
+msgstr "ยังไม่บันทึก"
+
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+msgid "No account yet"
+msgstr "ยังไม่มีบัญชี"
+
+msgid "Connect a Facebook Page, an Instagram account or an X account first. Counts appear here once posts exist."
+msgstr "เชื่อมต่อเพจ Facebook บัญชี Instagram หรือบัญชี X ก่อน ตัวเลขจะแสดงที่นี่เมื่อมีโพสต์แล้ว"
+
+msgid "Connect an account"
+msgstr "เชื่อมต่อบัญชี"
+
+msgid "Posts by account"
+msgstr "จำนวนโพสต์ตามบัญชี"
+
+msgid "No account is connected."
+msgstr "ไม่มีบัญชีที่เชื่อมต่อ"
+
+msgid "Account"
+msgstr "บัญชี"
+
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgid "Sign-ups from your social links"
+msgstr "การสมัครจากลิงก์โซเชียลของคุณ"
+
+msgid "No sign-up came through a tagged social link in this period. Link tags are added to posts that have a link while \"Add link tags\" is on in Settings."
+msgstr "ไม่มีการสมัครผ่านลิงก์โซเชียลที่ติดแท็กในช่วงเวลานี้ ระบบจะเพิ่มแท็กให้โพสต์ที่มีลิงก์ขณะเปิด “Add link tags” ในการตั้งค่า"
+
+msgid "Likes, reach and clicks on the networks are not read yet; Autopotamus counts only what it posted and the sign-ups it can see on your own site."
+msgstr "ยังไม่ได้อ่านจำนวนไลก์ การเข้าถึง และคลิกจากเครือข่าย Autopotamus นับเฉพาะสิ่งที่ตนโพสต์และการสมัครที่เห็นบนเว็บไซต์ของคุณ"
+
+msgid "Leads in total"
+msgstr "ลูกค้าเป้าหมายทั้งหมด"
+
+msgid "New, not yet contacted"
+msgstr "ใหม่ ยังไม่ได้ติดต่อ"
+
+msgid "No leads yet"
+msgstr "ยังไม่มีลูกค้าเป้าหมาย"
+
+msgid "Leads appear here once visitors use your sign-up form. Switch the form on in Lead Capture, or place it yourself with a shortcode."
+msgstr "ลูกค้าเป้าหมายจะแสดงที่นี่เมื่อผู้เข้าชมใช้แบบฟอร์มสมัคร เปิดแบบฟอร์มในหน้าเก็บรายชื่อลูกค้า หรือวางเองด้วย shortcode"
+
+msgid "Set up the form"
+msgstr "ตั้งค่าแบบฟอร์ม"
+
+msgid "Day (UTC)"
+msgstr "วันที่ (UTC)"
+
+msgid "Top articles"
+msgstr "บทความยอดนิยม"
+
+msgid "No lead came from an article in this period."
+msgstr "ไม่มีลูกค้าเป้าหมายที่มาจากบทความในช่วงเวลานี้"
+
+msgid "Top keywords"
+msgstr "คีย์เวิร์ดยอดนิยม"
+
+msgid "No lead carries a keyword in this period."
+msgstr "ไม่มีลูกค้าเป้าหมายที่มีคีย์เวิร์ดในช่วงเวลานี้"
+
+msgid "Modules saved."
+msgstr "บันทึกโมดูลแล้ว"
+
+msgid "Turn off a module you do not use. Its screens leave the menu and its public or scheduled work stops. Nothing is deleted, so turning it on again brings everything back. Dashboard, Content Generation, AI Settings and Settings are always on."
+msgstr "ปิดโมดูลที่คุณไม่ใช้ หน้าจอจะหายจากเมนูและงานสาธารณะหรืองานตามเวลาจะหยุด ไม่มีการลบข้อมูล เปิดใหม่แล้วทุกอย่างจะกลับมา แดชบอร์ด สร้างเนื้อหา ตั้งค่า AI และการตั้งค่าเปิดอยู่เสมอ"
+
+msgid "Add-on modules"
+msgstr "โมดูลเสริม"
+
+msgid "Modules that an add-on plugin brings. Each one is off until you switch it on."
+msgstr "โมดูลที่มาจากปลั๊กอินเสริม แต่ละโมดูลปิดอยู่จนกว่าคุณจะเปิด"
+
+msgid "Save modules"
+msgstr "บันทึกโมดูล"
+
+msgid "You do not have permission to view this page."
+msgstr "คุณไม่มีสิทธิ์ดูหน้านี้"
+
+msgid "Documentation"
+msgstr "คู่มือ"
+
+msgid "Support"
+msgstr "ฝ่ายสนับสนุน"
+
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+msgid "Environment check"
+msgstr "ตรวจสอบสภาพแวดล้อม"
+
+msgid "Autopotamus checks that your site can run it. Nothing to fill in. If a row shows a problem, fix it first, then press Next."
+msgstr "Autopotamus ตรวจว่าเว็บไซต์ของคุณรันระบบได้ ไม่ต้องกรอกอะไร หากแถวใดมีปัญหาให้แก้ก่อน แล้วกด “ถัดไป”"
+
+msgid "Business basics"
+msgstr "ข้อมูลพื้นฐานของธุรกิจ"
+
+msgid "Tell Autopotamus about your site. The AI uses your answers to pick topics and write for the right readers. Fill in what you know; you can change it any time."
+msgstr "บอก Autopotamus เกี่ยวกับเว็บไซต์ของคุณ AI จะใช้คำตอบเลือกหัวข้อและเขียนให้ตรงกลุ่มผู้อ่าน กรอกเท่าที่ทราบ แก้ไขได้ทุกเมื่อ"
+
+msgid "Goal"
+msgstr "เป้าหมาย"
+
+msgid "Choose what your articles should achieve most. This decides which topics the AI suggests first."
+msgstr "เลือกสิ่งที่อยากให้บทความทำได้มากที่สุด ข้อนี้กำหนดว่า AI จะแนะนำหัวข้อใดก่อน"
+
+msgid "Brand voice"
+msgstr "น้ำเสียงแบรนด์"
+
+msgid "Describe how your articles should sound. The AI follows this in every article. The Brand Voice screen has the same settings."
+msgstr "อธิบายว่าบทความควรมีน้ำเสียงอย่างไร AI จะทำตามในทุกบทความ หน้าน้ำเสียงแบรนด์มีการตั้งค่าเดียวกัน"
+
+msgid "Content rules"
+msgstr "กฎของเนื้อหา"
+
+msgid "Set how many articles you plan each week and how long they should be. The Content Score uses these limits to judge each article."
+msgstr "กำหนดจำนวนบทความต่อสัปดาห์และความยาว คะแนนเนื้อหาใช้ค่าเหล่านี้ประเมินแต่ละบทความ"
+
+msgid "Lead goals"
+msgstr "เป้าหมายลูกค้า"
+
+msgid "Choose what visitors should do after reading, such as joining your list. This step is not built yet, so you can skip it."
+msgstr "เลือกสิ่งที่อยากให้ผู้อ่านทำหลังอ่าน เช่น สมัครรับข่าวสาร ขั้นตอนนี้ยังไม่ได้สร้าง จึงข้ามได้"
+
+msgid "AI activity mode"
+msgstr "โหมดการทำงานของ AI"
+
+msgid "Choose how much the AI may do on its own. This step is not built yet, so you can skip it."
+msgstr "เลือกว่า AI ทำเองได้มากเพียงใด ขั้นตอนนี้ยังไม่ได้สร้าง จึงข้ามได้"
+
+msgid "See which AI providers have a key saved. Keys are optional now; add one on the Connections screen when you want the AI to write."
+msgstr "ดูว่าผู้ให้บริการ AI รายใดบันทึกคีย์แล้ว ตอนนี้ยังไม่จำเป็นต้องใส่คีย์ เพิ่มได้ในหน้าการเชื่อมต่อเมื่อต้องการให้ AI เขียน"
+
+msgid "Detect and integrate"
+msgstr "ตรวจหาและเชื่อมต่อ"
+
+msgid "Autopotamus will look for SEO and popup plugins you already use and connect to them. This step is not built yet, so you can skip it."
+msgstr "Autopotamus จะค้นหาปลั๊กอิน SEO และป๊อปอัปที่คุณใช้อยู่แล้วเชื่อมต่อ ขั้นตอนนี้ยังไม่ได้สร้าง จึงข้ามได้"
+
+msgid "Images and compliance"
+msgstr "รูปภาพและข้อกำหนด"
+
+msgid "Choose where article images come from and confirm their licences. This step is not built yet, so you can skip it."
+msgstr "เลือกแหล่งรูปภาพของบทความและยืนยันสิทธิ์การใช้งาน ขั้นตอนนี้ยังไม่ได้สร้าง จึงข้ามได้"
+
+msgid "Site scan"
+msgstr "สแกนเว็บไซต์"
+
+msgid "Autopotamus will read your existing posts to learn your topics. This step is not built yet, so you can skip it."
+msgstr "Autopotamus จะอ่านบทความเดิมเพื่อเรียนรู้หัวข้อของคุณ ขั้นตอนนี้ยังไม่ได้สร้าง จึงข้ามได้"
+
+msgid "Quick picks"
+msgstr "ตัวเลือกด่วน"
+
+msgid "Setup is finished. You can run the wizard again at any time."
+msgstr "ตั้งค่าเสร็จแล้ว เรียกตัวช่วยตั้งค่าใหม่ได้ทุกเมื่อ"
+
+msgid "Run the wizard again"
+msgstr "เรียกตัวช่วยตั้งค่าอีกครั้ง"
+
+msgid "Step %1$d of %2$d: %3$s"
+msgstr "ขั้นตอนที่ %1$d จาก %2$d: %3$s"
+
+msgid "%d check needs attention."
+msgid_plural "%d checks need attention."
+msgstr[0] "มี %d รายการที่ต้องตรวจสอบ"
+
+msgid "All checks passed."
+msgstr "ผ่านการตรวจสอบทั้งหมด"
+
+msgid "Key cannot be read, enter it again"
+msgstr "อ่านคีย์ไม่ได้ กรุณาใส่ใหม่"
+
+msgid "default"
+msgstr "ค่าเริ่มต้น"
+
+msgid "Keys are optional now. Add one on the Connections screen to unlock AI features later."
+msgstr "ยังไม่จำเป็นต้องใส่คีย์ เพิ่มในหน้าการเชื่อมต่อเพื่อใช้ความสามารถ AI ในภายหลัง"
+
+msgid "This step is added when the feature it sets up is built. You can skip it for now."
+msgstr "ขั้นตอนนี้จะเพิ่มเมื่อสร้างความสามารถที่เกี่ยวข้องแล้ว ตอนนี้ข้ามได้"
+
+msgid "Save and continue"
+msgstr "บันทึกและไปต่อ"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Save and finish"
+msgstr "บันทึกและเสร็จสิ้น"
+
+msgid "Finish"
+msgstr "เสร็จสิ้น"
+
+msgid "Quick start: %1$d steps, just what you need to begin. Advanced adds %2$d more steps: %3$s."
+msgstr "เริ่มแบบด่วน: %1$d ขั้นตอน เท่าที่จำเป็นในการเริ่มต้น โหมดขั้นสูงเพิ่มอีก %2$d ขั้นตอน: %3$s"
+
+msgid "Advanced: all %1$d steps, including the optional ones. Quick start keeps only the %2$d steps you need to begin."
+msgstr "ขั้นสูง: ครบ %1$d ขั้นตอน รวมขั้นตอนที่ไม่บังคับ โหมดเริ่มแบบด่วนมีเพียง %2$d ขั้นตอนที่จำเป็น"
+
+msgid "Switch to Advanced"
+msgstr "สลับเป็นโหมดขั้นสูง"
+
+msgid "Switch to Quick start"
+msgstr "สลับเป็นโหมดเริ่มแบบด่วน"
+
+msgid "That request was not found. It may be older than 90 days."
+msgstr "ไม่พบคำขอนั้น อาจเก่ากว่า 90 วัน"
+
+msgid "That request was already decided."
+msgstr "คำขอนั้นตัดสินใจไปแล้ว"
+
+msgid "That request was not found or was already decided."
+msgstr "ไม่พบคำขอนั้นหรือตัดสินใจไปแล้ว"
+
+msgid "The keyword is gone or archived."
+msgstr "คีย์เวิร์ดถูกลบหรือเก็บถาวรแล้ว"
+
+msgid "The keyword already has a draft or a waiting request."
+msgstr "คีย์เวิร์ดนี้มีฉบับร่างหรือคำขอที่รออยู่แล้ว"
+
+msgid "Request filed in the Approval Queue."
+msgstr "ส่งคำขอเข้าคิวรออนุมัติแล้ว"
+
+msgid "No keyword is saved with this draft."
+msgstr "ฉบับร่างนี้ไม่มีคีย์เวิร์ดที่บันทึกไว้"
+
+msgid "Keyword in the title"
+msgstr "มีคีย์เวิร์ดในชื่อเรื่อง"
+
+msgid "Keyword in the opening"
+msgstr "มีคีย์เวิร์ดในช่วงเปิดเรื่อง"
+
+msgid "Keyword in a heading"
+msgstr "มีคีย์เวิร์ดในหัวข้อ"
+
+msgid "Set the minimum and maximum words in the Setup Wizard (Content rules) to check the length."
+msgstr "กำหนดจำนวนคำขั้นต่ำและสูงสุดในตัวช่วยตั้งค่า (กฎของเนื้อหา) เพื่อตรวจความยาว"
+
+msgid "%1$d words; your range is %2$d to %3$d."
+msgstr "%1$d คำ ช่วงที่กำหนดคือ %2$d ถึง %3$d"
+
+msgid "Length within your range"
+msgstr "ความยาวอยู่ในช่วงที่กำหนด"
+
+msgid "Sub-headings"
+msgstr "หัวข้อย่อย"
+
+msgid "%1$d found; aim for at least %2$d."
+msgstr "พบ %1$d ควรมีอย่างน้อย %2$d"
+
+msgid "Not enough sentence ends to measure."
+msgstr "จุดจบประโยคไม่พอสำหรับการวัด"
+
+msgid "Average %s words per sentence."
+msgstr "เฉลี่ย %s คำต่อประโยค"
+
+msgid "Readable sentence length"
+msgstr "ความยาวประโยคอ่านง่าย"
+
+msgid "No repeated paragraphs"
+msgstr "ไม่มีย่อหน้าซ้ำ"
+
+msgid "%d repeated paragraphs."
+msgstr "ย่อหน้าซ้ำ %d ย่อหน้า"
+
+msgid "No similar post on this keyword"
+msgstr "ไม่มีบทความอื่นที่คล้ายกันสำหรับคีย์เวิร์ดนี้"
+
+msgid "Another post already targets this keyword."
+msgstr "มีบทความอื่นใช้คีย์เวิร์ดนี้อยู่แล้ว"
+
+msgid "AI-generated (OpenAI)"
+msgstr "สร้างด้วย AI (OpenAI)"
+
+msgid "OpenAI did not accept the key for images."
+msgstr "OpenAI ไม่ยอมรับคีย์สำหรับรูปภาพ"
+
+msgid "OpenAI says too many requests were sent or the limit is reached. Try again later."
+msgstr "OpenAI แจ้งว่าส่งคำขอมากเกินไปหรือถึงขีดจำกัดแล้ว ลองใหม่ภายหลัง"
+
+msgid "OpenAI answered the image request with HTTP %d. Check the image model name."
+msgstr "OpenAI ตอบคำขอรูปภาพด้วย HTTP %d ตรวจสอบชื่อโมเดลรูปภาพ"
+
+msgid "OpenAI sent no picture. Use a GPT image model: other models answer with a web address, which Autopotamus does not fetch."
+msgstr "OpenAI ไม่ได้ส่งรูปมา ใช้โมเดลภาพ GPT: โมเดลอื่นตอบเป็นที่อยู่เว็บ ซึ่ง Autopotamus ไม่ดึงข้อมูล"
+
+msgid "The picture from OpenAI could not be read."
+msgstr "อ่านรูปจาก OpenAI ไม่ได้"
+
+msgid "The picture from OpenAI is not a PNG, JPEG or WebP file."
+msgstr "รูปจาก OpenAI ไม่ใช่ไฟล์ PNG, JPEG หรือ WebP"
+
+msgid "%s did not accept the key."
+msgstr "%s ไม่ยอมรับคีย์"
+
+msgid "%s says too many requests were sent. Wait a minute and try again."
+msgstr "%s แจ้งว่าส่งคำขอมากเกินไป รอหนึ่งนาทีแล้วลองใหม่"
+
+msgid "%1$s answered with HTTP %2$d."
+msgstr "%1$s ตอบด้วย HTTP %2$d"
+
+msgid "%s sent an answer that could not be read."
+msgstr "%s ส่งคำตอบที่อ่านไม่ได้"
+
+msgid "%s accepted the key."
+msgstr "%s ยอมรับคีย์แล้ว"
+
+msgid "Could not reach Pixabay: %s"
+msgstr "ติดต่อ Pixabay ไม่ได้: %s"
+
+msgid "Add a licensed image to an AI draft"
+msgstr "เพิ่มรูปภาพที่มีสิทธิ์ใช้งานให้ฉบับร่าง AI"
+
+msgid "Add an image to \"%s\""
+msgstr "เพิ่มรูปให้ “%s”"
+
+msgid "Images are only added to drafts."
+msgstr "เพิ่มรูปได้เฉพาะฉบับร่าง"
+
+msgid "This draft already has a featured image."
+msgstr "ฉบับร่างนี้มีภาพหน้าปกแล้ว"
+
+msgid "Choose an image source and save its key on the Connections screen first."
+msgstr "เลือกแหล่งรูปภาพและบันทึกคีย์ในหน้าการเชื่อมต่อก่อน"
+
+msgid "The keyword or the key could not be read."
+msgstr "อ่านคีย์เวิร์ดหรือคีย์ไม่ได้"
+
+msgid "Pixabay has no new usable image for \"%s\"."
+msgstr "Pixabay ไม่มีรูปใหม่ที่ใช้ได้สำหรับ “%s”"
+
+msgid "The image could not be downloaded: %s"
+msgstr "ดาวน์โหลดรูปไม่ได้: %s"
+
+msgid "Added a Pixabay image to \"%s\". It is the featured image."
+msgstr "เพิ่มรูปจาก Pixabay ให้ “%s” เป็นภาพหน้าปกแล้ว"
+
+msgid "Converted to WebP."
+msgstr "แปลงเป็น WebP แล้ว"
+
+msgid "The image could not be set as the featured image, so it was removed."
+msgstr "ตั้งรูปเป็นภาพหน้าปกไม่ได้ จึงลบรูปออก"
+
+msgid "Save your OpenAI key on Connections and enter the image model and the price per image on the Images screen first."
+msgstr "บันทึกคีย์ OpenAI ในหน้าการเชื่อมต่อ แล้วใส่ชื่อโมเดลรูปภาพและราคาต่อรูปในหน้ารูปภาพก่อน"
+
+msgid "Could not reach OpenAI: %s"
+msgstr "ติดต่อ OpenAI ไม่ได้: %s"
+
+msgid "The picture could not be saved on this server. The image was still charged by OpenAI."
+msgstr "บันทึกรูปลงเซิร์ฟเวอร์ไม่ได้ แต่ OpenAI คิดค่ารูปแล้ว"
+
+msgid "Made an AI image for \"%s\". It is the featured image."
+msgstr "สร้างรูปด้วย AI ให้ “%s” เป็นภาพหน้าปกแล้ว"
+
+msgid "AI-generated image"
+msgstr "รูปภาพที่สร้างด้วย AI"
+
+msgid "Image by %s on Pixabay"
+msgstr "รูปโดย %s บน Pixabay"
+
+msgid "Image from Pixabay"
+msgstr "รูปจาก Pixabay"
+
+msgid "Apply a saved refresh proposal to a post"
+msgstr "นำข้อเสนอปรับปรุงที่บันทึกไว้ไปใช้กับบทความ"
+
+msgid "Discard a saved refresh proposal"
+msgstr "ทิ้งข้อเสนอปรับปรุงที่บันทึกไว้"
+
+msgid "Prepare a refresh proposal for a post"
+msgstr "เตรียมข้อเสนอปรับปรุงสำหรับบทความ"
+
+msgid "Refresh proposal for \"%s\". The post is not changed."
+msgstr "ข้อเสนอปรับปรุงสำหรับ “%s” บทความยังไม่ถูกเปลี่ยน"
+
+msgid "Choose a published post first."
+msgstr "เลือกบทความที่เผยแพร่แล้วก่อน"
+
+msgid "You may not edit this post."
+msgstr "คุณอาจไม่มีสิทธิ์แก้ไขบทความนี้"
+
+msgid "Set the minimum and maximum words in the Setup Wizard (Content rules) first."
+msgstr "กำหนดจำนวนคำขั้นต่ำและสูงสุดในตัวช่วยตั้งค่า (กฎของเนื้อหา) ก่อน"
+
+msgid "This post is too long to refresh in one step."
+msgstr "บทความนี้ยาวเกินกว่าจะปรับปรุงในขั้นตอนเดียว"
+
+msgid "The AI reply did not look like an article, so nothing was saved. The cost was still logged."
+msgstr "คำตอบจาก AI ไม่มีลักษณะเป็นบทความ จึงไม่ได้บันทึก แต่ยังบันทึกค่าใช้จ่ายไว้"
+
+msgid "Prepared a refresh proposal for \"%1$s\" (%2$d words). The post was not changed."
+msgstr "เตรียมข้อเสนอปรับปรุงสำหรับ “%1$s” แล้ว (%2$d คำ) บทความยังไม่ถูกเปลี่ยน"
+
+msgid "removes %s"
+msgstr "ลบ %s ออก"
+
+msgid "adds %d link or image that is not in the post"
+msgid_plural "adds %d links or images that are not in the post"
+msgstr[0] "เพิ่มลิงก์หรือรูป %d รายการที่ไม่มีในบทความ"
+
+msgid "%d link"
+msgid_plural "%d links"
+msgstr[0] "ลิงก์ %d รายการ"
+
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] "รูปภาพ %d รูป"
+
+msgid "%d embed or media item"
+msgid_plural "%d embeds or media items"
+msgstr[0] "สื่อหรือเนื้อหาฝัง %d รายการ"
+
+msgid "%d table"
+msgid_plural "%d tables"
+msgstr[0] "ตาราง %d ตาราง"
+
+msgid "%d code block"
+msgid_plural "%d code blocks"
+msgstr[0] "บล็อกโค้ด %d บล็อก"
+
+msgid "%d shortcode"
+msgid_plural "%d shortcodes"
+msgstr[0] "shortcode %d รายการ"
+
+msgid "%d layout block"
+msgid_plural "%d layout blocks"
+msgstr[0] "บล็อกเค้าโครง %d บล็อก"
+
+msgid "(Applying this %s.)"
+msgstr "(การนำไปใช้จะ%s)"
+
+msgid "There is no saved proposal for this post."
+msgstr "ไม่มีข้อเสนอที่บันทึกไว้สำหรับบทความนี้"
+
+msgid "The post was changed after the proposal was made, so nothing was applied. Prepare a new proposal."
+msgstr "บทความถูกแก้ไขหลังสร้างข้อเสนอ จึงไม่ได้นำไปใช้ กรุณาเตรียมข้อเสนอใหม่"
+
+msgid "Applying this refresh %s, so nothing was applied. Turn on \"Apply anyway\" on the Refresh proposals tab to apply it."
+msgstr "การใช้ข้อเสนอนี้จะ%s จึงยังไม่ได้นำไปใช้ เปิด “ใช้อยู่ดี” ในแท็บข้อเสนอปรับปรุงเนื้อหาเพื่อนำไปใช้"
+
+msgid "The post could not be updated, so it was left as it is."
+msgstr "อัปเดตบทความไม่ได้ จึงคงไว้ตามเดิม"
+
+msgid "The change could not be recorded."
+msgstr "บันทึกการเปลี่ยนแปลงไม่ได้"
+
+msgid "The change could not be recorded, so the old text was put back."
+msgstr "บันทึกการเปลี่ยนแปลงไม่ได้ จึงคืนข้อความเดิมแล้ว"
+
+msgid "Applied the refresh to \"%s\". The post stays published. You can undo it from the Activity Log."
+msgstr "ปรับปรุง “%s” แล้ว บทความยังเผยแพร่อยู่ ยกเลิกได้จากบันทึกกิจกรรม"
+
+msgid "Discarded the saved proposal for \"%s\". The post was not changed."
+msgstr "ทิ้งข้อเสนอของ “%s” แล้ว บทความไม่ถูกเปลี่ยน"
+
+msgid "Enter a name and the instructions."
+msgstr "กรอกชื่อและคำสั่ง"
+
+msgid "You can keep up to %d templates. Delete one first."
+msgstr "เก็บเทมเพลตได้สูงสุด %d รายการ กรุณาลบบางรายการก่อน"
+
+msgid "That template no longer exists."
+msgstr "ไม่มีเทมเพลตนั้นแล้ว"
+
+msgid "Generate an article draft"
+msgstr "สร้างฉบับร่างบทความ"
+
+msgid "New draft for \"%s\""
+msgstr "ฉบับร่างใหม่สำหรับ “%s”"
+
+msgid "Choose an active keyword first."
+msgstr "เลือกคีย์เวิร์ดที่ใช้งานอยู่ก่อน"
+
+msgid "A similar post already exists: %s. Switch on \"Write it even if a similar post exists\" to continue."
+msgstr "มีบทความคล้ายกันอยู่แล้ว: %s เปิด “เขียนแม้มีบทความคล้ายกันอยู่แล้ว” เพื่อดำเนินการต่อ"
+
+msgid "That template no longer exists. Choose another or none."
+msgstr "ไม่มีเทมเพลตนั้นแล้ว เลือกอันอื่นหรือไม่ใช้"
+
+msgid "The search intent is %s."
+msgstr "เจตนาการค้นหาคือ %s"
+
+msgid "Created the draft \"%1$s\" (%2$d words). It is not published."
+msgstr "สร้างฉบับร่าง “%1$s” แล้ว (%2$d คำ) ยังไม่ได้เผยแพร่"
+
+msgid "SEO fields filled for %s."
+msgstr "กรอกช่องข้อมูล SEO สำหรับ %s แล้ว"
+
+msgid "No image added: %s"
+msgstr "ไม่ได้เพิ่มรูป: %s"
+
+msgid "Approved request %d."
+msgstr "อนุมัติคำขอ %d แล้ว"
+
+msgid "Rejected request %d."
+msgstr "ปฏิเสธคำขอ %d แล้ว"
+
+msgid "not rated"
+msgstr "ยังไม่ให้คะแนน"
+
+msgid "Prepared %1$s. Content Score: %2$s before, %3$s after (an estimate). Words: %4$d before, %5$d after. AI cost: $%6$s."
+msgstr "เตรียม %1$s แล้ว คะแนนเนื้อหา: ก่อน %2$s หลัง %3$s (ค่าประมาณ) จำนวนคำ: ก่อน %4$d หลัง %5$d ค่า AI: $%6$s"
+
+msgid "The post was changed after this proposal was made, so it cannot be applied. Reject it and prepare a new one from Content Health."
+msgstr "บทความถูกแก้ไขหลังสร้างข้อเสนอนี้ จึงนำไปใช้ไม่ได้ ให้ปฏิเสธแล้วเตรียมใหม่จากหน้าสุขภาพเนื้อหา"
+
+msgid "Applying this %s. A refresh keeps headings, paragraphs, lists, bold, italic, quotes, links and images. Turn on \"Apply anyway\" to continue."
+msgstr "การใช้ข้อเสนอนี้จะ%s การปรับปรุงจะคงหัวข้อ ย่อหน้า รายการ ตัวหนา ตัวเอียง ข้อความอ้างอิง ลิงก์ และรูปภาพไว้ เปิด “ใช้อยู่ดี” เพื่อดำเนินการต่อ"
+
+msgid "Now"
+msgstr "ปัจจุบัน"
+
+msgid "Proposed"
+msgstr "ที่เสนอ"
+
+msgid "Apply"
+msgstr "นำไปใช้"
+
+msgid "Reject"
+msgstr "ปฏิเสธ"
+
+msgid "Apply replaces the title and text of the published post. It stays published and its web address does not change. You can undo it from the Activity Log until the post is edited again."
+msgstr "การนำไปใช้จะแทนที่ชื่อเรื่องและเนื้อหาของบทความที่เผยแพร่ บทความยังเผยแพร่อยู่และที่อยู่เว็บไม่เปลี่ยน ยกเลิกได้จากบันทึกกิจกรรมจนกว่าบทความจะถูกแก้ไขอีกครั้ง"
+
+msgid "No refresh proposals yet."
+msgstr "ยังไม่มีข้อเสนอปรับปรุง"
+
+msgid "Open Content Health"
+msgstr "เปิดหน้าสุขภาพเนื้อหา"
+
+msgid "Apply anyway"
+msgstr "ใช้อยู่ดี"
+
+msgid "This %s. You can still undo it from the Activity Log."
+msgstr "การดำเนินการนี้%s คุณยังยกเลิกได้จากบันทึกกิจกรรม"
+
+msgid "Not rated"
+msgstr "ยังไม่ให้คะแนน"
+
+msgid "estimate"
+msgstr "ค่าประมาณ"
+
+msgid "Not checked"
+msgstr "ยังไม่ตรวจ"
+
+msgid "Met"
+msgstr "ผ่าน"
+
+msgid "Partly met"
+msgstr "ผ่านบางส่วน"
+
+msgid "Missed"
+msgstr "ไม่ผ่าน"
+
+msgid "Add image"
+msgstr "เพิ่มรูปภาพ"
+
+msgid "Approve"
+msgstr "อนุมัติ"
+
+msgid "Return to review"
+msgstr "ส่งกลับไปตรวจ"
+
+msgid "(no title)"
+msgstr "(ไม่มีชื่อเรื่อง)"
+
+msgid "Back to drafts"
+msgstr "กลับไปที่ฉบับร่าง"
+
+msgid "Edit in WordPress"
+msgstr "แก้ไขใน WordPress"
+
+msgid "Keyword"
+msgstr "คีย์เวิร์ด"
+
+msgid "Words"
+msgstr "จำนวนคำ"
+
+msgid "Focus keyword"
+msgstr "คีย์เวิร์ดหลัก"
+
+msgid "Excerpt"
+msgstr "ข้อความย่อ"
+
+msgid "Content Score"
+msgstr "คะแนนเนื้อหา"
+
+msgid "Article"
+msgstr "บทความ"
+
+msgid "This is the text as saved. Your theme may style it differently. It is not published yet."
+msgstr "นี่คือข้อความตามที่บันทึกไว้ ธีมของคุณอาจจัดรูปแบบต่างออกไป บทความยังไม่ได้เผยแพร่"
+
+msgid "Open the AI Writer"
+msgstr "เปิดนักเขียน AI"
+
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgid "All keywords"
+msgstr "ทุกคีย์เวิร์ด"
+
+msgid "Minimum score"
+msgstr "คะแนนขั้นต่ำ"
+
+msgid "Apply filters"
+msgstr "ใช้ตัวกรอง"
+
+msgid "No drafts match these filters."
+msgstr "ไม่มีฉบับร่างตรงกับตัวกรอง"
+
+msgid "Decision"
+msgstr "การตัดสินใจ"
+
+msgid "%1$s, %2$s words"
+msgstr "%1$s, %2$s คำ"
+
+msgid "Preview"
+msgstr "ดูตัวอย่าง"
+
+msgid "The Content Score is an estimate from simple rules. It is not a ranking guarantee. Approve marks a draft as approved; nothing is published."
+msgstr "คะแนนเนื้อหาเป็นค่าประมาณจากกฎง่าย ๆ ไม่รับประกันอันดับ การอนุมัติเป็นเพียงการทำเครื่องหมายฉบับร่าง ไม่มีการเผยแพร่"
+
+msgid "sent from a screen in this dashboard"
+msgstr "ส่งจากหน้าจอในแผงควบคุมนี้"
+
+msgid "sent by an outside tool through the REST address, not from a screen"
+msgstr "ส่งโดยเครื่องมือภายนอกผ่านที่อยู่ REST ไม่ใช่จากหน้าจอ"
+
+msgid "sent by an AI tool through MCP"
+msgstr "ส่งโดยเครื่องมือ AI ผ่าน MCP"
+
+msgid "sent by a scheduled job"
+msgstr "ส่งโดยงานตามเวลา"
+
+msgid "sent by a bulk action"
+msgstr "ส่งโดยการทำรายการแบบกลุ่ม"
+
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+
+msgid "Rejected"
+msgstr "ปฏิเสธแล้ว"
+
+msgid "Nothing is waiting for approval."
+msgstr "ไม่มีรายการรออนุมัติ"
+
+msgid "as user %s"
+msgstr "ในชื่อผู้ใช้ %s"
+
+msgid "Sender note: %s"
+msgstr "หมายเหตุจากผู้ส่ง: %s"
+
+msgid "Show details"
+msgstr "แสดงรายละเอียด"
+
+msgid "Now:"
+msgstr "ปัจจุบัน:"
+
+msgid "After:"
+msgstr "หลังจากนั้น:"
+
+msgid "Brand voice saved."
+msgstr "บันทึกน้ำเสียงแบรนด์แล้ว"
+
+msgid "How your articles should sound"
+msgstr "บทความของคุณควรมีน้ำเสียงอย่างไร"
+
+msgid "The AI writes every article in this voice. Click a suggestion or type your own. Leave a field empty to let the AI choose."
+msgstr "AI จะเขียนทุกบทความด้วยน้ำเสียงนี้ คลิกคำแนะนำหรือพิมพ์เอง เว้นว่างเพื่อให้ AI เลือก"
+
+msgid "Save brand voice"
+msgstr "บันทึกน้ำเสียงแบรนด์"
+
+msgid "What the AI receives"
+msgstr "สิ่งที่ AI ได้รับ"
+
+msgid "Nothing entered yet, so the AI writes in a neutral voice."
+msgstr "ยังไม่ได้กรอกข้อมูล AI จึงเขียนด้วยน้ำเสียงกลาง ๆ"
+
+msgid "This list changes as you type. Nothing is saved until you press Save brand voice. These lines are sent to your own AI provider with each article request, together with the other Site Profile facts. One brand voice per site; several voices come with Pro."
+msgstr "รายการนี้เปลี่ยนตามที่คุณพิมพ์ จะไม่บันทึกจนกว่าคุณจะกดบันทึกน้ำเสียงแบรนด์ ข้อความเหล่านี้จะส่งไปยังผู้ให้บริการ AI ของคุณพร้อมคำขอเขียนบทความแต่ละครั้ง ร่วมกับข้อมูลเว็บไซต์อื่น ๆ หนึ่งเว็บไซต์มีน้ำเสียงแบรนด์เดียว หลายน้ำเสียงมีในรุ่น Pro"
+
+msgid "Taken off the queue."
+msgstr "นำออกจากคิวแล้ว"
+
+msgid "That item is no longer waiting."
+msgstr "รายการนั้นไม่ได้รออยู่แล้ว"
+
+msgid "Finished items cleared."
+msgstr "ล้างรายการที่เสร็จแล้ว"
+
+msgid "Switch on at least one keyword."
+msgstr "เปิดใช้คีย์เวิร์ดอย่างน้อยหนึ่งคำ"
+
+msgid "Choose a start date and time."
+msgstr "เลือกวันและเวลาเริ่ม"
+
+msgid "Planned %d keyword."
+msgid_plural "Planned %d keywords."
+msgstr[0] "วางแผนคีย์เวิร์ด %d คำแล้ว"
+
+msgid "Nothing was added: those keywords are already waiting, or the queue is full."
+msgstr "ไม่ได้เพิ่มรายการ: คีย์เวิร์ดเหล่านั้นรออยู่แล้ว หรือคิวเต็ม"
+
+msgid "Plan a batch"
+msgstr "วางแผนเป็นชุด"
+
+msgid "Every active keyword already has a draft, a waiting request or a place in the queue."
+msgstr "คีย์เวิร์ดที่ใช้งานทุกคำมีฉบับร่าง คำขอที่รออยู่ หรืออยู่ในคิวแล้ว"
+
+msgid "Switch on the keywords to write about. Only keywords without a draft are listed."
+msgstr "เปิดคีย์เวิร์ดที่ต้องการให้เขียน แสดงเฉพาะคีย์เวิร์ดที่ยังไม่มีฉบับร่าง"
+
+msgid "No template"
+msgstr "ไม่ใช้เทมเพลต"
+
+msgid "Start (site time)"
+msgstr "เริ่ม (เวลาของเว็บไซต์)"
+
+msgid "Requests per day"
+msgstr "จำนวนคำขอต่อวัน"
+
+msgid "Nothing is written when a time comes. Each due keyword becomes a request in the Approval Queue, and you approve it there. Approving sends the outline and article prompts to your provider. The check runs once an hour and waits while \"Pause all AI\" is on or the monthly budget is not set or used up."
+msgstr "เมื่อถึงเวลาจะยังไม่มีการเขียน คีย์เวิร์ดที่ถึงกำหนดจะกลายเป็นคำขอในคิวรออนุมัติ และคุณอนุมัติที่นั่น การอนุมัติจะส่งคำสั่งเขียนโครงเรื่องและบทความไปยังผู้ให้บริการของคุณ ระบบตรวจทุกชั่วโมง และรอขณะเปิด “หยุด AI ทั้งหมด” หรือยังไม่กำหนดงบประมาณรายเดือนหรือใช้หมดแล้ว"
+
+msgid "Add to queue"
+msgstr "เพิ่มเข้าคิว"
+
+msgid "Queue"
+msgstr "คิว"
+
+msgid "waiting"
+msgstr "รออยู่"
+
+msgid "Nothing planned yet."
+msgstr "ยังไม่มีการวางแผน"
+
+msgid "Next check: %s"
+msgstr "ตรวจครั้งถัดไป: %s"
+
+msgid "Request filed"
+msgstr "ส่งคำขอแล้ว"
+
+msgid "Skipped"
+msgstr "ข้ามแล้ว"
+
+msgid "Planned for"
+msgstr "กำหนดไว้"
+
+msgid "Clear finished items"
+msgstr "ล้างรายการที่เสร็จแล้ว"
+
+msgid "Low score"
+msgstr "คะแนนต่ำ"
+
+msgid "Stale"
+msgstr "เก่า"
+
+msgid "Thin"
+msgstr "เนื้อหาน้อย"
+
+msgid "Scores published posts with the same rule-based Content Score used on drafts. It is an estimate, not a ranking guarantee. Scoring uses no AI or outside service and changes nothing. Only the Refresh button uses AI, and it never changes the live post. \"Stale\" counts age only; checking real ranking drops needs Search Console, which is not connected."
+msgstr "ให้คะแนนบทความที่เผยแพร่ด้วยคะแนนเนื้อหาตามกฎเดียวกับฉบับร่าง เป็นค่าประมาณ ไม่รับประกันอันดับ การให้คะแนนไม่ใช้ AI หรือบริการภายนอกและไม่เปลี่ยนอะไร มีเพียงปุ่มปรับปรุงที่ใช้ AI และไม่แก้บทความจริง “เก่า” นับเฉพาะอายุ การตรวจอันดับที่ตกจริงต้องใช้ Search Console ซึ่งยังไม่ได้เชื่อมต่อ"
+
+msgid "Posts checked"
+msgstr "บทความที่ตรวจ"
+
+msgid "Flagged"
+msgstr "ถูกตั้งธง"
+
+msgid "Published posts"
+msgstr "บทความที่เผยแพร่"
+
+msgid "No post has this flag."
+msgstr "ไม่มีบทความที่มีธงนี้"
+
+msgid "No published posts yet."
+msgstr "ยังไม่มีบทความที่เผยแพร่"
+
+msgid "Post"
+msgstr "บทความ"
+
+msgid "Score"
+msgstr "คะแนน"
+
+msgid "Last updated"
+msgstr "อัปเดตล่าสุด"
+
+msgid "Flags"
+msgstr "ธง"
+
+msgid "What to improve"
+msgstr "สิ่งที่ควรปรับปรุง"
+
+msgid "Refresh"
+msgstr "ปรับปรุง"
+
+msgid "None found"
+msgstr "ไม่พบ"
+
+msgid "Proposal saved: review it"
+msgstr "บันทึกข้อเสนอแล้ว: กรุณาตรวจ"
+
+msgid "Saved proposal is out of date: the post changed."
+msgstr "ข้อเสนอที่บันทึกไว้ล้าสมัย: บทความถูกแก้ไขแล้ว"
+
+msgid "A refresh would remove: %s."
+msgstr "การปรับปรุงจะลบ: %s"
+
+msgid "Refresh again"
+msgstr "ปรับปรุงอีกครั้ง"
+
+msgid "Refresh asks your AI provider to rewrite the post and saves the result as a proposal. It uses AI budget. The live post is not changed. A refresh keeps headings, paragraphs, lists, bold, italic, quotes, links and images. Items it cannot keep, such as tables, embeds and code blocks, are listed under the button, and Apply asks you to confirm."
+msgstr "การปรับปรุงจะให้ผู้ให้บริการ AI เขียนบทความใหม่และบันทึกเป็นข้อเสนอ ใช้งบประมาณ AI บทความจริงไม่ถูกเปลี่ยน ระบบคงหัวข้อ ย่อหน้า รายการ ตัวหนา ตัวเอียง ข้อความอ้างอิง ลิงก์ และรูปภาพไว้ รายการที่คงไว้ไม่ได้ เช่น ตาราง เนื้อหาฝัง และบล็อกโค้ด จะแสดงใต้ปุ่ม และระบบจะให้คุณยืนยันก่อนนำไปใช้"
+
+msgid "Limits"
+msgstr "ขีดจำกัด"
+
+msgid "Flag a post as Low score when its score is under"
+msgstr "ตั้งธง “คะแนนต่ำ” เมื่อคะแนนต่ำกว่า"
+
+msgid "Flag a post as Stale when it was not updated for this many months"
+msgstr "ตั้งธง “เก่า” เมื่อไม่ได้อัปเดตนานจำนวนเดือนนี้"
+
+msgid "Thin uses the minimum words in your Site Profile (Setup Wizard, Content rules)."
+msgstr "“เนื้อหาน้อย” ใช้จำนวนคำขั้นต่ำจากข้อมูลเว็บไซต์ (ตัวช่วยตั้งค่า กฎของเนื้อหา)"
+
+msgid "New AI drafts"
+msgstr "ฉบับร่าง AI ใหม่"
+
+msgid "Category for new drafts"
+msgstr "หมวดหมู่ของฉบับร่างใหม่"
+
+msgid "WordPress default category"
+msgstr "หมวดหมู่เริ่มต้นของ WordPress"
+
+msgid "Write an excerpt for each new draft"
+msgstr "เขียนข้อความย่อให้ฉบับร่างใหม่"
+
+msgid "The first 30 words of the article, made without AI. You can edit it in the post editor."
+msgstr "ใช้ 30 คำแรกของบทความ ไม่ใช้ AI แก้ไขได้ในตัวแก้ไขบทความ"
+
+msgid "Fill the focus keyword and meta description of your SEO plugin"
+msgstr "กรอกคีย์เวิร์ดหลักและคำอธิบายเมตาของปลั๊กอิน SEO"
+
+msgid "Works with Yoast SEO, Rank Math and SEOPress. Values you already entered are kept."
+msgstr "ใช้ได้กับ Yoast SEO, Rank Math และ SEOPress ค่าที่คุณกรอกไว้แล้วจะคงเดิม"
+
+msgid "Fixed on purpose"
+msgstr "กำหนดตายตัวโดยตั้งใจ"
+
+msgid "A new AI article is always saved as a draft and always a post, so there is no setting for the post type or the status. You publish it yourself, unless you let your agent publish its own drafts (Settings, MCP and Abilities)."
+msgstr "บทความ AI ใหม่จะบันทึกเป็นแบบร่างและเป็นโพสต์เสมอ จึงไม่มีการตั้งค่าประเภทหรือสถานะของโพสต์ คุณเป็นผู้เผยแพร่เอง เว้นแต่คุณอนุญาตให้เอเจนต์เผยแพร่แบบร่างของตนเอง (ตั้งค่า > MCP and Abilities)"
+
+msgid "Writing runs"
+msgstr "ประวัติการเขียน"
+
+msgid "No writing runs yet. Write an article in AI Writer and it will appear here."
+msgstr "ยังไม่มีประวัติการเขียน เขียนบทความในนักเขียน AI แล้วจะแสดงที่นี่"
+
+msgid "Not allowed"
+msgstr "ไม่อนุญาต"
+
+msgid "What happened"
+msgstr "สิ่งที่เกิดขึ้น"
+
+msgid "Tokens"
+msgstr "โทเคน"
+
+msgid "Needs setup"
+msgstr "ต้องตั้งค่า"
+
+msgid "Convert to WebP"
+msgstr "แปลงเป็น WebP"
+
+msgid "Choose the source and the two switches on Connections. Pixabay images are licensed stock photos. AI-generated images are made for each draft."
+msgstr "เลือกแหล่งรูปและสวิตช์สองตัวในหน้าการเชื่อมต่อ รูปจาก Pixabay เป็นรูปสต็อกที่มีสิทธิ์ใช้งาน รูปที่สร้างด้วย AI จะสร้างให้แต่ละฉบับร่าง"
+
+msgid "AI-generated images (OpenAI)"
+msgstr "รูปภาพสร้างด้วย AI (OpenAI)"
+
+msgid "Image model name"
+msgstr "ชื่อโมเดลรูปภาพ"
+
+msgid "Price per image (USD)"
+msgstr "ราคาต่อรูป (USD)"
+
+msgid "Use a GPT image model from your OpenAI price page and enter its price for one landscape image. Pressing Add image on a draft sends your OpenAI key, this model name and a prompt built from the draft title to OpenAI, and the cost counts in your monthly budget and the Content Generation cap. It uses the OpenAI key saved on Connections."
+msgstr "ใช้โมเดลภาพ GPT จากหน้าราคาของ OpenAI และกรอกราคาต่อรูปแนวนอนหนึ่งรูป การกดเพิ่มรูปบนฉบับร่างจะส่งคีย์ OpenAI ชื่อโมเดลนี้ และคำสั่งที่สร้างจากชื่อฉบับร่างไปยัง OpenAI ค่าใช้จ่ายนับในงบประมาณรายเดือนและเพดานของการสร้างเนื้อหา ใช้คีย์ OpenAI ที่บันทึกในหน้าการเชื่อมต่อ"
+
+msgid "Image spend this month (USD)"
+msgstr "ค่ารูปภาพเดือนนี้ (USD)"
+
+msgid "Only AI-generated images cost anything. Pixabay images are free."
+msgstr "มีเฉพาะรูปที่สร้างด้วย AI ที่มีค่าใช้จ่าย รูปจาก Pixabay ฟรี"
+
+msgid "The phrase you want a post to rank for."
+msgstr "วลีที่อยากให้บทความติดอันดับ"
+
+msgid "Connect an AI provider"
+msgstr "เชื่อมต่อผู้ให้บริการ AI"
+
+msgid "Choose a provider and save its key."
+msgstr "เลือกผู้ให้บริการและบันทึกคีย์"
+
+msgid "Set a monthly budget"
+msgstr "กำหนดงบประมาณรายเดือน"
+
+msgid "AI does not run without one."
+msgstr "AI จะไม่ทำงานหากไม่มีงบประมาณ"
+
+msgid "Set the word limits"
+msgstr "กำหนดขีดจำกัดจำนวนคำ"
+
+msgid "The least and most words an article may have, under Content rules in the Setup Wizard."
+msgstr "จำนวนคำน้อยสุดและมากสุดของบทความ อยู่ในกฎของเนื้อหาในตัวช่วยตั้งค่า"
+
+msgid "Open Setup Wizard"
+msgstr "เปิดตัวช่วยตั้งค่า"
+
+msgid "Before you write"
+msgstr "ก่อนเริ่มเขียน"
+
+msgid "A keyword is the phrase you want a post to rank for. Add one first, then come back here to write a draft for it."
+msgstr "คีย์เวิร์ดคือวลีที่อยากให้บทความติดอันดับ เพิ่มก่อนหนึ่งคำ แล้วกลับมาเขียนฉบับร่าง"
+
+msgid "Add another keyword"
+msgstr "เพิ่มคีย์เวิร์ดอีกคำ"
+
+msgid "Use the site setting"
+msgstr "ใช้การตั้งค่าของเว็บไซต์"
+
+msgid "Add an image"
+msgstr "เพิ่มรูปภาพ"
+
+msgid "No image"
+msgstr "ไม่ใส่รูป"
+
+msgid "Write it even if a similar post exists"
+msgstr "เขียนแม้มีบทความคล้ายกันอยู่แล้ว"
+
+msgid "Off stops when your site already has a post on this keyword."
+msgstr "หากปิด ระบบจะหยุดเมื่อเว็บไซต์มีบทความในคีย์เวิร์ดนี้แล้ว"
+
+msgid "Pressing the button sends two prompts to your default provider: one for the outline, one for the article. They use your Site Profile, the keyword and its intent. The article is saved as a draft and is never published. This can take a minute."
+msgstr "การกดปุ่มจะส่งคำสั่งสองชุดไปยังผู้ให้บริการเริ่มต้น: ชุดแรกสำหรับโครงเรื่อง ชุดที่สองสำหรับบทความ โดยใช้ข้อมูลเว็บไซต์ คีย์เวิร์ด และเจตนาการค้นหา บทความจะบันทึกเป็นฉบับร่างและไม่เผยแพร่ อาจใช้เวลาประมาณหนึ่งนาที"
+
+msgid "Generate draft"
+msgstr "สร้างฉบับร่าง"
+
+msgid "Recent AI drafts"
+msgstr "ฉบับร่างจาก AI ล่าสุด"
+
+msgid "Text"
+msgstr "ข้อความ"
+
+msgid "Number"
+msgstr "ตัวเลข"
+
+msgid "Date"
+msgstr "วันที่"
+
+msgid "Select (drop-down)"
+msgstr "ตัวเลือกแบบรายการ (drop-down)"
+
+msgid "Radio (pick one)"
+msgstr "ปุ่มเลือก (เลือกได้หนึ่งข้อ)"
+
+msgid "Please type a label."
+msgstr "กรุณาพิมพ์ชื่อช่อง"
+
+msgid "Unknown type."
+msgstr "ไม่รู้จักประเภทนี้"
+
+msgid "The limit of 20 fields is reached. Delete one first."
+msgstr "ถึงขีดจำกัด 20 ช่องแล้ว กรุณาลบบางช่องก่อน"
+
+msgid "Type at least two choices, one on each line."
+msgstr "พิมพ์ตัวเลือกอย่างน้อยสองข้อ บรรทัดละหนึ่งข้อ"
+
+msgid "Please check your email address."
+msgstr "กรุณาตรวจสอบที่อยู่อีเมลของคุณ"
+
+msgid "Please switch on the agreement to subscribe."
+msgstr "กรุณาเปิดสวิตช์ยินยอมเพื่อสมัครรับข่าวสาร"
+
+msgid "Please wait a few seconds and try again."
+msgstr "กรุณารอสักครู่แล้วลองใหม่"
+
+msgid "Too many tries. Please try again later."
+msgstr "พยายามหลายครั้งเกินไป กรุณาลองใหม่ภายหลัง"
+
+msgid "Leave this field empty"
+msgstr "เว้นช่องนี้ว่างไว้"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Privacy policy"
+msgstr "นโยบายความเป็นส่วนตัว"
+
+msgid "New"
+msgstr "ใหม่"
+
+msgid "Contacted"
+msgstr "ติดต่อแล้ว"
+
+msgid "Qualified"
+msgstr "ผ่านการคัดกรอง"
+
+msgid "That is not a valid email address."
+msgstr "ที่อยู่อีเมลไม่ถูกต้อง"
+
+msgid "That email address is already on the list."
+msgstr "อีเมลนี้อยู่ในรายการแล้ว"
+
+msgid "The lead could not be saved."
+msgstr "บันทึกลูกค้าเป้าหมายไม่ได้"
+
+msgid "Subscribed"
+msgstr "สมัครรับแล้ว"
+
+msgid "Pending"
+msgstr "รอดำเนินการ"
+
+msgid "Unsubscribed"
+msgstr "ยกเลิกการรับแล้ว"
+
+msgid "Bounced"
+msgstr "ตีกลับ"
+
+msgid "Complained"
+msgstr "ถูกร้องเรียน"
+
+msgid "Promotional"
+msgstr "ส่งเสริมการขาย"
+
+msgid "Draft"
+msgstr "ฉบับร่าง"
+
+msgid "Ready"
+msgstr "พร้อมส่ง"
+
+msgid "Sending"
+msgstr "กำลังส่ง"
+
+msgid "Paused"
+msgstr "หยุดชั่วคราว"
+
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+msgid "Please type a name."
+msgstr "กรุณาพิมพ์ชื่อ"
+
+msgid "That item no longer exists."
+msgstr "ไม่มีรายการนั้นแล้ว"
+
+msgid "Send the campaign back to Draft before changing it."
+msgstr "เปลี่ยนแคมเปญกลับเป็นฉบับร่างก่อนแก้ไข"
+
+msgid "The limit of 200 is reached. Delete one first."
+msgstr "ถึงขีดจำกัด 200 แล้ว กรุณาลบบางรายการก่อน"
+
+msgid "It could not be saved."
+msgstr "บันทึกไม่ได้"
+
+msgid "That campaign no longer exists."
+msgstr "ไม่มีแคมเปญนั้นแล้ว"
+
+msgid "This campaign has been started, so its status cannot be changed here."
+msgstr "แคมเปญนี้เริ่มส่งแล้ว จึงเปลี่ยนสถานะที่นี่ไม่ได้"
+
+msgid "Add a subject and some text before marking it Ready."
+msgstr "เพิ่มหัวเรื่องและข้อความก่อนทำเครื่องหมายว่าพร้อมส่ง"
+
+msgid "Nobody is subscribed in this audience yet."
+msgstr "ยังไม่มีผู้สมัครรับในกลุ่มเป้าหมายนี้"
+
+msgid "List: "
+msgstr "รายการ: "
+
+msgid "Tag: "
+msgstr "แท็ก: "
+
+msgid "All subscribed contacts"
+msgstr "รายชื่อที่สมัครรับทั้งหมด"
+
+msgid "Segment: "
+msgstr "กลุ่ม: "
+
+msgid "Welcome, {first_name}"
+msgstr "ยินดีต้อนรับ {first_name}"
+
+msgid "Hi {first_name},"
+msgstr "สวัสดี {first_name}"
+
+msgid "Thank you for joining. Here is what you can expect from us: useful articles, and nothing you did not ask for."
+msgstr "ขอบคุณที่เข้าร่วม สิ่งที่คุณจะได้รับจากเรา: บทความที่มีประโยชน์ และไม่มีสิ่งที่คุณไม่ได้ขอ"
+
+msgid "You can leave at any time with the link at the bottom of every email."
+msgstr "คุณยกเลิกได้ทุกเมื่อด้วยลิงก์ท้ายอีเมลทุกฉบับ"
+
+msgid "New on the blog"
+msgstr "ใหม่บนบล็อก"
+
+msgid "This week"
+msgstr "สัปดาห์นี้"
+
+msgid "Write your main story here and link to the article."
+msgstr "เขียนเรื่องหลักที่นี่และใส่ลิงก์ไปยังบทความ"
+
+msgid "Also worth reading"
+msgstr "น่าอ่านเช่นกัน"
+
+msgid "First article"
+msgstr "บทความที่หนึ่ง"
+
+msgid "Second article"
+msgstr "บทความที่สอง"
+
+msgid "Something for you, {first_name}"
+msgstr "มีบางอย่างสำหรับคุณ {first_name}"
+
+msgid "Say what you are offering, why it helps, and until when. Keep it honest and clear."
+msgstr "บอกว่าคุณเสนออะไร ช่วยอย่างไร และถึงเมื่อไร ให้ซื่อตรงและชัดเจน"
+
+msgid "See the offer"
+msgstr "ดูข้อเสนอ"
+
+msgid "An update from us"
+msgstr "ข่าวอัปเดตจากเรา"
+
+msgid "We have news. Explain what changed and what it means for the reader."
+msgstr "เรามีข่าว อธิบายว่าอะไรเปลี่ยนไปและมีความหมายต่อผู้อ่านอย่างไร"
+
+msgid "Did you see this?"
+msgstr "คุณเห็นเรื่องนี้หรือยัง"
+
+msgid "A short reminder of what we sent before, with one clear next step."
+msgstr "เตือนสั้น ๆ ถึงสิ่งที่เราส่งไปก่อนหน้า พร้อมขั้นตอนถัดไปที่ชัดเจนหนึ่งข้อ"
+
+msgid "Plain note"
+msgstr "ข้อความเรียบง่าย"
+
+msgid "A quick note"
+msgstr "ข้อความสั้น ๆ"
+
+msgid "Write your message here."
+msgstr "เขียนข้อความของคุณที่นี่"
+
+msgid "The subject is empty."
+msgstr "หัวเรื่องว่างอยู่"
+
+msgid "The subject has %d characters. Phones cut it off after about 40 to 60."
+msgstr "หัวเรื่องมี %d ตัวอักษร โทรศัพท์จะตัดข้อความหลังประมาณ 40 ถึง 60 ตัว"
+
+msgid "The subject length is fine."
+msgstr "ความยาวหัวเรื่องเหมาะสม"
+
+msgid "The subject is all capital letters."
+msgstr "หัวเรื่องเป็นตัวพิมพ์ใหญ่ทั้งหมด"
+
+msgid "There are more than two exclamation marks."
+msgstr "มีเครื่องหมายอัศเจรีย์เกินสองตัว"
+
+msgid "Words that spam filters dislike: %s."
+msgstr "คำที่ตัวกรองสแปมไม่ชอบ: %s"
+
+msgid "No common spam words found."
+msgstr "ไม่พบคำสแปมที่พบบ่อย"
+
+msgid "The text has only %d words. Very short emails with a link look like spam."
+msgstr "ข้อความมีเพียง %d คำ อีเมลสั้นมากที่มีลิงก์ดูเหมือนสแปม"
+
+msgid "The text has a normal length."
+msgstr "ความยาวข้อความปกติ"
+
+msgid "There are %d links. Three or fewer is safer."
+msgstr "มีลิงก์ %d ลิงก์ ไม่เกินสามจะปลอดภัยกว่า"
+
+msgid "A link shortener is used. Filters distrust them. Use the full address."
+msgstr "มีการใช้ลิงก์ย่อ ตัวกรองไม่ไว้ใจ ควรใช้ที่อยู่เต็ม"
+
+msgid "Unknown merge tags will print as typed: %s."
+msgstr "แท็กแทรกข้อความที่ไม่รู้จักจะแสดงตามที่พิมพ์: %s"
+
+msgid "No name is used. Adding {first_name} makes the email feel personal."
+msgstr "ไม่ได้ใช้ชื่อ การเพิ่ม {first_name} ทำให้อีเมลดูเป็นกันเอง"
+
+msgid "The company line and the unsubscribe link are added to every email automatically."
+msgstr "ระบบเพิ่มบรรทัดบริษัทและลิงก์ยกเลิกการรับในอีเมลทุกฉบับโดยอัตโนมัติ"
+
+msgid "You are receiving this because you signed up on our website."
+msgstr "คุณได้รับอีเมลนี้เพราะสมัครไว้บนเว็บไซต์ของเรา"
+
+msgid "Check %s: it is not a valid email address, so the old one was kept."
+msgstr "ตรวจสอบ %s: ไม่ใช่อีเมลที่ถูกต้อง จึงคงค่าเดิมไว้"
+
+msgid "The SMTP server name is not valid, so the old one was kept."
+msgstr "ชื่อเซิร์ฟเวอร์ SMTP ไม่ถูกต้อง จึงคงค่าเดิมไว้"
+
+msgid "The SMTP connection was left off: it needs a server name and, when you type a user name, a password."
+msgstr "ปิดการเชื่อมต่อ SMTP ไว้: ต้องมีชื่อเซิร์ฟเวอร์ และหากกรอกชื่อผู้ใช้ต้องมีรหัสผ่านด้วย"
+
+msgid "The password could not be saved (encryption is not available)."
+msgstr "บันทึกรหัสผ่านไม่ได้ (ระบบเข้ารหัสไม่พร้อมใช้งาน)"
+
+msgid "a valid From email address"
+msgstr "อีเมลผู้ส่งที่ถูกต้อง"
+
+msgid "your company or site name for the footer"
+msgstr "ชื่อบริษัทหรือเว็บไซต์สำหรับส่วนท้าย"
+
+msgid "your postal address for the footer"
+msgstr "ที่อยู่ไปรษณีย์สำหรับส่วนท้าย"
+
+msgid "Please type a name for the segment."
+msgstr "กรุณาพิมพ์ชื่อกลุ่ม"
+
+msgid "Choose at least one filter for the segment."
+msgstr "เลือกตัวกรองอย่างน้อยหนึ่งข้อสำหรับกลุ่ม"
+
+msgid "The limit of 20 segments is reached. Delete one first."
+msgstr "ถึงขีดจำกัด 20 กลุ่มแล้ว กรุณาลบบางกลุ่มก่อน"
+
+msgid "Every minute (Autopotamus send queue)"
+msgstr "ทุกนาที (คิวส่งของ Autopotamus)"
+
+msgid "This link is not valid"
+msgstr "ลิงก์นี้ใช้ไม่ได้"
+
+msgid "The unsubscribe link is damaged or too old. Please use the link in your latest email."
+msgstr "ลิงก์ยกเลิกการรับเสียหายหรือเก่าเกินไป กรุณาใช้ลิงก์ในอีเมลล่าสุด"
+
+msgid "You are unsubscribed"
+msgstr "คุณยกเลิกการรับแล้ว"
+
+msgid "You will not get more emails from us."
+msgstr "คุณจะไม่ได้รับอีเมลจากเราอีก"
+
+msgid "Unsubscribe"
+msgstr "ยกเลิกการรับข่าวสาร"
+
+msgid "Only a Ready campaign can be sent."
+msgstr "ส่งได้เฉพาะแคมเปญที่พร้อมส่ง"
+
+msgid "Before sending, add: %s."
+msgstr "ก่อนส่ง กรุณาเพิ่ม: %s"
+
+msgid "Nobody is subscribed in this audience."
+msgstr "ไม่มีผู้สมัครรับในกลุ่มเป้าหมายนี้"
+
+msgid "The mail system refused the message."
+msgstr "ระบบอีเมลปฏิเสธข้อความ"
+
+msgid "List"
+msgstr "รายการ"
+
+msgid "Tag"
+msgstr "แท็ก"
+
+msgid "Unknown kind."
+msgstr "ไม่รู้จักชนิดนี้"
+
+msgid "That name is already used."
+msgstr "ชื่อนี้ถูกใช้แล้ว"
+
+msgid "You already have emails in the sequence. Remove them first to load the ready ones."
+msgstr "มีอีเมลในลำดับอยู่แล้ว ลบออกก่อนจึงจะโหลดชุดสำเร็จรูปได้"
+
+msgid "The three ready emails were added. Read and change them before you switch the sequence on."
+msgstr "เพิ่มอีเมลสำเร็จรูปสามฉบับแล้ว อ่านและแก้ไขก่อนเปิดใช้ลำดับ"
+
+msgid "Welcome sequence"
+msgstr "ลำดับอีเมลต้อนรับ"
+
+msgid "A short series of emails for new people. Only people who sign up through your form with the consent switch are added, and only while this is on. Each email goes out only if the person is still subscribed."
+msgstr "ชุดอีเมลสั้น ๆ สำหรับคนใหม่ เพิ่มเฉพาะผู้ที่สมัครผ่านแบบฟอร์มของคุณโดยเปิดสวิตช์ยินยอม และเฉพาะขณะเปิดใช้งาน แต่ละฉบับจะส่งเมื่อบุคคลนั้นยังสมัครรับอยู่"
+
+msgid "Nothing can be sent yet. Add: %s."
+msgstr "ยังส่งไม่ได้ กรุณาเพิ่ม: %s"
+
+msgid "Open Sending (SMTP)"
+msgstr "เปิดหน้าการส่งอีเมล (SMTP)"
+
+msgid "Send the welcome sequence to new sign-ups"
+msgstr "ส่งลำดับอีเมลต้อนรับให้ผู้สมัครใหม่"
+
+msgid "Off by default. People already on your list are not added."
+msgstr "ปิดไว้เป็นค่าเริ่มต้น ไม่เพิ่มคนที่อยู่ในรายการแล้ว"
+
+msgid "Email %d"
+msgstr "อีเมลที่ %d"
+
+msgid "Days after sign-up (0 sends at once)"
+msgstr "จำนวนวันหลังสมัคร (0 คือส่งทันที)"
+
+msgid "Preview text (optional)"
+msgstr "ข้อความตัวอย่าง (ไม่บังคับ)"
+
+msgid "Text (simple HTML such as <p> is allowed; merge tags {name} {first_name} {email})"
+msgstr "ข้อความ (ใช้ HTML ง่าย ๆ เช่น <p> ได้ แท็กแทรก {name} {first_name} {email})"
+
+msgid "Remove this email"
+msgstr "ลบอีเมลนี้"
+
+msgid "The company line and an unsubscribe link are added to every email and cannot be removed. Emails with no subject or no text are not saved."
+msgstr "ระบบเพิ่มบรรทัดบริษัทและลิงก์ยกเลิกการรับในอีเมลทุกฉบับและนำออกไม่ได้ อีเมลที่ไม่มีหัวเรื่องหรือข้อความจะไม่ถูกบันทึก"
+
+msgid "Add three ready emails"
+msgstr "เพิ่มอีเมลสำเร็จรูปสามฉบับ"
+
+msgid "Progress"
+msgstr "ความคืบหน้า"
+
+msgid "Waiting"
+msgstr "รออยู่"
+
+msgid "Skipped (unsubscribed or removed meanwhile)"
+msgstr "ข้าม (ยกเลิกการรับหรือถูกลบระหว่างนั้น)"
+
+msgid "Reasons for failures are listed on Sending (SMTP). If you change an email later, people still waiting get the new text; if you remove one, their copy is skipped."
+msgstr "สาเหตุที่ล้มเหลวอยู่ในหน้าการส่งอีเมล (SMTP) หากแก้อีเมลภายหลัง ผู้ที่ยังรอจะได้ข้อความใหม่ หากลบ สำเนาของเขาจะถูกข้าม"
+
+msgid "Campaign saved."
+msgstr "บันทึกแคมเปญแล้ว"
+
+msgid "Marked Ready. It cannot be sent yet: sending arrives with the SMTP step."
+msgstr "ทำเครื่องหมายว่าพร้อมส่งแล้ว ยังส่งไม่ได้: การส่งจะมาในขั้น SMTP"
+
+msgid "Back to Draft."
+msgstr "กลับเป็นฉบับร่างแล้ว"
+
+msgid "Campaign copied as a new draft."
+msgstr "คัดลอกแคมเปญเป็นฉบับร่างใหม่แล้ว"
+
+msgid "Turn on the confirm switch first. Nothing was sent."
+msgstr "เปิดสวิตช์ยืนยันก่อน ยังไม่ได้ส่ง"
+
+msgid "The number of people changed since you looked. Check the new count and confirm again. Nothing was sent."
+msgstr "จำนวนคนเปลี่ยนไปหลังจากที่คุณดู ตรวจจำนวนใหม่และยืนยันอีกครั้ง ยังไม่ได้ส่ง"
+
+msgid "Sending started to %s person. It goes out in batches."
+msgid_plural "Sending started to %s people. It goes out in batches."
+msgstr[0] "เริ่มส่งถึง %s คนแล้ว ระบบจะส่งเป็นชุด"
+
+msgid "That cannot be done in the campaign's current state."
+msgstr "ทำรายการนี้ในสถานะปัจจุบันของแคมเปญไม่ได้"
+
+msgid "Campaign deleted."
+msgstr "ลบแคมเปญแล้ว"
+
+msgid "It could not be deleted."
+msgstr "ลบไม่ได้"
+
+msgid "All (%s)"
+msgstr "ทั้งหมด (%s)"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Campaign statuses"
+msgstr "สถานะแคมเปญ"
+
+msgid "New campaign"
+msgstr "แคมเปญใหม่"
+
+msgid "Start from a template"
+msgstr "เริ่มจากเทมเพลต"
+
+msgid "No campaigns yet."
+msgstr "ยังไม่มีแคมเปญ"
+
+msgid "Changed"
+msgstr "แก้ไขเมื่อ"
+
+msgid "Duplicate"
+msgstr "ทำสำเนา"
+
+msgid "Delete this campaign for good?"
+msgstr "ลบแคมเปญนี้ถาวรหรือไม่"
+
+msgid "This campaign is Ready, so it is locked. Send it back to Draft to change it."
+msgstr "แคมเปญนี้พร้อมส่งจึงถูกล็อก เปลี่ยนกลับเป็นฉบับร่างเพื่อแก้ไข"
+
+msgid "Name (only you see it)"
+msgstr "ชื่อ (เห็นเฉพาะคุณ)"
+
+msgid "Preview text (the grey line after the subject)"
+msgstr "ข้อความตัวอย่าง (บรรทัดสีเทาหลังหัวเรื่อง)"
+
+msgid "Who gets it (only people with the status Subscribed)"
+msgstr "ผู้รับ (เฉพาะผู้ที่มีสถานะสมัครรับแล้ว)"
+
+msgid "Segments"
+msgstr "กลุ่ม"
+
+msgid "This audience has %s subscribed person."
+msgid_plural "This audience has %s subscribed people."
+msgstr[0] "กลุ่มเป้าหมายนี้มีผู้สมัครรับ %s คน"
+
+msgid "Counted when you open this page. Save after changing the audience."
+msgstr "นับเมื่อเปิดหน้านี้ บันทึกหลังเปลี่ยนกลุ่มเป้าหมาย"
+
+msgid "Merge tags you can type: {name} {first_name} {email} {unsubscribe_url}. An unsubscribe link and your address are always added at the bottom when email is sent and cannot be removed."
+msgstr "แท็กแทรกที่พิมพ์ได้: {name} {first_name} {email} {unsubscribe_url} ลิงก์ยกเลิกการรับและที่อยู่ของคุณจะถูกเพิ่มท้ายอีเมลเสมอและนำออกไม่ได้"
+
+msgid "Save draft"
+msgstr "บันทึกฉบับร่าง"
+
+msgid "Mark Ready"
+msgstr "ทำเครื่องหมายพร้อมส่ง"
+
+msgid "Back to Draft"
+msgstr "กลับเป็นฉบับร่าง"
+
+msgid "Send..."
+msgstr "ส่ง..."
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Resume"
+msgstr "ส่งต่อ"
+
+msgid "Stop this campaign? People who have not got it yet will not get it."
+msgstr "หยุดแคมเปญนี้หรือไม่ ผู้ที่ยังไม่ได้รับจะไม่ได้รับ"
+
+msgid "Cancel sending"
+msgstr "ยกเลิกการส่ง"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Sending progress"
+msgstr "ความคืบหน้าการส่ง"
+
+msgid "Reasons for failures are on the Sending (SMTP) screen under Recent sending errors."
+msgstr "สาเหตุที่ล้มเหลวอยู่ในหน้าการส่งอีเมล (SMTP) ใต้หัวข้อข้อผิดพลาดการส่งล่าสุด"
+
+msgid "Confirm sending"
+msgstr "ยืนยันการส่ง"
+
+msgid "Goes to"
+msgstr "ส่งถึง"
+
+msgid "From"
+msgstr "จาก"
+
+msgid "Speed"
+msgstr "ความเร็ว"
+
+msgid "%1$s emails every %2$s minutes"
+msgstr "%1$s ฉบับ ทุก %2$s นาที"
+
+msgid "Sent through"
+msgstr "ส่งผ่าน"
+
+msgid "Your site's normal WordPress mail"
+msgstr "ระบบอีเมลปกติของ WordPress บนเว็บไซต์"
+
+msgid "Only people whose status is Subscribed get it. Anyone who unsubscribes before their turn is skipped. This cannot be recalled once an email has gone out."
+msgstr "เฉพาะผู้ที่มีสถานะสมัครรับแล้วเท่านั้นที่ได้รับ ผู้ที่ยกเลิกก่อนถึงคิวจะถูกข้าม เมื่ออีเมลออกไปแล้วเรียกคืนไม่ได้"
+
+msgid "Cannot send yet. Add: %s."
+msgstr "ยังส่งไม่ได้ กรุณาเพิ่ม: %s"
+
+msgid "Yes, send this to %s people"
+msgstr "ใช่ ส่งถึง %s คน"
+
+msgid "Nothing goes out until you turn this on and click Start sending."
+msgstr "จะยังไม่ส่งจนกว่าคุณจะเปิดสวิตช์นี้และคลิก “เริ่มส่ง”"
+
+msgid "Start sending"
+msgstr "เริ่มส่ง"
+
+msgid "Your company name and address go here."
+msgstr "ชื่อและที่อยู่บริษัทของคุณจะอยู่ตรงนี้"
+
+msgid "Preview (for a made-up reader)"
+msgstr "ตัวอย่าง (สำหรับผู้อ่านสมมติ)"
+
+msgid "Email preview"
+msgstr "ตัวอย่างอีเมล"
+
+msgid "Contact deleted."
+msgstr "ลบรายชื่อติดต่อแล้ว"
+
+msgid "The contact could not be deleted."
+msgstr "ลบรายชื่อติดต่อไม่ได้"
+
+msgid "Added by the site owner (no sign-up form)."
+msgstr "เจ้าของเว็บไซต์เพิ่มเอง (ไม่มีแบบฟอร์มสมัคร)"
+
+msgid "The contact could not be saved. Check that it still exists."
+msgstr "บันทึกรายชื่อติดต่อไม่ได้ ตรวจว่ายังมีรายชื่อนี้อยู่"
+
+msgid "Contact saved."
+msgstr "บันทึกรายชื่อติดต่อแล้ว"
+
+msgid "Add contact"
+msgstr "เพิ่มรายชื่อติดต่อ"
+
+msgid "Subscription statuses"
+msgstr "สถานะการสมัครรับ"
+
+msgid "Search by email or name"
+msgstr "ค้นหาด้วยอีเมลหรือชื่อ"
+
+msgid "List or tag"
+msgstr "รายการหรือแท็ก"
+
+msgid "Any list or tag"
+msgstr "ทุกรายการหรือแท็ก"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "No contacts here yet. People appear when they use your sign-up form, or you can add one."
+msgstr "ยังไม่มีรายชื่อติดต่อ รายชื่อจะแสดงเมื่อมีคนใช้แบบฟอร์มสมัคร หรือเพิ่มเองได้"
+
+msgid "Contact"
+msgstr "รายชื่อติดต่อ"
+
+msgid "Added"
+msgstr "เพิ่มเมื่อ"
+
+msgid "A contact you add yourself has no sign-up record, so it starts as Pending. Only set Subscribed when the person has agreed to get your emails."
+msgstr "รายชื่อที่คุณเพิ่มเองไม่มีประวัติการสมัคร จึงเริ่มเป็น “รอดำเนินการ” ตั้งเป็น “สมัครรับแล้ว” เฉพาะเมื่อบุคคลนั้นยินยอมรับอีเมลของคุณ"
+
+msgid "Consent: %1$s %2$s"
+msgstr "ความยินยอม: %1$s %2$s"
+
+msgid "Save contact"
+msgstr "บันทึกรายชื่อติดต่อ"
+
+msgid "Delete this contact for good? This cannot be undone."
+msgstr "ลบรายชื่อติดต่อนี้ถาวรหรือไม่ ย้อนกลับไม่ได้"
+
+msgid "Delete contact"
+msgstr "ลบรายชื่อติดต่อ"
+
+msgid "Field deleted."
+msgstr "ลบช่องแล้ว"
+
+msgid "Field added."
+msgstr "เพิ่มช่องแล้ว"
+
+msgid "Custom fields"
+msgstr "ช่องข้อมูลกำหนดเอง"
+
+msgid "No custom fields yet. Add one below, then fill it in on a contact."
+msgstr "ยังไม่มีช่องกำหนดเอง เพิ่มด้านล่าง แล้วกรอกในรายชื่อติดต่อ"
+
+msgid "Choices"
+msgstr "ตัวเลือก"
+
+msgid "Delete this field? Values already saved on contacts are no longer shown."
+msgstr "ลบช่องนี้หรือไม่ ค่าที่บันทึกในรายชื่อติดต่อแล้วจะไม่แสดงอีก"
+
+msgid "Add a field"
+msgstr "เพิ่มช่อง"
+
+msgid "Choices (Select and Radio only, one on each line)"
+msgstr "ตัวเลือก (เฉพาะแบบรายการและปุ่มเลือก บรรทัดละหนึ่งข้อ)"
+
+msgid "Add field"
+msgstr "เพิ่มช่อง"
+
+msgid "Show the sign-up form at the end of my posts"
+msgstr "แสดงแบบฟอร์มสมัครท้ายบทความ"
+
+msgid "Off by default. While it is off, no form is added to your pages (the shortcode below still works wherever you place it)."
+msgstr "ปิดไว้เป็นค่าเริ่มต้น ขณะปิดจะไม่เพิ่มแบบฟอร์มในหน้าใด (shortcode ด้านล่างยังใช้ได้ในที่ที่คุณวาง)"
+
+msgid "Also ask for a name"
+msgstr "ขอชื่อด้วย"
+
+msgid "The email address is always asked. The name is optional for the visitor."
+msgstr "ขออีเมลเสมอ ส่วนชื่อผู้เข้าชมจะกรอกหรือไม่ก็ได้"
+
+msgid "Heading"
+msgstr "หัวข้อ"
+
+msgid "Button text"
+msgstr "ข้อความบนปุ่ม"
+
+msgid "Message after signing up"
+msgstr "ข้อความหลังสมัคร"
+
+msgid "Shown next to a switch that starts off. The visitor must turn it on to sign up. The exact words and the time are saved with each lead."
+msgstr "แสดงข้างสวิตช์ที่ปิดอยู่ตอนเริ่มต้น ผู้เข้าชมต้องเปิดจึงจะสมัครได้ ระบบบันทึกข้อความและเวลาไว้กับลูกค้าเป้าหมายแต่ละราย"
+
+msgid "Privacy policy page (link)"
+msgstr "หน้านโยบายความเป็นส่วนตัว (ลิงก์)"
+
+msgid "The button is off here. Your theme gives the form its look on your site."
+msgstr "ปุ่มในที่นี้ปิดอยู่ ธีมของคุณจะกำหนดหน้าตาแบบฟอร์มบนเว็บไซต์"
+
+msgid "Place it yourself"
+msgstr "วางเอง"
+
+msgid "Put this shortcode in any post or page:"
+msgstr "ใส่ shortcode นี้ในบทความหรือหน้าใดก็ได้:"
+
+msgid "To link the lead to one of your offers, add its number: [autopotamus_optin offer=\"12\"]. The offer numbers are in Offers."
+msgstr "หากต้องการผูกลูกค้าเป้าหมายกับข้อเสนอ ให้ใส่หมายเลข: [autopotamus_optin offer=\"12\"] ดูหมายเลขได้ในหน้าข้อเสนอ"
+
+msgid "Spam protection"
+msgstr "ป้องกันสแปม"
+
+msgid "A hidden field that people never see. Bots fill it in and are dropped without a message."
+msgstr "ช่องซ่อนที่คนมองไม่เห็น บอตจะกรอกและถูกตัดออกโดยไม่แจ้ง"
+
+msgid "A signed time stamp. A form sent in less than 3 seconds is refused."
+msgstr "ตราเวลาที่มีลายเซ็น แบบฟอร์มที่ส่งภายในไม่ถึง 3 วินาทีจะถูกปฏิเสธ"
+
+msgid "A limit of 10 tries per visitor per hour."
+msgstr "จำกัด 10 ครั้งต่อผู้เข้าชมต่อชั่วโมง"
+
+msgid "The form carries no nonce, because a nonce breaks on pages kept by a cache plugin. Visitor addresses are used only to count tries and are not saved."
+msgstr "แบบฟอร์มไม่ใช้ nonce เพราะ nonce จะใช้ไม่ได้ในหน้าที่ปลั๊กอินแคชเก็บไว้ ที่อยู่ของผู้เข้าชมใช้นับจำนวนครั้งเท่านั้นและไม่ถูกบันทึก"
+
+msgid "Lead deleted."
+msgstr "ลบลูกค้าเป้าหมายแล้ว"
+
+msgid "That lead no longer exists."
+msgstr "ไม่มีลูกค้าเป้าหมายนั้นแล้ว"
+
+msgid "Lead saved."
+msgstr "บันทึกลูกค้าเป้าหมายแล้ว"
+
+msgid "The lead could not be saved. Check that it still exists."
+msgstr "บันทึกลูกค้าเป้าหมายไม่ได้ ตรวจว่ายังมีรายการนี้อยู่"
+
+msgid "Lead statuses"
+msgstr "สถานะลูกค้าเป้าหมาย"
+
+msgid "No leads here yet. Switch the sign-up form on in Lead Capture."
+msgstr "ยังไม่มีลูกค้าเป้าหมาย เปิดแบบฟอร์มสมัครในหน้าเก็บรายชื่อลูกค้า"
+
+msgid "Lead"
+msgstr "ลูกค้าเป้าหมาย"
+
+msgid "Device"
+msgstr "อุปกรณ์"
+
+msgid "Added (your time)"
+msgstr "เพิ่มเมื่อ (เวลาของคุณ)"
+
+msgid "Consent given (your time)"
+msgstr "ให้ความยินยอมเมื่อ (เวลาของคุณ)"
+
+msgid "Notes for yourself"
+msgstr "บันทึกส่วนตัว"
+
+msgid "Save lead"
+msgstr "บันทึกข้อมูล"
+
+msgid "Delete this lead for good? This cannot be undone."
+msgstr "ลบลูกค้าเป้าหมายนี้ถาวรหรือไม่ ย้อนกลับไม่ได้"
+
+msgid "Delete lead"
+msgstr "ลบลูกค้าเป้าหมาย"
+
+msgid "Download this report as CSV"
+msgstr "ดาวน์โหลดรายงานเป็น CSV"
+
+msgid "Medium"
+msgstr "สื่อ"
+
+msgid "(direct or untagged)"
+msgstr "(เข้าตรงหรือไม่มีแท็ก)"
+
+msgid "Keeping leads"
+msgstr "การเก็บข้อมูลลูกค้าเป้าหมาย"
+
+msgid "Delete leads older than this many days"
+msgstr "ลบลูกค้าเป้าหมายที่เก่ากว่าจำนวนวันนี้"
+
+msgid "0 keeps every lead until you delete it. When you set a number, leads older than that are deleted once a day. This cannot be undone."
+msgstr "0 คือเก็บทั้งหมดจนกว่าคุณจะลบ หากกำหนดตัวเลข รายการที่เก่ากว่านั้นจะถูกลบวันละครั้ง ย้อนกลับไม่ได้"
+
+msgid "Your duties"
+msgstr "หน้าที่ของคุณ"
+
+msgid "Autopotamus saves what visitors type into your own site and nowhere else. You decide the wording, you keep the privacy notice, and you follow the email and privacy laws that apply to you and your visitors (for example GDPR, PDPA and CAN-SPAM). Deleting a lead in Lead Inbox removes the whole record."
+msgstr "Autopotamus บันทึกสิ่งที่ผู้เข้าชมพิมพ์ไว้ในเว็บไซต์ของคุณเท่านั้น คุณเป็นผู้กำหนดข้อความ ดูแลประกาศความเป็นส่วนตัว และปฏิบัติตามกฎหมายอีเมลและความเป็นส่วนตัวที่ใช้กับคุณและผู้เข้าชม (เช่น GDPR, PDPA และ CAN-SPAM) การลบในกล่องลูกค้าเป้าหมายจะลบข้อมูลทั้งรายการ"
+
+msgid "Template saved."
+msgstr "บันทึกเทมเพลตแล้ว"
+
+msgid "Template copied."
+msgstr "คัดลอกเทมเพลตแล้ว"
+
+msgid "Template deleted."
+msgstr "ลบเทมเพลตแล้ว"
+
+msgid "A new draft campaign was made from the template."
+msgstr "สร้างแคมเปญฉบับร่างใหม่จากเทมเพลตแล้ว"
+
+msgid "%s ready template added."
+msgid_plural "%s ready templates added."
+msgstr[0] "เพิ่มเทมเพลตสำเร็จรูป %s รายการแล้ว"
+
+msgid "Email templates"
+msgstr "เทมเพลตอีเมล"
+
+msgid "New template"
+msgstr "เทมเพลตใหม่"
+
+msgid "Install ready templates"
+msgstr "ติดตั้งเทมเพลตสำเร็จรูป"
+
+msgid "No templates yet. Install the six ready ones, or write your own."
+msgstr "ยังไม่มีเทมเพลต ติดตั้งแบบสำเร็จรูปหกรายการ หรือเขียนเอง"
+
+msgid "Category"
+msgstr "หมวดหมู่"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Use template"
+msgstr "ใช้เทมเพลต"
+
+msgid "Delete this template? Campaigns made from it stay."
+msgstr "ลบเทมเพลตนี้หรือไม่ แคมเปญที่สร้างจากเทมเพลตยังอยู่"
+
+msgid "Merge tags you can type: {name} {first_name} {email} {unsubscribe_url}. An unsubscribe link and your address are always added at the bottom when email is sent."
+msgstr "แท็กแทรกที่พิมพ์ได้: {name} {first_name} {email} {unsubscribe_url} ลิงก์ยกเลิกการรับและที่อยู่ของคุณจะถูกเพิ่มท้ายอีเมลเสมอ"
+
+msgid "Save template"
+msgstr "บันทึกเทมเพลต"
+
+msgid "Settings saved."
+msgstr "บันทึกการตั้งค่าแล้ว"
+
+msgid "The SMTP password was removed."
+msgstr "ลบรหัสผ่าน SMTP แล้ว"
+
+msgid "Save a valid From email address first."
+msgstr "บันทึกอีเมลผู้ส่งที่ถูกต้องก่อน"
+
+msgid "Autopotamus test email"
+msgstr "อีเมลทดสอบจาก Autopotamus"
+
+msgid "If you can read this, sending works. This email went only to you."
+msgstr "หากคุณอ่านข้อความนี้ได้ แสดงว่าการส่งใช้งานได้ อีเมลนี้ส่งถึงคุณคนเดียว"
+
+msgid "A test email was handed to the mail system for %s."
+msgstr "ส่งอีเมลทดสอบถึง %s ให้ระบบอีเมลแล้ว"
+
+msgid "The test email failed: %s"
+msgstr "อีเมลทดสอบล้มเหลว: %s"
+
+msgid "Sender details"
+msgstr "ข้อมูลผู้ส่ง"
+
+msgid "Incomplete"
+msgstr "ยังไม่ครบ"
+
+msgid "Before you can send, add: %s."
+msgstr "ก่อนส่งได้ กรุณาเพิ่ม: %s"
+
+msgid "From name"
+msgstr "ชื่อผู้ส่ง"
+
+msgid "From email address"
+msgstr "อีเมลผู้ส่ง"
+
+msgid "Reply-To address (optional)"
+msgstr "ที่อยู่ตอบกลับ (ไม่บังคับ)"
+
+msgid "Company or site name (shown in every email footer)"
+msgstr "ชื่อบริษัทหรือเว็บไซต์ (แสดงท้ายอีเมลทุกฉบับ)"
+
+msgid "Postal address (shown in every email footer)"
+msgstr "ที่อยู่ไปรษณีย์ (แสดงท้ายอีเมลทุกฉบับ)"
+
+msgid "Line above the unsubscribe link"
+msgstr "ข้อความเหนือลิงก์ยกเลิกการรับ"
+
+msgid "Emails per batch"
+msgstr "จำนวนอีเมลต่อชุด"
+
+msgid "Minutes between batches"
+msgstr "จำนวนนาทีระหว่างชุด"
+
+msgid "Every email gets your company line and an unsubscribe link. They cannot be removed. There is no open or click tracking."
+msgstr "อีเมลทุกฉบับมีบรรทัดบริษัทและลิงก์ยกเลิกการรับ ซึ่งนำออกไม่ได้ ไม่มีการติดตามการเปิดหรือการคลิก"
+
+msgid "Send through my own SMTP server"
+msgstr "ส่งผ่านเซิร์ฟเวอร์ SMTP ของฉัน"
+
+msgid "Off: campaign and test email use your site's normal WordPress mail (or the SMTP plugin you already run). On: they go through the server below."
+msgstr "ปิด: อีเมลแคมเปญและทดสอบใช้ระบบอีเมลปกติของ WordPress (หรือปลั๊กอิน SMTP ที่ใช้อยู่) เปิด: ส่งผ่านเซิร์ฟเวอร์ด้านล่าง"
+
+msgid "SMTP server"
+msgstr "เซิร์ฟเวอร์ SMTP"
+
+msgid "Port"
+msgstr "พอร์ต"
+
+msgid "Encryption"
+msgstr "การเข้ารหัส"
+
+msgid "User name (leave empty if the server needs none)"
+msgstr "ชื่อผู้ใช้ (เว้นว่างหากเซิร์ฟเวอร์ไม่ต้องใช้)"
+
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgid "Saved, hidden"
+msgstr "บันทึกแล้ว ซ่อนอยู่"
+
+msgid "Enter again"
+msgstr "กรอกใหม่"
+
+msgid "The password is stored encrypted and never shown again. Leave the box empty to keep the saved one."
+msgstr "รหัสผ่านถูกเก็บแบบเข้ารหัสและไม่แสดงอีก เว้นว่างเพื่อคงรหัสที่บันทึกไว้"
+
+msgid "Send a test email to me"
+msgstr "ส่งอีเมลทดสอบถึงฉัน"
+
+msgid "Remove saved password"
+msgstr "ลบรหัสผ่านที่บันทึกไว้"
+
+msgid "Recent sending errors"
+msgstr "ข้อผิดพลาดการส่งล่าสุด"
+
+msgid "No errors."
+msgstr "ไม่มีข้อผิดพลาด"
+
+msgid "Deleted. The contacts stay."
+msgstr "ลบแล้ว รายชื่อติดต่อยังอยู่"
+
+msgid "Segment saved."
+msgstr "บันทึกกลุ่มแล้ว"
+
+msgid "Segment deleted."
+msgstr "ลบกลุ่มแล้ว"
+
+msgid "A list groups contacts by purpose, for example \"Weekly tips\". You choose lists on a contact."
+msgstr "รายการใช้จัดกลุ่มรายชื่อตามจุดประสงค์ เช่น “เคล็ดลับรายสัปดาห์” เลือกรายการได้ในรายชื่อติดต่อ"
+
+msgid "A tag is a quick label on a contact. A segment is a saved search you can open again with one click."
+msgstr "แท็กคือป้ายสั้น ๆ บนรายชื่อติดต่อ กลุ่มคือการค้นหาที่บันทึกไว้ เปิดใหม่ได้ด้วยคลิกเดียว"
+
+msgid "list"
+msgstr "รายการ"
+
+msgid "tag"
+msgstr "แท็ก"
+
+msgid "No %s yet. Add the first one below."
+msgstr "ยังไม่มี%s เพิ่มรายการแรกด้านล่าง"
+
+msgid "Description"
+msgstr "คำอธิบาย"
+
+msgid "Delete this? The contacts stay, only the label goes."
+msgstr "ลบหรือไม่ รายชื่อติดต่อยังอยู่ ลบเฉพาะป้าย"
+
+msgid "View contacts"
+msgstr "ดูรายชื่อติดต่อ"
+
+msgid "New %s"
+msgstr "%sใหม่"
+
+msgid "Add"
+msgstr "เพิ่ม"
+
+msgid "Filters"
+msgstr "ตัวกรอง"
+
+msgid "No segments yet. Choose filters below and save them."
+msgstr "ยังไม่มีกลุ่ม เลือกตัวกรองด้านล่างแล้วบันทึก"
+
+msgid "Segment name"
+msgstr "ชื่อกลุ่ม"
+
+msgid "Any status"
+msgstr "ทุกสถานะ"
+
+msgid "Email or name contains"
+msgstr "อีเมลหรือชื่อมีคำว่า"
+
+msgid "Save segment"
+msgstr "บันทึกกลุ่ม"
+
+msgid "That is not a web address that starts with http:// or https://."
+msgstr "ไม่ใช่ที่อยู่เว็บที่ขึ้นต้นด้วย http:// หรือ https://"
+
+msgid "The site answered with status %d."
+msgstr "เว็บไซต์ตอบกลับด้วยสถานะ %d"
+
+msgid "The address is not a web page."
+msgstr "ที่อยู่นี้ไม่ใช่หน้าเว็บ"
+
+msgid "Choose an active keyword."
+msgstr "เลือกคีย์เวิร์ดที่ใช้งานอยู่"
+
+msgid "Choose a date."
+msgstr "เลือกวันที่"
+
+msgid "You can keep up to %d plans. Remove one first."
+msgstr "เก็บแผนได้สูงสุด %d รายการ กรุณาลบบางรายการก่อน"
+
+msgid "Informational"
+msgstr "หาข้อมูล"
+
+msgid "Commercial"
+msgstr "เปรียบเทียบก่อนซื้อ"
+
+msgid "Transactional"
+msgstr "พร้อมทำรายการ"
+
+msgid "Navigational"
+msgstr "หาเว็บไซต์หรือแบรนด์"
+
+msgid "Add a keyword"
+msgstr "เพิ่มคีย์เวิร์ด"
+
+msgid "Set a keyword intent"
+msgstr "กำหนดเจตนาของคีย์เวิร์ด"
+
+msgid "Archive a keyword"
+msgstr "เก็บคีย์เวิร์ดถาวร"
+
+msgid "Restore a keyword"
+msgstr "กู้คืนคีย์เวิร์ด"
+
+msgid "Suggest keywords"
+msgstr "แนะนำคีย์เวิร์ด"
+
+msgid "Researched"
+msgstr "ค้นคว้าแล้ว"
+
+msgid "Targeted"
+msgstr "ตั้งเป้าแล้ว"
+
+msgid "Ranking"
+msgstr "ติดอันดับ"
+
+msgid "You have reached the limit of %d active keywords. Archive one or raise the limit in SEO Settings."
+msgstr "ถึงขีดจำกัดคีย์เวิร์ดที่ใช้งาน %d คำแล้ว เก็บถาวรบางคำหรือเพิ่มขีดจำกัดในการตั้งค่า SEO"
+
+msgid "Type a keyword of 2 to 120 characters."
+msgstr "พิมพ์คีย์เวิร์ดยาว 2 ถึง 120 ตัวอักษร"
+
+msgid "That keyword is in your archive. Restore it instead."
+msgstr "คีย์เวิร์ดนี้อยู่ในคลังถาวร ให้กู้คืนแทน"
+
+msgid "That keyword is already in your list."
+msgstr "คีย์เวิร์ดนี้อยู่ในรายการแล้ว"
+
+msgid "The keyword could not be saved."
+msgstr "บันทึกคีย์เวิร์ดไม่ได้"
+
+msgid "Added the keyword \"%s\"."
+msgstr "เพิ่มคีย์เวิร์ด “%s” แล้ว"
+
+msgid "That keyword was not found."
+msgstr "ไม่พบคีย์เวิร์ดนั้น"
+
+msgid "That intent is not one of the choices."
+msgstr "เจตนานี้ไม่อยู่ในตัวเลือก"
+
+msgid "Saved the intent for \"%s\"."
+msgstr "บันทึกเจตนาของ “%s” แล้ว"
+
+msgid "Nothing changed, because the keyword already has that status."
+msgstr "ไม่มีอะไรเปลี่ยน เพราะคีย์เวิร์ดอยู่ในสถานะนั้นแล้ว"
+
+msgid "Archived the keyword \"%s\"."
+msgstr "เก็บคีย์เวิร์ด “%s” ถาวรแล้ว"
+
+msgid "Restored the keyword \"%s\"."
+msgstr "กู้คืนคีย์เวิร์ด “%s” แล้ว"
+
+msgid "Type a seed word, or enter your niche in the Setup Wizard first."
+msgstr "พิมพ์คำตั้งต้น หรือกรอกหัวข้อเฉพาะกลุ่มในตัวช่วยตั้งค่าก่อน"
+
+msgid "Seed word"
+msgstr "คำตั้งต้น"
+
+msgid "%d new keyword suggestion is ready to review."
+msgid_plural "%d new keyword suggestions are ready to review."
+msgstr[0] "คีย์เวิร์ดแนะนำใหม่ %d คำพร้อมให้ตรวจ"
+
+msgid "Title length"
+msgstr "ความยาวชื่อเรื่อง"
+
+msgid "The post has no title."
+msgstr "บทความไม่มีชื่อเรื่อง"
+
+msgid "%d characters. 30 to 60 fits a search result."
+msgstr "%d ตัวอักษร 30 ถึง 60 พอดีกับผลการค้นหา"
+
+msgid "Meta description"
+msgstr "คำอธิบายเมตา"
+
+msgid "None found. Add one in your SEO plugin."
+msgstr "ไม่พบ เพิ่มในปลั๊กอิน SEO ของคุณ"
+
+msgid "%d characters. 120 to 160 fits a search result."
+msgstr "%d ตัวอักษร 120 ถึง 160 พอดีกับผลการค้นหา"
+
+msgid "Length"
+msgstr "ความยาว"
+
+msgid "%1$d words. At least %2$d is wanted."
+msgstr "%1$d คำ ควรมีอย่างน้อย %2$d คำ"
+
+msgid "Subheadings"
+msgstr "หัวข้อย่อย"
+
+msgid "%d subheading."
+msgid_plural "%d subheadings."
+msgstr[0] "หัวข้อย่อย %d หัวข้อ"
+
+msgid "No H2 or H3 subheadings. They help readers and search engines."
+msgstr "ไม่มีหัวข้อย่อย H2 หรือ H3 หัวข้อย่อยช่วยทั้งผู้อ่านและเสิร์ชเอนจิน"
+
+msgid "No images in the post."
+msgstr "บทความไม่มีรูปภาพ"
+
+msgid "%1$d images, %2$d without alt text."
+msgstr "รูปภาพ %1$d รูป ไม่มีข้อความ alt %2$d รูป"
+
+msgid "Internal links"
+msgstr "ลิงก์ภายใน"
+
+msgid "%d link to another page of this site."
+msgid_plural "%d links to other pages of this site."
+msgstr[0] "ลิงก์ไปหน้าอื่นในเว็บไซต์นี้ %d ลิงก์"
+
+msgid "No links to other pages of this site."
+msgstr "ไม่มีลิงก์ไปหน้าอื่นในเว็บไซต์นี้"
+
+msgid "Address (slug)"
+msgstr "ที่อยู่ (slug)"
+
+msgid "No address yet. WordPress sets it when the post is saved or published."
+msgstr "ยังไม่มีที่อยู่ WordPress จะกำหนดเมื่อบันทึกหรือเผยแพร่บทความ"
+
+msgid "The title contains the keyword."
+msgstr "ชื่อเรื่องมีคีย์เวิร์ด"
+
+msgid "The title does not contain the keyword."
+msgstr "ชื่อเรื่องไม่มีคีย์เวิร์ด"
+
+msgid "Keyword in the first 100 words"
+msgstr "คีย์เวิร์ดใน 100 คำแรก"
+
+msgid "The opening uses the keyword."
+msgstr "ช่วงเปิดเรื่องใช้คีย์เวิร์ด"
+
+msgid "The opening does not use the keyword."
+msgstr "ช่วงเปิดเรื่องไม่ได้ใช้คีย์เวิร์ด"
+
+msgid "Keyword in a subheading"
+msgstr "คีย์เวิร์ดในหัวข้อย่อย"
+
+msgid "A subheading contains the keyword."
+msgstr "มีหัวข้อย่อยที่ใช้คีย์เวิร์ด"
+
+msgid "No subheading contains the keyword."
+msgstr "ไม่มีหัวข้อย่อยที่ใช้คีย์เวิร์ด"
+
+msgid "Keyword in the address"
+msgstr "คีย์เวิร์ดในที่อยู่"
+
+msgid "The address contains every word of the keyword."
+msgstr "ที่อยู่มีครบทุกคำของคีย์เวิร์ด"
+
+msgid "The address is missing some or all words of the keyword."
+msgstr "ที่อยู่ขาดคำในคีย์เวิร์ดบางคำหรือทั้งหมด"
+
+msgid "Keyword in the meta description"
+msgstr "คีย์เวิร์ดในคำอธิบายเมตา"
+
+msgid "The meta description contains the keyword."
+msgstr "คำอธิบายเมตามีคีย์เวิร์ด"
+
+msgid "The meta description does not contain the keyword."
+msgstr "คำอธิบายเมตาไม่มีคีย์เวิร์ด"
+
+msgid "Used %1$d times (%2$s%% of the words). Between 0.5%% and 3%% reads naturally."
+msgstr "ใช้ %1$d ครั้ง (%2$s%% ของคำทั้งหมด) ระหว่าง 0.5%% ถึง 3%% อ่านเป็นธรรมชาติ"
+
+msgid "Keyword use"
+msgstr "การใช้คีย์เวิร์ด"
+
+msgid "The old address must be a path on your site that starts with a slash, for example /old-page."
+msgstr "ที่อยู่เดิมต้องเป็นเส้นทางในเว็บไซต์ที่ขึ้นต้นด้วยทับ เช่น /old-page"
+
+msgid "The new address must be a path that starts with a slash or an address that starts with http:// or https://."
+msgstr "ที่อยู่ใหม่ต้องเป็นเส้นทางที่ขึ้นต้นด้วยทับ หรือที่อยู่ที่ขึ้นต้นด้วย http:// หรือ https://"
+
+msgid "The old and the new address are the same page."
+msgstr "ที่อยู่เดิมและใหม่เป็นหน้าเดียวกัน"
+
+msgid "You can keep up to %d redirects. Delete one first."
+msgstr "เก็บการเปลี่ยนเส้นทางได้สูงสุด %d รายการ กรุณาลบบางรายการก่อน"
+
+msgid "There is already a redirect for that old address."
+msgstr "มีการเปลี่ยนเส้นทางสำหรับที่อยู่เดิมนี้แล้ว"
+
+msgid "That would send visitors back and forth between two addresses."
+msgstr "จะทำให้ผู้เข้าชมถูกส่งวนไปมาระหว่างสองที่อยู่"
+
+msgid "Paste the whole JSON key file (it is under 8,000 characters)."
+msgstr "วางไฟล์คีย์ JSON ทั้งหมด (ไม่เกิน 8,000 ตัวอักษร)"
+
+msgid "That is not a service-account key. In Google Cloud, create a key of type JSON for a service account."
+msgstr "ไม่ใช่คีย์ของ service account ใน Google Cloud ให้สร้างคีย์ประเภท JSON สำหรับ service account"
+
+msgid "The key is missing the service-account email or the private key."
+msgstr "คีย์ไม่มีอีเมล service account หรือ private key"
+
+msgid "This server has no OpenSSL support, so the sign-in request cannot be signed."
+msgstr "เซิร์ฟเวอร์นี้ไม่รองรับ OpenSSL จึงลงลายเซ็นคำขอเข้าสู่ระบบไม่ได้"
+
+msgid "The private key could not be used to sign. Paste the key file again."
+msgstr "ใช้ private key ลงลายเซ็นไม่ได้ กรุณาวางไฟล์คีย์ใหม่"
+
+msgid "No readable key is stored. Paste the key again."
+msgstr "ไม่มีคีย์ที่อ่านได้ กรุณาวางคีย์ใหม่"
+
+msgid "Google could not be reached."
+msgstr "ติดต่อ Google ไม่ได้"
+
+msgid "Google refused the sign-in: %s"
+msgstr "Google ปฏิเสธการเข้าสู่ระบบ: %s"
+
+msgid "Search Console refused the request: %s"
+msgstr "Search Console ปฏิเสธคำขอ: %s"
+
+msgid "Search Console is switched off or has no property."
+msgstr "Search Console ปิดอยู่หรือยังไม่มีพร็อพเพอร์ตี้"
+
+msgid "It was fetched a moment ago. Try again in a few minutes."
+msgstr "เพิ่งดึงข้อมูลไป ลองใหม่ในอีกสักครู่"
+
+msgid "Page data could not be fetched this time."
+msgstr "ครั้งนี้ดึงข้อมูลหน้าไม่ได้"
+
+msgid "Fetched. %1$d of %2$d active keywords have data."
+msgstr "ดึงข้อมูลแล้ว คีย์เวิร์ดที่ใช้งานมีข้อมูล %1$d จาก %2$d คำ"
+
+msgid "Type at least one competitor page address."
+msgstr "พิมพ์ที่อยู่หน้าของคู่แข่งอย่างน้อยหนึ่งรายการ"
+
+msgid "No"
+msgstr "ไม่"
+
+msgid "Pages to compare"
+msgstr "หน้าที่ต้องการเปรียบเทียบ"
+
+msgid "Your post (optional)"
+msgstr "บทความของคุณ (ไม่บังคับ)"
+
+msgid "Competitor page %d"
+msgstr "หน้าคู่แข่ง %d"
+
+msgid "When you press the button, your server requests each address once, from your site and not from your visitors. Nothing from your site is sent. Pages that block requests will show an error. Search results are not used: you choose the pages."
+msgstr "เมื่อกดปุ่ม เซิร์ฟเวอร์ของคุณจะขอแต่ละที่อยู่หนึ่งครั้ง จากเว็บไซต์ของคุณ ไม่ใช่จากผู้เข้าชม ไม่มีการส่งข้อมูลของเว็บไซต์ หน้าที่บล็อกคำขอจะแสดงข้อผิดพลาด ไม่ได้ใช้ผลการค้นหา คุณเลือกหน้าเอง"
+
+msgid "Check pages"
+msgstr "ตรวจหน้าเว็บ"
+
+msgid "Comparison"
+msgstr "การเปรียบเทียบ"
+
+msgid "Links in / out"
+msgstr "ลิงก์ภายใน / ภายนอก"
+
+msgid "FAQ markup"
+msgstr "มาร์กอัป FAQ"
+
+msgid "Your post"
+msgstr "บทความของคุณ"
+
+msgid "Words are counted on the page text without menus and footers. Links in / out count links to the same site and to other sites. These are figures to compare, not a ranking score."
+msgstr "นับคำจากข้อความในหน้าโดยไม่รวมเมนูและส่วนท้าย ลิงก์ภายใน / ภายนอก นับลิงก์ไปเว็บเดียวกันและเว็บอื่น ตัวเลขเหล่านี้ใช้เปรียบเทียบ ไม่ใช่คะแนนอันดับ"
+
+msgid "Topics competitors cover that your post does not seem to"
+msgstr "หัวข้อที่คู่แข่งครอบคลุมแต่บทความของคุณดูเหมือนไม่มี"
+
+msgid "No competitor sub-heading stood out as missing."
+msgstr "ไม่พบหัวข้อย่อยของคู่แข่งที่ขาดไปอย่างชัดเจน"
+
+msgid "A heading is listed when fewer than half of its longer words appear in your post. Read them as ideas, not as orders."
+msgstr "หัวข้อจะแสดงเมื่อคำยาวของหัวข้อปรากฏในบทความของคุณน้อยกว่าครึ่ง ใช้เป็นแนวคิด ไม่ใช่คำสั่ง"
+
+msgid "Plan saved."
+msgstr "บันทึกแผนแล้ว"
+
+msgid "Plan removed."
+msgstr "ลบแผนแล้ว"
+
+msgid "That plan no longer exists."
+msgstr "ไม่มีแผนนั้นแล้ว"
+
+msgid "Add keywords first. You plan a date for each keyword you want to write."
+msgstr "เพิ่มคีย์เวิร์ดก่อน แล้ววางวันที่ให้คีย์เวิร์ดแต่ละคำที่ต้องการเขียน"
+
+msgid "Open Keyword Research"
+msgstr "เปิดหน้าค้นหาคีย์เวิร์ด"
+
+msgid "Plan a keyword"
+msgstr "วางแผนคีย์เวิร์ด"
+
+msgid "Publish date"
+msgstr "วันที่เผยแพร่"
+
+msgid "Choosing a keyword that is already planned moves its date. Planning does not write or publish anything."
+msgstr "การเลือกคีย์เวิร์ดที่วางแผนแล้วจะย้ายวันที่ การวางแผนไม่ได้เขียนหรือเผยแพร่อะไร"
+
+msgid "Save plan"
+msgstr "บันทึกแผน"
+
+msgid "Planned keywords"
+msgstr "คีย์เวิร์ดที่วางแผนไว้"
+
+msgid "Idea"
+msgstr "ไอเดีย"
+
+msgid "Overdue"
+msgstr "เลยกำหนด"
+
+msgid "Write it"
+msgstr "เขียนเลย"
+
+msgid "Remove"
+msgstr "ลบ"
+
+msgid "Find keywords"
+msgstr "หาคีย์เวิร์ด"
+
+msgid "Intent"
+msgstr "เจตนาการค้นหา"
+
+msgid "Any intent"
+msgstr "ทุกเจตนา"
+
+msgid "Archived"
+msgstr "เก็บถาวรแล้ว"
+
+msgid "Stage (active keywords)"
+msgstr "ขั้น (คีย์เวิร์ดที่ใช้งาน)"
+
+msgid "Any stage"
+msgstr "ทุกขั้น"
+
+msgid "Show keywords"
+msgstr "แสดงคีย์เวิร์ด"
+
+msgid "No keywords match."
+msgstr "ไม่มีคีย์เวิร์ดที่ตรงกัน"
+
+msgid "Stage"
+msgstr "ขั้น"
+
+msgid "Archive"
+msgstr "เก็บถาวร"
+
+msgid "Restore"
+msgstr "กู้คืน"
+
+msgid "%1$d of %2$d active keywords used."
+msgstr "ใช้คีย์เวิร์ดแล้ว %1$d จาก %2$d คำ"
+
+msgid "%d active keywords. There is no limit set."
+msgstr "คีย์เวิร์ดที่ใช้งาน %d คำ ไม่จำกัดจำนวน"
+
+msgid "Add keyword"
+msgstr "เพิ่มคีย์เวิร์ด"
+
+msgid "Seed word (optional)"
+msgstr "คำตั้งต้น (ไม่บังคับ)"
+
+msgid "Pressing the button sends your niche, country, language, audience, main outcome and the seed word to your default provider, once. Suggestions are saved only when you add them."
+msgstr "การกดปุ่มจะส่งหัวข้อเฉพาะกลุ่ม ประเทศ ภาษา กลุ่มผู้อ่าน ผลลัพธ์หลัก และคำตั้งต้นไปยังผู้ให้บริการเริ่มต้นหนึ่งครั้ง คำแนะนำจะบันทึกเมื่อคุณเพิ่มเองเท่านั้น"
+
+msgid "Suggestions to review"
+msgstr "คำแนะนำที่รอตรวจ"
+
+msgid "Clear suggestions"
+msgstr "ล้างคำแนะนำ"
+
+msgid "%1$d posts, %2$d orphaned"
+msgstr "บทความ %1$d รายการ ไม่มีลิงก์เข้า %2$d รายการ"
+
+msgid "Looks at your published posts (up to 500). No AI is used and nothing is sent or changed. Add the links yourself in the post editor. Outreach drafts are not built yet."
+msgstr "ดูบทความที่เผยแพร่ (สูงสุด 500) ไม่ใช้ AI และไม่ส่งหรือเปลี่ยนอะไร เพิ่มลิงก์เองในตัวแก้ไขบทความ ฉบับร่างติดต่อภายนอกยังไม่ได้สร้าง"
+
+msgid "Link ideas"
+msgstr "แนวคิดลิงก์"
+
+msgid "Orphaned posts"
+msgstr "บทความที่ไม่มีลิงก์เข้า"
+
+msgid "Link Building views"
+msgstr "มุมมองการสร้างลิงก์"
+
+msgid "No ideas found. An idea appears when one post mentions the topic of another post without linking to it."
+msgstr "ไม่พบแนวคิด แนวคิดจะแสดงเมื่อบทความหนึ่งกล่าวถึงหัวข้อของอีกบทความโดยไม่ลิงก์ถึง"
+
+msgid "In this post"
+msgstr "ในบทความนี้"
+
+msgid "Link the words"
+msgstr "ใส่ลิงก์ที่คำว่า"
+
+msgid "To this post"
+msgstr "ไปยังบทความนี้"
+
+msgid "Links in"
+msgstr "ลิงก์เข้า"
+
+msgid "Every published post has at least one link from another post."
+msgstr "บทความที่เผยแพร่ทุกรายการมีลิงก์จากบทความอื่นอย่างน้อยหนึ่งลิงก์"
+
+msgid "Link ideas for it"
+msgstr "แนวคิดลิงก์สำหรับบทความนี้"
+
+msgid "Choose a post"
+msgstr "เลือกบทความ"
+
+msgid "Post or page"
+msgstr "บทความหรือหน้า"
+
+msgid "Choose one"
+msgstr "เลือกหนึ่งรายการ"
+
+msgid "Keyword (leave empty to use the SEO plugin focus keyword)"
+msgstr "คีย์เวิร์ด (เว้นว่างเพื่อใช้คีย์เวิร์ดหลักจากปลั๊กอิน SEO)"
+
+msgid "Run audit"
+msgstr "เริ่มตรวจสอบ"
+
+msgid "That post was not found, or you may not edit it."
+msgstr "ไม่พบบทความนั้น หรือคุณไม่มีสิทธิ์แก้ไข"
+
+msgid "Score %d of 100"
+msgstr "คะแนน %d จาก 100"
+
+msgid "No keyword was chosen and the SEO plugin has no focus keyword for this post, so the keyword checks were skipped."
+msgstr "ไม่ได้เลือกคีย์เวิร์ดและปลั๊กอิน SEO ไม่มีคีย์เวิร์ดหลักของบทความนี้ จึงข้ามการตรวจคีย์เวิร์ด"
+
+msgid "Keyword: %s"
+msgstr "คีย์เวิร์ด: %s"
+
+msgid "Result"
+msgstr "ผลลัพธ์"
+
+msgid "Detail"
+msgstr "รายละเอียด"
+
+msgid "The checks read the saved post text only. Nothing is sent anywhere and nothing is changed."
+msgstr "การตรวจอ่านเฉพาะข้อความบทความที่บันทึกไว้ ไม่ส่งข้อมูลและไม่เปลี่ยนอะไร"
+
+msgid "Search Console"
+msgstr "Search Console"
+
+msgid "Waiting for data"
+msgstr "รอข้อมูล"
+
+msgid "Search Console is on but nothing has been fetched yet. Press Fetch now on SEO Settings."
+msgstr "Search Console เปิดอยู่แต่ยังไม่ได้ดึงข้อมูล กด “ดึงข้อมูลตอนนี้” ในการตั้งค่า SEO"
+
+msgid "Connect your own Search Console on SEO Settings to see your positions here. It is off until you switch it on."
+msgstr "เชื่อมต่อ Search Console ของคุณในการตั้งค่า SEO เพื่อดูอันดับที่นี่ ปิดอยู่จนกว่าคุณจะเปิด"
+
+msgid "Striking distance"
+msgstr "ใกล้หน้าแรก"
+
+msgid "Low CTR"
+msgstr "CTR ต่ำ"
+
+msgid "Slipping"
+msgstr "อันดับตก"
+
+msgid "Keywords at positions %1$d to %2$d with at least %3$d impressions. A better page or a stronger title can move them onto page one."
+msgstr "คีย์เวิร์ดอันดับ %1$d ถึง %2$d ที่มีการแสดงผลอย่างน้อย %3$d ครั้ง หน้าที่ดีขึ้นหรือชื่อที่ดึงดูดกว่าอาจดันขึ้นหน้าแรกได้"
+
+msgid "Keywords at position %1$d or better with at least %2$d impressions and a CTR under %3$s%%. The title or description may not match what people search for."
+msgstr "คีย์เวิร์ดอันดับ %1$d หรือดีกว่า ที่แสดงผลอย่างน้อย %2$d ครั้งและ CTR ต่ำกว่า %3$s%% ชื่อหรือคำอธิบายอาจไม่ตรงกับที่คนค้นหา"
+
+msgid "Keywords that fell %d or more places against the 28 days before. Check the page and refresh it if it is out of date."
+msgstr "คีย์เวิร์ดที่อันดับตก %d อันดับขึ้นไปเมื่อเทียบกับ 28 วันก่อนหน้า ตรวจหน้าและปรับปรุงหากล้าสมัย"
+
+msgid "Ranking Health views"
+msgstr "มุมมองสุขภาพอันดับ"
+
+msgid "Nothing here right now."
+msgstr "ตอนนี้ไม่มีรายการ"
+
+msgid "%1$d of %2$d have data"
+msgstr "มีข้อมูล %1$d จาก %2$d"
+
+msgid "Your own Search Console figures for the last 28 days, compared with the 28 days before. Updated %s. Positions are averages and arrive about three days late."
+msgstr "ตัวเลข Search Console ของคุณใน 28 วันล่าสุด เทียบกับ 28 วันก่อนหน้า อัปเดตเมื่อ %s อันดับเป็นค่าเฉลี่ยและข้อมูลช้าประมาณสามวัน"
+
+msgid "No active keywords yet."
+msgstr "ยังไม่มีคีย์เวิร์ดที่ใช้งาน"
+
+msgid "No data yet. Google shows a keyword only after it got impressions for these exact words."
+msgstr "ยังไม่มีข้อมูล Google จะแสดงคีย์เวิร์ดหลังจากมีการแสดงผลสำหรับคำนั้นตรง ๆ แล้ว"
+
+msgid "Up %s"
+msgstr "ขึ้น %s"
+
+msgid "Down %s"
+msgstr "ลง %s"
+
+msgid "Redirect added."
+msgstr "เพิ่มการเปลี่ยนเส้นทางแล้ว"
+
+msgid "Redirect deleted."
+msgstr "ลบการเปลี่ยนเส้นทางแล้ว"
+
+msgid "That redirect was already gone."
+msgstr "การเปลี่ยนเส้นทางนั้นถูกลบไปแล้ว"
+
+msgid "Add a redirect"
+msgstr "เพิ่มการเปลี่ยนเส้นทาง"
+
+msgid "Old address (a path on your site)"
+msgstr "ที่อยู่เดิม (เส้นทางในเว็บไซต์ของคุณ)"
+
+msgid "New address (a path or a full address)"
+msgstr "ที่อยู่ใหม่ (เส้นทางหรือที่อยู่เต็ม)"
+
+msgid "A permanent (301) redirect. A rule that would send a page to itself or back and forth is refused. Hit counts, patterns, a 404 monitor and automatic redirects when a post address changes are part of Pro."
+msgstr "การเปลี่ยนเส้นทางแบบถาวร (301) กฎที่ส่งหน้ากลับหาตัวเองหรือวนไปมาจะถูกปฏิเสธ การนับจำนวนครั้ง รูปแบบ การเฝ้าดู 404 และการเปลี่ยนเส้นทางอัตโนมัติเมื่อที่อยู่บทความเปลี่ยน อยู่ในรุ่น Pro"
+
+msgid "Add redirect"
+msgstr "เพิ่มการเปลี่ยนเส้นทาง"
+
+msgid "No redirects yet."
+msgstr "ยังไม่มีการเปลี่ยนเส้นทาง"
+
+msgid "Old address"
+msgstr "ที่อยู่เดิม"
+
+msgid "New address"
+msgstr "ที่อยู่ใหม่"
+
+msgid "Disconnected. The key and the stored positions are deleted."
+msgstr "ยกเลิกการเชื่อมต่อแล้ว ลบคีย์และอันดับที่เก็บไว้แล้ว"
+
+msgid "The property must look like sc-domain:example.com or https://example.com/."
+msgstr "พร็อพเพอร์ตี้ต้องมีรูปแบบ sc-domain:example.com หรือ https://example.com/"
+
+msgid "Enter the property and a readable key before switching Search Console on."
+msgstr "กรอกพร็อพเพอร์ตี้และคีย์ที่อ่านได้ก่อนเปิด Search Console"
+
+msgid "Saved. Search Console is on; use Fetch now for the first data."
+msgstr "บันทึกแล้ว Search Console เปิดอยู่ กด “ดึงข้อมูลตอนนี้” เพื่อรับข้อมูลครั้งแรก"
+
+msgid "Saved. Search Console is off, so nothing is sent to Google."
+msgstr "บันทึกแล้ว Search Console ปิดอยู่ จึงไม่มีการส่งข้อมูลไป Google"
+
+msgid "Reads your own search positions for Rank Tracker and Ranking Health. It is off until you switch it on. Only Google is contacted, once a day and when you press Fetch now. No visitor data and no post content is sent."
+msgstr "อ่านอันดับการค้นหาของคุณสำหรับหน้าติดตามอันดับและสุขภาพอันดับ ปิดอยู่จนกว่าคุณจะเปิด ติดต่อเฉพาะ Google วันละครั้งและเมื่อกด “ดึงข้อมูลตอนนี้” ไม่ส่งข้อมูลผู้เข้าชมหรือเนื้อหาบทความ"
+
+msgid "In Google Cloud, create a project, enable the Search Console API and create a service account with a JSON key."
+msgstr "ใน Google Cloud สร้างโปรเจกต์ เปิดใช้ Search Console API และสร้าง service account พร้อมคีย์ JSON"
+
+msgid "In Search Console, add the service account email as a user of your property (Restricted is enough)."
+msgstr "ใน Search Console เพิ่มอีเมลของ service account เป็นผู้ใช้ของพร็อพเพอร์ตี้ (สิทธิ์แบบจำกัดก็พอ)"
+
+msgid "Paste the whole key file below and enter the property."
+msgstr "วางไฟล์คีย์ทั้งหมดด้านล่างและกรอกพร็อพเพอร์ตี้"
+
+msgid "Property"
+msgstr "พร็อพเพอร์ตี้"
+
+msgid "Service-account key (JSON)"
+msgstr "คีย์ service account (JSON)"
+
+msgid "A key is stored (encrypted, never shown again). Leave the box empty to keep it."
+msgstr "เก็บคีย์ไว้แล้ว (เข้ารหัส ไม่แสดงอีก) เว้นว่างเพื่อคงไว้"
+
+msgid "A stored key can no longer be read. Paste it again."
+msgstr "อ่านคีย์ที่เก็บไว้ไม่ได้แล้ว กรุณาวางใหม่"
+
+msgid "Search Console on"
+msgstr "เปิด Search Console"
+
+msgid "Reads your search queries once a day. Off sends nothing."
+msgstr "อ่านคำค้นหาของคุณวันละครั้ง หากปิดจะไม่ส่งข้อมูล"
+
+msgid "Last fetch %1$s: %2$s"
+msgstr "ดึงข้อมูลล่าสุด %1$s: %2$s"
+
+msgid "Stored data for %d keyword."
+msgid_plural "Stored data for %d keywords."
+msgstr[0] "มีข้อมูลของคีย์เวิร์ด %d คำ"
+
+msgid "Fetch now"
+msgstr "ดึงข้อมูลตอนนี้"
+
+msgid "Disconnect and delete data"
+msgstr "ยกเลิกการเชื่อมต่อและลบข้อมูล"
+
+msgid "SEO plugins found"
+msgstr "ปลั๊กอิน SEO ที่พบ"
+
+msgid "Plugin"
+msgstr "ปลั๊กอิน"
+
+msgid "Not found"
+msgstr "ไม่พบ"
+
+msgid "All in One SEO is not supported yet: it keeps its fields in its own database table, not in post fields."
+msgstr "ยังไม่รองรับ All in One SEO เพราะเก็บข้อมูลในตารางฐานข้อมูลของตัวเอง ไม่ใช่ในข้อมูลบทความ"
+
+msgid "Fill the SEO plugin fields in new AI drafts"
+msgstr "กรอกช่องปลั๊กอิน SEO ในฉบับร่าง AI ใหม่"
+
+msgid "Sets the focus keyword and a meta description taken from the first paragraph. Fields that already have a value are never changed. Nothing is sent anywhere and no AI is used."
+msgstr "กำหนดคีย์เวิร์ดหลักและคำอธิบายเมตาจากย่อหน้าแรก ช่องที่มีค่าอยู่แล้วจะไม่ถูกเปลี่ยน ไม่ส่งข้อมูลและไม่ใช้ AI"
+
+msgid "SEO settings"
+msgstr "การตั้งค่า SEO"
+
+msgid "Keyword limit"
+msgstr "ขีดจำกัดคีย์เวิร์ด"
+
+msgid "Most active keywords. Leave empty for no limit."
+msgstr "จำนวนคีย์เวิร์ดที่ใช้งานสูงสุด เว้นว่างเพื่อไม่จำกัด"
+
+msgid "Smallest word count in the On-Page Audit"
+msgstr "จำนวนคำน้อยสุดในการตรวจสอบ On-Page"
+
+msgid "A post with fewer words is marked Improve, and with fewer than half of them, Fix."
+msgstr "บทความที่มีคำน้อยกว่านี้จะถูกระบุว่าควรปรับปรุง และน้อยกว่าครึ่งหนึ่งจะระบุว่าต้องแก้ไข"
+
+msgid "Site profile used by SEO"
+msgstr "ข้อมูลเว็บไซต์ที่ SEO ใช้"
+
+msgid "Nothing entered yet."
+msgstr "ยังไม่ได้กรอกข้อมูล"
+
+msgid "Change these in the Setup Wizard"
+msgstr "เปลี่ยนได้ในตัวช่วยตั้งค่า"
+
+msgid "Add keywords first. The map groups your keywords into topics."
+msgstr "เพิ่มคีย์เวิร์ดก่อน แผนผังจะจัดกลุ่มคีย์เวิร์ดเป็นหัวข้อ"
+
+msgid "%1$d keywords, %2$d gaps"
+msgstr "คีย์เวิร์ด %1$d คำ ช่องว่าง %2$d รายการ"
+
+msgid "Your active keywords, grouped by the words they share. No AI is used and nothing is sent anywhere. A keyword is covered when a post has it in the title, or AI Writer made a draft for it. A gap has no post yet."
+msgstr "คีย์เวิร์ดที่ใช้งาน จัดกลุ่มตามคำที่ใช้ร่วมกัน ไม่ใช้ AI และไม่ส่งข้อมูล คีย์เวิร์ดถือว่าครอบคลุมเมื่อมีบทความใช้ในชื่อเรื่อง หรือนักเขียน AI สร้างฉบับร่างแล้ว ช่องว่างคือยังไม่มีบทความ"
+
+msgid "Gaps only"
+msgstr "เฉพาะช่องว่าง"
+
+msgid "Topic Map views"
+msgstr "มุมมองแผนผังหัวข้อ"
+
+msgid "Not grouped"
+msgstr "ยังไม่จัดกลุ่ม"
+
+msgid "Pillar: %s"
+msgstr "หัวข้อหลัก: %s"
+
+msgid "Topic: %s"
+msgstr "หัวข้อ: %s"
+
+msgid "%1$d of %2$d covered"
+msgstr "ครอบคลุม %1$d จาก %2$d"
+
+msgid "Pillar"
+msgstr "หัวข้อหลัก"
+
+msgid "Covered"
+msgstr "ครอบคลุมแล้ว"
+
+msgid "Gap"
+msgstr "ช่องว่าง"
+
+msgid "Save a draft written by an AI agent"
+msgstr "บันทึกฉบับร่างที่เอเจนต์ AI เขียน"
+
+msgid "Agent article"
+msgstr "บทความจากเอเจนต์"
+
+msgid "Send a title and an article of at least 20 words."
+msgstr "ส่งชื่อเรื่องและบทความอย่างน้อย 20 คำ"
+
+msgid "A similar post already exists: %s. Send force to save it anyway."
+msgstr "มีบทความคล้ายกันอยู่แล้ว: %s ส่ง force เพื่อบันทึกต่อไป"
+
+msgid "Publishing by agents is switched off. The draft waits for a person."
+msgstr "การเผยแพร่โดยเอเจนต์ปิดอยู่ แบบร่างจะรอให้คนตรวจ"
+
+msgid "AI is paused. Switch off \"Pause all AI\" in Settings to run this."
+msgstr "AI ถูกหยุดชั่วคราว ปิด \"หยุด AI ทั้งหมด\" ในการตั้งค่าเพื่อใช้งาน"
+
+msgid "Only a draft saved by your AI agent can be published this way."
+msgstr "เผยแพร่ด้วยวิธีนี้ได้เฉพาะแบบร่างที่เอเจนต์ AI ของคุณบันทึกไว้"
+
+msgid "This article was published once already. A person has to publish it again."
+msgstr "บทความนี้เคยเผยแพร่แล้วครั้งหนึ่ง ต้องให้คนเป็นผู้เผยแพร่อีกครั้ง"
+
+msgid "This post is not a draft."
+msgstr "โพสต์นี้ไม่ใช่แบบร่าง"
+
+msgid "The draft was edited after the agent saved it, so a person has to publish it."
+msgstr "แบบร่างถูกแก้ไขหลังจากเอเจนต์บันทึก จึงต้องให้คนเป็นผู้เผยแพร่"
+
+msgid "The draft has no active keyword, and your conditions need one."
+msgstr "แบบร่างนี้ไม่มีคีย์เวิร์ดที่ใช้งานอยู่ แต่เงื่อนไขของคุณกำหนดให้ต้องมี"
+
+msgid "A similar post exists: %s."
+msgstr "มีโพสต์ที่คล้ายกันอยู่แล้ว: %s"
+
+msgid "Content Score %1$d is under %2$d. Lost points: %3$s."
+msgstr "คะแนนเนื้อหา %1$d ต่ำกว่า %2$d คะแนนที่เสียไป: %3$s"
+
+msgid "The limit of %d published articles in 7 days is reached."
+msgstr "ถึงขีดจำกัดบทความที่เผยแพร่ %d บทความใน 7 วันแล้ว"
+
+msgid "Approve and publish an AI agent draft"
+msgstr "อนุมัติและเผยแพร่แบบร่างของเอเจนต์ AI"
+
+msgid "Publish \"%s\""
+msgstr "เผยแพร่ \"%s\""
+
+msgid "Another article is being published. Try again in a moment."
+msgstr "กำลังเผยแพร่บทความอื่นอยู่ โปรดลองอีกครั้งในอีกสักครู่"
+
+msgid "That post was not found."
+msgstr "ไม่พบโพสต์นั้น"
+
+msgid "You do not have permission to run this."
+msgstr "คุณไม่มีสิทธิ์ใช้งานส่วนนี้"
+
+msgid "WordPress did not publish the post. It was left as it is."
+msgstr "WordPress ไม่ได้เผยแพร่โพสต์ โพสต์ยังคงเดิม"
+
+msgid "Published \"%1$s\" (Content Score %2$d)."
+msgstr "เผยแพร่ \"%1$s\" แล้ว (คะแนนเนื้อหา %2$d)"
+
+msgid "This setting cannot be changed here."
+msgstr "เปลี่ยนการตั้งค่านี้จากที่นี่ไม่ได้"
+
+msgid "The value is too long."
+msgstr "ค่านี้ยาวเกินไป"
+
+msgid "The current value is not text, so it was left alone."
+msgstr "ค่าปัจจุบันไม่ใช่ข้อความ จึงไม่ได้แก้ไข"
+
+msgid "Nothing changed, because the value is the same."
+msgstr "ไม่มีอะไรเปลี่ยน เพราะค่าเหมือนเดิม"
+
+msgid "The change could not be saved."
+msgstr "บันทึกการเปลี่ยนแปลงไม่ได้"
+
+msgid "The change could not be recorded, so it was put back."
+msgstr "บันทึกประวัติการเปลี่ยนแปลงไม่ได้ จึงคืนค่าเดิมแล้ว"
+
+msgid "The draft could not be created."
+msgstr "สร้างแบบร่างไม่ได้"
+
+msgid "The draft could not be recorded, so it was removed."
+msgstr "บันทึกประวัติแบบร่างไม่ได้ จึงลบแบบร่างออกแล้ว"
+
+msgid "The image change could not be recorded, so it was removed."
+msgstr "บันทึกประวัติการเปลี่ยนรูปภาพไม่ได้ จึงลบรูปออกแล้ว"
+
+msgid "The featured image was changed after it was added, so it was left as it is."
+msgstr "รูปภาพเด่นถูกเปลี่ยนหลังจากที่เพิ่มไว้ จึงไม่ได้แก้ไข"
+
+msgid "The old featured image could not be put back."
+msgstr "คืนรูปภาพเด่นเดิมไม่ได้"
+
+msgid "That draft is already gone or in the Trash."
+msgstr "แบบร่างนั้นไม่มีแล้วหรืออยู่ในถังขยะ"
+
+msgid "The post is no longer a draft, so it was left as it is."
+msgstr "โพสต์ไม่ได้เป็นแบบร่างแล้ว จึงไม่ได้แก้ไข"
+
+msgid "The post was edited after it was created, so it was left as it is."
+msgstr "โพสต์ถูกแก้ไขหลังจากสร้าง จึงไม่ได้แก้ไข"
+
+msgid "The draft could not be moved to the Trash."
+msgstr "ย้ายแบบร่างไปถังขยะไม่ได้"
+
+msgid "The change could not be recorded, so Undo is not available for it."
+msgstr "บันทึกประวัติการเปลี่ยนแปลงไม่ได้ จึงเลิกทำรายการนี้ไม่ได้"
+
+msgid "That post is no longer published."
+msgstr "โพสต์นั้นไม่ได้เผยแพร่อยู่แล้ว"
+
+msgid "The post was edited after it was published, so it was left as it is."
+msgstr "โพสต์ถูกแก้ไขหลังจากเผยแพร่ จึงไม่ได้แก้ไข"
+
+msgid "The post could not be turned back into a draft."
+msgstr "เปลี่ยนโพสต์กลับเป็นแบบร่างไม่ได้"
+
+msgid "That post is gone or in the Trash."
+msgstr "โพสต์นั้นไม่มีแล้วหรืออยู่ในถังขยะ"
+
+msgid "The post was edited after the refresh was applied, so it was left as it is."
+msgstr "โพสต์ถูกแก้ไขหลังจากใช้การปรับปรุง จึงไม่ได้แก้ไข"
+
+msgid "The old text was not saved, so this cannot be undone."
+msgstr "ไม่ได้บันทึกข้อความเดิมไว้ จึงเลิกทำไม่ได้"
+
+msgid "The old text could not be put back."
+msgstr "คืนข้อความเดิมไม่ได้"
+
+msgid "That change was not found. It may be older than 90 days."
+msgstr "ไม่พบการเปลี่ยนแปลงนั้น อาจเก่ากว่า 90 วัน"
+
+msgid "That change was already undone."
+msgstr "การเปลี่ยนแปลงนั้นถูกเลิกทำไปแล้ว"
+
+msgid "This change cannot be undone here."
+msgstr "เลิกทำการเปลี่ยนแปลงนี้จากที่นี่ไม่ได้"
+
+msgid "The value was changed again after this change, so it was left as it is."
+msgstr "ค่านี้ถูกเปลี่ยนอีกครั้งหลังจากรายการนี้ จึงไม่ได้แก้ไข"
+
+msgid "The old value could not be put back."
+msgstr "คืนค่าเดิมไม่ได้"
+
+msgid "Saved."
+msgstr "บันทึกแล้ว"
+
+msgid "Publishing by agents"
+msgstr "การเผยแพร่โดยเอเจนต์"
+
+msgid "Agent may approve and publish"
+msgstr "ให้เอเจนต์อนุมัติและเผยแพร่ได้"
+
+msgid "Off by default. Your agent saves its article and publishes it without the Approval Queue when every condition below is met."
+msgstr "ปิดเป็นค่าเริ่มต้น เอเจนต์จะบันทึกบทความและเผยแพร่โดยไม่ผ่านคิวอนุมัติ เมื่อผ่านเงื่อนไขด้านล่างครบทุกข้อ"
+
+msgid "Most articles published in any 7 days (1 to 50)"
+msgstr "จำนวนบทความสูงสุดที่เผยแพร่ได้ในช่วง 7 วันใด ๆ (1 ถึง 50)"
+
+msgid "Lowest Content Score that may be published (50 to 100)"
+msgstr "คะแนนเนื้อหาต่ำสุดที่เผยแพร่ได้ (50 ถึง 100)"
+
+msgid "Needs a keyword from your list"
+msgstr "ต้องมีคีย์เวิร์ดจากรายการของคุณ"
+
+msgid "Refuse when a similar post exists"
+msgstr "ปฏิเสธเมื่อมีโพสต์ที่คล้ายกัน"
+
+msgid "Agents that connect through MCP also need \"Save a draft written by an AI agent\" and \"Approve and publish an AI agent draft\" switched on below."
+msgstr "เอเจนต์ที่เชื่อมต่อผ่าน MCP ต้องเปิด \"บันทึกแบบร่างที่เอเจนต์ AI เขียน\" และ \"อนุมัติและเผยแพร่แบบร่างของเอเจนต์ AI\" ด้านล่างด้วย"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Connection"
+msgstr "การเชื่อมต่อ"
+
+msgid "Not ready"
+msgstr "ยังไม่พร้อม"
+
+msgid "This site does not have the WordPress Abilities API. Update WordPress to version 6.9 or newer to let AI agents use Autopotamus."
+msgstr "เว็บไซต์นี้ไม่มี WordPress Abilities API โปรดอัปเดต WordPress เป็นเวอร์ชัน 6.9 ขึ้นไปเพื่อให้เอเจนต์ AI ใช้ Autopotamus ได้"
+
+msgid "Agents connect through the free WordPress MCP Adapter plugin. It is not active on this site. Autopotamus does not install it for you."
+msgstr "เอเจนต์เชื่อมต่อผ่านปลั๊กอินฟรี WordPress MCP Adapter ซึ่งยังไม่ได้เปิดใช้บนเว็บไซต์นี้ Autopotamus ไม่ติดตั้งให้คุณ"
+
+msgid "The MCP Adapter is active. Its address is %s. An agent signs in as a WordPress user with an application password and can only do what that user may do."
+msgstr "MCP Adapter เปิดใช้งานอยู่ ที่อยู่คือ %s เอเจนต์จะเข้าสู่ระบบเป็นผู้ใช้ WordPress ด้วยรหัสผ่านแอปพลิเคชัน และทำได้เฉพาะสิ่งที่ผู้ใช้นั้นทำได้"
+
+msgid "What agents may ask for"
+msgstr "สิ่งที่เอเจนต์ขอทำได้"
+
+msgid "Everything is off until you switch it on. Medium and high risk requests from an agent wait in the Approval Queue until you approve them, except what you allow under Publishing by agents. Every request is written to the Activity Log."
+msgstr "ทุกอย่างปิดอยู่จนกว่าคุณจะเปิด คำขอความเสี่ยงปานกลางและสูงจากเอเจนต์จะรอในคิวอนุมัติจนกว่าคุณจะอนุมัติ ยกเว้นสิ่งที่คุณอนุญาตไว้ในการเผยแพร่โดยเอเจนต์ ทุกคำขอจะถูกบันทึกในบันทึกกิจกรรม"
+
+msgid "Risk: %s"
+msgstr "ความเสี่ยง: %s"
+
+msgid "Uses your AI provider"
+msgstr "ใช้ผู้ให้บริการ AI ของคุณ"
+
+msgid "Agent publish"
+msgstr "เอเจนต์เผยแพร่"
+
+msgid "Time (UTC)"
+msgstr "เวลา (UTC)"
+
+msgid "Type"
+msgstr "ประเภท"
+
+msgid "Cost (USD)"
+msgstr "ค่าใช้จ่าย (USD)"
+
+msgid "SEO, content and lead actions from Autopotamus."
+msgstr "การทำงานด้าน SEO เนื้อหา และผู้สนใจจาก Autopotamus"
+
+msgid "Autopotamus: %1$s. Risk: %2$s. Medium and high risk requests wait for the site owner to approve them, unless the owner let agents publish their own drafts under set conditions."
+msgstr "Autopotamus: %1$s ความเสี่ยง: %2$s คำขอความเสี่ยงปานกลางและสูงจะรอให้เจ้าของเว็บไซต์อนุมัติ เว้นแต่เจ้าของอนุญาตให้เอเจนต์เผยแพร่แบบร่างของตนเองตามเงื่อนไขที่กำหนด"
+
+msgid "Articles go live before anyone reads them. The Content Score does not check facts, and publishing many unreviewed AI articles can break Google's spam policy. Autopilot publishing uses the same conditions and weekly limit, with its own switch on the Autopilot screen."
+msgstr "บทความจะเผยแพร่ก่อนมีคนอ่าน Content Score ไม่ได้ตรวจข้อเท็จจริง และการเผยแพร่บทความ AI จำนวนมากโดยไม่ตรวจอาจผิดนโยบายสแปมของ Google การเผยแพร่ของ Autopilot ใช้เงื่อนไขและเพดานรายสัปดาห์เดียวกัน โดยมีสวิตช์ของตัวเองบนหน้า Autopilot"
+
+msgid "Published by agents and Autopilot in the last 7 days: %1$d of %2$d. An agent may save up to %3$d drafts in 7 days without the Approval Queue. \"Pause all AI\" stops all of it."
+msgstr "เผยแพร่โดยเอเจนต์และ Autopilot ใน 7 วันที่ผ่านมา: %1$d จาก %2$d เอเจนต์บันทึกแบบร่างได้สูงสุด %3$d ฉบับใน 7 วันโดยไม่ต้องผ่านคิวอนุมัติ \"Pause all AI\" หยุดทั้งหมด"
+
+msgid "Off by default (Careful). When on, the daily run writes the draft and spends AI budget straight away. It publishes only if you also switch on the setting below. Unattended AI content can fall under Google's spam policy on scaled content, so review every draft."
+msgstr "ปิดเป็นค่าเริ่มต้น (Careful) เมื่อเปิด การทำงานรายวันจะเขียนแบบร่างและใช้งบ AI ทันที จะเผยแพร่ก็ต่อเมื่อคุณเปิดการตั้งค่าด้านล่างด้วย เนื้อหา AI ที่ไม่มีคนดูแลอาจเข้าข่ายนโยบายสแปมของ Google จึงควรตรวจแบบร่างทุกฉบับ"
+
+msgid "Autopilot runs at most once a day. It stops for the day if something fails, and it skips a day when \"Pause all AI\" is on or the monthly budget is missing or used up. WordPress starts scheduled work only when the site gets a visit, so a quiet site can run late. Unattended AI content can fall under Google's spam policy on scaled content."
+msgstr "Autopilot ทำงานไม่เกินวันละครั้ง หยุดในวันนั้นถ้ามีข้อผิดพลาด และข้ามวันเมื่อเปิด \"Pause all AI\" หรือไม่มีงบรายเดือนหรือใช้หมดแล้ว WordPress เริ่มงานตามเวลาเมื่อมีคนเข้าเว็บเท่านั้น เว็บที่เงียบอาจทำงานช้า เนื้อหา AI ที่ไม่มีคนดูแลอาจเข้าข่ายนโยบายสแปมของ Google"
+
+msgid "Balanced and publishing: Autopilot writes the draft and publishes it when it meets your conditions. Otherwise it stays a draft."
+msgstr "Balanced และเผยแพร่: Autopilot เขียนแบบร่างและเผยแพร่เมื่อผ่านเงื่อนไขของคุณ มิฉะนั้นจะคงเป็นแบบร่าง"
+
+msgid "Publish drafts that meet your conditions"
+msgstr "เผยแพร่แบบร่างที่ผ่านเงื่อนไขของคุณ"
+
+msgid "Off by default. Needs Balanced. The article goes live before anyone reads it, only when it meets every condition below. The Content Score does not check facts."
+msgstr "ปิดเป็นค่าเริ่มต้น ต้องเปิด Balanced บทความจะเผยแพร่ก่อนมีคนอ่าน เฉพาะเมื่อผ่านทุกเงื่อนไขด้านล่าง Content Score ไม่ได้ตรวจข้อเท็จจริง"
+
+msgid "Conditions: at most %1$d published in 7 days, Content Score %2$d or higher, a keyword from your list: %3$s, no similar post: %4$s, within your word range: %5$s."
+msgstr "เงื่อนไข: เผยแพร่ไม่เกิน %1$d ใน 7 วัน, Content Score %2$d ขึ้นไป, ต้องมีคีย์เวิร์ดจากรายการ: %3$s, ไม่มีโพสต์คล้ายกัน: %4$s, จำนวนคำอยู่ในช่วง: %5$s"
+
+msgid "Change conditions"
+msgstr "เปลี่ยนเงื่อนไข"
+
+msgid "Needs a length within your word range"
+msgstr "ต้องมีจำนวนคำอยู่ในช่วงที่ตั้งไว้"
+
+msgid "The article has %1$d words; your range is %2$d to %3$d."
+msgstr "บทความมี %1$d คำ ช่วงของคุณคือ %2$d ถึง %3$d"
+
+msgid "Wrote a draft for \"%1$s\". Not published: %2$s"
+msgstr "เขียนแบบร่างสำหรับ \"%1$s\" แล้ว ไม่ได้เผยแพร่: %2$s"
+
+msgid "Saved the %s settings."
+msgstr "บันทึกการตั้งค่า %s แล้ว"
+
+msgid "AI does not run until a budget is set. It stops once this month's recorded cost reaches it. Costs are estimates from the prices in each provider card, which you take from your provider's price page."
+msgstr "AI จะไม่ทำงานจนกว่าจะกำหนดงบประมาณ และจะหยุดเมื่อค่าใช้จ่ายที่บันทึกไว้ของเดือนนี้ถึงงบ ค่าใช้จ่ายเป็นการประมาณจากราคาในการ์ดของผู้ให้บริการแต่ละราย ซึ่งคุณนำมาจากหน้าราคาของผู้ให้บริการ"
+
+msgid "The default provider uses a model with no known price. Enter both prices under Advanced on the Connections screen."
+msgstr "ผู้ให้บริการเริ่มต้นใช้โมเดลที่ไม่ทราบราคา ให้กรอกราคาทั้งสองช่องใน \"ขั้นสูง\" ที่หน้า Connections"
+
+msgid "Costs are estimates from the model prices set there."
+msgstr "ค่าใช้จ่ายเป็นการประมาณจากราคาโมเดลที่ตั้งไว้ในหน้านั้น"
+
+msgid "Costs are estimates from the model prices on Connections."
+msgstr "ค่าใช้จ่ายเป็นการประมาณจากราคาโมเดลในหน้า Connections"
+
+msgid "AI does not run until a budget is set. It stops once this month's recorded cost reaches it. Costs are estimates from each model's list price."
+msgstr "AI จะไม่ทำงานจนกว่าจะกำหนดงบประมาณ และจะหยุดเมื่อค่าใช้จ่ายที่บันทึกไว้ของเดือนนี้ถึงงบ ค่าใช้จ่ายเป็นการประมาณจากราคาตั้งของแต่ละโมเดล"
+
+msgid "Uses %1$s. Estimated price per 1M tokens: $%2$s in, $%3$s out."
+msgstr "ใช้ %1$s ราคาโดยประมาณต่อ 1 ล้านโทเคน: ขาเข้า $%2$s ขาออก $%3$s"
+
+msgid "No price is known for this model. Enter both prices under Advanced."
+msgstr "ไม่ทราบราคาของโมเดลนี้ ให้กรอกราคาทั้งสองช่องใน \"ขั้นสูง\""
+
+msgid "Leave a box empty to use the automatic value."
+msgstr "เว้นว่างไว้เพื่อใช้ค่าอัตโนมัติ"
+
+msgid "Model"
+msgstr "โมเดล"
+
+msgid "Price per 1M input tokens (USD)"
+msgstr "ราคาต่อ 1 ล้านโทเคนขาเข้า (USD)"
+
+msgid "Price per 1M output tokens (USD)"
+msgstr "ราคาต่อ 1 ล้านโทเคนขาออก (USD)"
+
+msgid "Built-in prices were checked on %s. Providers change them, so set a spending limit with your provider too."
+msgstr "ราคาในระบบตรวจสอบเมื่อ %s ผู้ให้บริการอาจเปลี่ยนราคา จึงควรตั้งวงเงินกับผู้ให้บริการด้วย"
+
+msgid "Writes your articles, unless a module has its own provider."
+msgstr "ใช้เขียนบทความ เว้นแต่โมดูลจะมีผู้ให้บริการของตัวเอง"
+
+msgid "AI runs only with a budget, and stops when this month's estimated cost reaches it."
+msgstr "AI จะทำงานเมื่อกำหนดงบประมาณแล้ว และหยุดเมื่อค่าใช้จ่ายโดยประมาณของเดือนนี้ถึงงบ"
+
+msgid "Fetched only when you press Add image, or when automatic images are on."
+msgstr "ดึงรูปเมื่อคุณกดเพิ่มรูป หรือเมื่อเปิดรูปอัตโนมัติเท่านั้น"
+
+msgid "Default provider"
+msgstr "ผู้ให้บริการเริ่มต้น"
+
+msgid "Convert images to WebP"
+msgstr "แปลงรูปเป็น WebP"
+
+msgid "Smaller files. If this server cannot make WebP, the original file is kept."
+msgstr "ไฟล์เล็กลง หากเซิร์ฟเวอร์สร้าง WebP ไม่ได้ จะเก็บไฟล์เดิมไว้"
+
+msgid "Add an image when a draft is created"
+msgstr "เพิ่มรูปเมื่อสร้างแบบร่าง"
+
+msgid "Each AI Writer run can override this. Needs an image source and its key."
+msgstr "ปรับได้ในการเขียนแต่ละครั้งของ AI Writer ต้องมีแหล่งรูปภาพและคีย์"
+
+msgid "Your keys"
+msgstr "คีย์ของคุณ"
+
+msgid "Choose a provider"
+msgstr "เลือกผู้ให้บริการ"
+
+msgid "%s (key saved)"
+msgstr "%s (บันทึกคีย์แล้ว)"
+
+msgid "Show"
+msgstr "แสดง"
+
+msgid "API key"
+msgstr "คีย์ API"
+
+msgid "Saved. Type a new key to replace it."
+msgstr "บันทึกแล้ว พิมพ์คีย์ใหม่หากต้องการเปลี่ยน"
+
+msgid "Not tested"
+msgstr "ยังไม่ได้ทดสอบ"
+
+msgid "Connected %s"
+msgstr "เชื่อมต่อแล้ว %s"

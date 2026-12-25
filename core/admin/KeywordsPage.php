@@ -1,6 +1,6 @@
 <?php
 /**
- * Keyword Research screen: add a keyword and ask for suggestions. The list lives in Keyword Vault (KeywordVaultPage). Every action runs through Abilities::run.
+ * Keyword Research screen: suggestions on one half, Keyword Vault (KeywordVaultPage) with its Add keyword popup on the other. Every action runs through Abilities::run.
  *
  * @package Autopotamus
  */
@@ -23,6 +23,18 @@ final class KeywordsPage {
 	 */
 	public static function init(): void {
 		add_action( 'admin_post_' . self::ACTION, array( self::class, 'handle' ) );
+		add_action( 'admin_menu', array( self::class, 'redirect_old_vault' ), 999 );
+	}
+
+	/**
+	 * Keyword Vault used to be its own screen: send saved links to Keyword Research.
+	 */
+	public static function redirect_old_vault(): void {
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect.
+		if ( Menu::page_slug( 'seo_vault' ) === $page && Caps::can( 'admin' ) ) {
+			wp_safe_redirect( Menu::url( 'keywords' ) );
+			exit;
+		}
 	}
 
 	/**
@@ -77,8 +89,7 @@ final class KeywordsPage {
 		} elseif ( is_array( $result ) && isset( $result['summary'] ) ) {
 			Notices::flash( 'success', (string) $result['summary'] );
 		}
-		$back = $text( 'back' );
-		wp_safe_redirect( Menu::url( in_array( $back, array( 'keywords', 'seo_vault' ), true ) ? $back : 'keywords' ) );
+		wp_safe_redirect( Menu::url( 'keywords' ) );
 		exit;
 	}
 
@@ -86,13 +97,11 @@ final class KeywordsPage {
 	 * Print the opening of a small form for this screen.
 	 *
 	 * @param string $class CSS class.
-	 * @param string $back  Screen to come back to after the action: keywords or seo_vault.
 	 */
-	public static function form_open( string $class = 'ap-inline', string $back = 'keywords' ): void {
+	public static function form_open( string $class = 'ap-inline' ): void {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="' . esc_attr( $class ) . '">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
 		echo '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '" />';
-		echo '<input type="hidden" name="back" value="' . esc_attr( $back ) . '" />';
 	}
 
 	/**
@@ -128,20 +137,14 @@ final class KeywordsPage {
 		);
 		echo '</p>';
 
-		self::form_open( 'ap-card' );
-		Ui::card_head( __( 'Add keyword', 'autopotamus' ) );
-		echo '<p><label for="ap-kw-new">' . esc_html__( 'Keyword', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" maxlength="120" id="ap-kw-new" name="keyword" /></p>';
-		echo '<p><label for="ap-kw-intent-new">' . esc_html__( 'Intent', 'autopotamus' ) . '</label><br />';
-		self::intent_select( 'intent', '', 'ap-kw-intent-new' );
-		echo '</p><p><button type="submit" class="button button-primary" name="op" value="add">' . esc_html__( 'Add keyword', 'autopotamus' ) . '</button></p></form>';
-
+		echo '<div class="ap-split ap-split--half"><div class="ap-split__main">';
 		self::form_open( 'ap-card' );
 		Ui::card_head( __( 'Suggest keywords', 'autopotamus' ) );
+		echo '<p class="ap-muted">' . esc_html__( 'Pressing the button makes one request to the provider set for SEO Manager. With a seed word it sends the seed word, country and language, and every suggestion is about the seed word. Without one it sends your niche, audience, main outcome, country and language. Suggestions are saved only when you add them.', 'autopotamus' ) . '</p>';
 		echo '<p><label for="ap-kw-seed">' . esc_html__( 'Seed word (optional)', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" maxlength="80" id="ap-kw-seed" name="seed" /></p>';
 		$profile = SiteProfile::get();
 		echo '<p><label for="ap-kw-country">' . esc_html__( 'Target country', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" maxlength="80" id="ap-kw-country" name="country" value="' . esc_attr( (string) $profile['country'] ) . '" /></p>';
 		echo '<p><label for="ap-kw-language">' . esc_html__( 'Language', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" maxlength="40" id="ap-kw-language" name="language" value="' . esc_attr( (string) $profile['language'] ) . '" /></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'Pressing the button sends your niche, country, language, audience, main outcome and the seed word to your default provider, once. Suggestions are saved only when you add them.', 'autopotamus' ) . '</p>';
 		echo '<p><button type="submit" class="button" name="op" value="suggest">' . esc_html__( 'Suggest keywords', 'autopotamus' ) . '</button></p></form>';
 
 		$suggested = get_transient( Keywords::suggestions_key() );
@@ -162,5 +165,9 @@ final class KeywordsPage {
 			self::form_open();
 			echo '<button type="submit" class="button" name="op" value="clear">' . esc_html__( 'Clear suggestions', 'autopotamus' ) . '</button></form></div>';
 		}
+
+		echo '</div><div class="ap-split__side">';
+		KeywordVaultPage::render();
+		echo '</div></div>';
 	}
 }

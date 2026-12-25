@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Fields: add or delete the extra facts you keep about a contact. The values are filled in on the contact.
+ * Custom Fields: add or delete the extra facts you keep about a lead. The values are filled in on the lead. Adding happens in a popup, like Lists and Tags.
  *
  * @package Autopotamus
  */
@@ -54,29 +54,27 @@ final class FieldsPage {
 		Notices::show();
 		$all = LeadFields::all();
 		echo '<div class="ap-card">';
-		Ui::card_head( __( 'Custom fields', 'autopotamus' ), (string) count( $all ) );
+		Ui::card_head( __( 'Custom fields', 'autopotamus' ), (string) count( $all ), 'info', '', TermsPage::opener( 'ap-field-add', __( 'Add field', 'autopotamus' ), 'button button-primary' ) );
 		if ( ! $all ) {
-			echo '<p class="ap-muted">' . esc_html__( 'No custom fields yet. Add one below, then fill it in on a contact.', 'autopotamus' ) . '</p>';
+			echo '<p class="ap-muted">' . esc_html__( 'No custom fields yet. Press Add field, then fill it in on a lead.', 'autopotamus' ) . '</p>';
 		} else {
 			echo '<table class="ap-table"><thead><tr><th scope="col">' . esc_html__( 'Label', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Type', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Choices', 'autopotamus' ) . '</th><th scope="col">' . esc_html__( 'Action', 'autopotamus' ) . '</th></tr></thead><tbody>';
 			foreach ( $all as $slug => $def ) {
 				echo '<tr><td>' . esc_html( $def['label'] ) . '</td><td>' . esc_html( (string) ( LeadFields::types()[ $def['type'] ] ?? $def['type'] ) ) . '</td><td>' . esc_html( implode( ', ', $def['options'] ) ) . '</td><td>';
 				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-inline"><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="slug" value="' . esc_attr( $slug ) . '" />';
 				wp_nonce_field( self::ACTION );
-				echo '<button type="submit" class="button" name="op" value="delete" onclick="' . esc_attr( 'return confirm(' . wp_json_encode( __( 'Delete this field? Values already saved on contacts are no longer shown.', 'autopotamus' ) ) . ');' ) . '">' . esc_html__( 'Delete', 'autopotamus' ) . '</button></form></td></tr>';
+				echo '<button type="submit" class="button" name="op" value="delete" onclick="' . esc_attr( 'return confirm(' . wp_json_encode( __( 'Delete this field? Values already saved on leads are no longer shown.', 'autopotamus' ) ) . ');' ) . '">' . esc_html__( 'Delete', 'autopotamus' ) . '</button></form></td></tr>';
 			}
 			echo '</tbody></table>';
 		}
-		echo '</div><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-		Ui::card_head( __( 'Add a field', 'autopotamus' ) );
-		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
-		wp_nonce_field( self::ACTION );
+		echo '</div>';
+		TermsPage::dialog_open( 'ap-field-add', __( 'Add field', 'autopotamus' ), self::ACTION );
 		echo '<p><label for="ap-field-label">' . esc_html__( 'Label', 'autopotamus' ) . '</label><br /><input type="text" class="regular-text" id="ap-field-label" name="label" maxlength="' . esc_attr( (string) LeadFields::LABEL_MAX ) . '" required /></p>';
 		echo '<p><label for="ap-field-type">' . esc_html__( 'Type', 'autopotamus' ) . '</label><br /><select id="ap-field-type" name="type">';
 		foreach ( LeadFields::types() as $key => $label ) {
 			echo '<option value="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</option>';
 		}
 		echo '</select></p><p><label for="ap-field-choices">' . esc_html__( 'Choices (Select and Radio only, one on each line)', 'autopotamus' ) . '</label><br /><textarea id="ap-field-choices" name="choices" rows="4" class="large-text"></textarea></p>';
-		echo '<p><button type="submit" class="button button-primary" name="op" value="add">' . esc_html__( 'Add field', 'autopotamus' ) . '</button></p></form>';
+		TermsPage::dialog_close( 'add', __( 'Add field', 'autopotamus' ) );
 	}
 }

@@ -474,6 +474,8 @@
 .ap-page input[type="url"],
 .ap-page input[type="password"],
 .ap-page input[type="search"],
+.ap-page input[type="date"],
+.ap-page input[type="datetime-local"],
 .ap-page select,
 .ap-page textarea {
 	box-sizing: border-box;
@@ -492,6 +494,8 @@
 .ap-page input[type="url"],
 .ap-page input[type="password"],
 .ap-page input[type="search"],
+.ap-page input[type="date"],
+.ap-page input[type="datetime-local"],
 .ap-page select {
 	min-height: var(--wee-control-h);
 	padding: 0 calc(var(--wee-space) * 3);
@@ -507,6 +511,8 @@
 .ap-page input[type="url"]:focus,
 .ap-page input[type="password"]:focus,
 .ap-page input[type="search"]:focus,
+.ap-page input[type="date"]:focus,
+.ap-page input[type="datetime-local"]:focus,
 .ap-page select:focus,
 .ap-page textarea:focus {
 	border-color: var(--wee-color-ring);
@@ -1039,6 +1045,195 @@ body.folded .ap-shell[data-module] .ap-tabs {
 	width: auto;
 }
 
+/* Two equal halves that stack on narrow screens (Keyword Research). */
+.ap-split--half > .ap-split__main,
+.ap-split--half > .ap-split__side {
+	flex: 1 1 calc(var(--wee-space) * 90);
+}
+
+.ap-split--half .ap-card {
+	margin: 0 0 calc(var(--wee-space) * 4);
+}
+
+.ap-split--half .ap-card + .ap-card {
+	margin-top: 0;
+}
+
+.ap-split--half .ap-table th[scope="row"] {
+	width: 100%;
+	white-space: normal;
+}
+
+/* Keyword Vault rows: keyword and badge, then the controls; the controls drop below only when they do not fit. */
+.ap-kw-table,
+.ap-kw-table thead,
+.ap-kw-table tbody {
+	display: block;
+}
+
+.ap-kw-table tr {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	border-top: 1px solid var(--wee-color-border);
+}
+
+.ap-kw-table thead tr {
+	border-top: 0;
+}
+
+.ap-table.ap-kw-table th,
+.ap-table.ap-kw-table td {
+	flex: 0 0 auto;
+	width: auto;
+	padding-left: calc(var(--wee-space) * 2);
+	padding-right: calc(var(--wee-space) * 2);
+	border-top: 0;
+}
+
+.ap-table.ap-kw-table th:first-child,
+.ap-table.ap-kw-table td:first-child {
+	flex: 1 1 calc(var(--wee-space) * 18);
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.ap-kw-table td .ap-badge {
+	margin-left: 0;
+	white-space: nowrap;
+}
+
+.ap-kw-actions {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+}
+
+.ap-kw-actions .ap-inline {
+	margin: 0;
+	white-space: nowrap;
+}
+
+/* Two fields under one label on one row: the first takes the free width (Earnings amount, contact search). */
+.ap-page p.ap-pair {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: calc(var(--wee-space) * 2);
+}
+
+.ap-page p.ap-pair > label:not(.screen-reader-text) {
+	flex: 0 0 100%;
+}
+
+.ap-page p.ap-pair > br {
+	display: none;
+}
+
+.ap-page p.ap-pair > input {
+	flex: 1 1 calc(var(--wee-space) * 24);
+	min-width: 0;
+}
+
+.ap-page p.ap-pair > input ~ input,
+.ap-page p.ap-pair > select {
+	flex: 0 0 auto;
+}
+
+.ap-page p.ap-pair > input ~ input {
+	width: calc(var(--wee-space) * 20);
+	flex-basis: calc(var(--wee-space) * 20);
+}
+
+@supports selector(:has(a)) {
+	@media (min-width: 1100px) {
+		.ap-page .ap-stats:has(> :nth-child(5):last-child) {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+
+		.ap-page .ap-stats:has(> :nth-child(6):last-child) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+	}
+}
+
+.ap-split__side .ap-table th[scope="row"] > a {
+	white-space: normal;
+}
+
+/* Two or more actions side by side at the top of a list card. */
+.ap-btnrow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	margin: var(--wee-field-gap) 0;
+}
+
+.ap-btnrow .ap-inline {
+	margin: 0;
+}
+
+/* Rows that open (Lists): the whole head is clickable. Tokens only. */
+.ap-row {
+	border-top: 1px solid var(--wee-color-border);
+}
+
+.ap-row:first-child {
+	border-top: 0;
+}
+
+.ap-row__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--wee-space) * 3);
+	padding: calc(var(--wee-space) * 2) 0;
+	cursor: pointer;
+}
+
+.ap-page .ap-row__name {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--wee-space) * 2);
+	font-weight: var(--wee-fw-semibold);
+	color: var(--wee-color-foreground);
+	text-decoration: none;
+}
+
+.ap-row__count {
+	margin-inline-start: auto;
+	color: var(--wee-color-muted-foreground);
+}
+
+.ap-row__head .ap-btnrow {
+	margin: 0;
+}
+
+.ap-row__body {
+	padding-bottom: calc(var(--wee-space) * 3);
+}
+
+.ap-actions .ap-start {
+	order: -1;
+	margin-inline-end: auto;
+}
+
+/* Popup: the browser's dialog around an ordinary card. */
+.ap-dialog {
+	box-sizing: border-box;
+	width: calc(var(--wee-space) * 110);
+	max-width: calc(100% - var(--wee-space) * 8);
+	padding: 0;
+	border: 0;
+	border-radius: var(--wee-radius-lg);
+	background: transparent;
+}
+
+.ap-dialog .ap-card {
+	margin: 0;
+}
+
 /* Filter pills and field rows (P050, plan 4I). .ap-filters had no style before. Tokens only. */
 .ap-filters {
 	display: flex;
@@ -1328,6 +1523,7 @@ p.ap-actions {
 	.ap-table.ap-table--cards tbody,
 	.ap-table.ap-table--cards tr,
 	.ap-table.ap-table--cards td {
+		box-sizing: border-box;
 		display: block;
 		width: 100%;
 	}
@@ -1366,6 +1562,15 @@ p.ap-actions {
 		font-weight: var(--wee-fw-medium);
 		text-align: left;
 	}
+
+	.ap-table.ap-table--cards .ap-cell {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.ap-table.ap-table--cards .ap-cell .ap-btnrow {
+		justify-content: flex-end;
+	}
 }
 
 /* Filter forms in one row (P121): fields sit side by side, labels above, wrapping on narrow screens. Tokens only. */
@@ -1389,24 +1594,54 @@ p.ap-actions {
 	max-width: 100%;
 }
 
-/* Short fields share a row (P122): in a card form that has drop-downs or number boxes, those fields sit side by side; every other block keeps its full row. Tokens only. */
+/* A filter row's button ends the row, like every other form. */
 @supports selector(:has(a)) {
-	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		column-gap: calc(var(--wee-space) * 4);
+	.ap-fieldrow > p:has(> button, > input[type=submit]) {
+		margin-inline-start: auto;
+	}
+}
+
+.ap-page .ap-table td.ap-logmsg {
+	overflow-wrap: anywhere;
+}
+
+/* Phone tables: no cell or row label wider than its card. */
+@media (max-width: 782px) {
+	.ap-page .ap-table th[scope="row"] {
+		white-space: normal;
+	}
+}
+
+/* Topic Map: the same column widths in every topic card, one line per keyword. */
+@media (min-width: 783px) {
+	.ap-page .ap-table.ap-topic-table {
+		table-layout: fixed;
 	}
 
-	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > * {
-		flex: 0 0 100%;
-		box-sizing: border-box;
-		min-width: 0;
+	.ap-page .ap-topic-table th,
+	.ap-page .ap-topic-table td {
+		vertical-align: middle;
 	}
 
-	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > :is(p:has(> select), p:has(> input[type=number]), p:has(> input.small-text)) {
-		flex: 0 1 auto;
+	.ap-page .ap-topic-table th:nth-child(1) {
+		width: 30%;
 	}
+
+	.ap-page .ap-topic-table th:nth-child(2),
+	.ap-page .ap-topic-table th:nth-child(3) {
+		width: 13%;
+	}
+
+	.ap-page .ap-topic-table th:last-child,
+	.ap-page .ap-topic-table td:last-child {
+		text-align: right;
+	}
+}
+
+/* Repeating fields take one form column each, like other fields. */
+.ap-admin form.ap-card[data-ap-repeat] > p[data-ap-repeat-row] {
+	grid-column: auto;
+	align-content: flex-start;
 }
 
 /* Full width (P123): long text fields fill their card; short fields in a row keep their own width. */
@@ -1452,17 +1687,6 @@ form.ap-card:not(.ap-fieldrow) textarea {
 	border-color: var(--wee-color-primary);
 	background: var(--wee-color-primary);
 	color: var(--wee-color-primary-foreground);
-}
-
-/* AI Writer and other short-field forms, clean-up (P128): the card head divider runs the full card width; short fields share the row evenly. */
-@supports selector(:has(a)) {
-	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > .ap-card__head {
-		flex: 0 0 calc(100% + var(--wee-card-px) * 2);
-	}
-
-	form.ap-card:has(> p > select, > p > input[type=number]):not(.ap-fieldrow) > :is(p:has(> select), p:has(> input[type=number])) {
-		flex: 1 1 calc(var(--wee-space) * 40);
-	}
 }
 
 /* Profile fields (P130): quick-pick words, help line and character count under a field. */
@@ -1883,7 +2107,7 @@ form.ap-card:not(.ap-fieldrow) textarea {
 .ap-prefrow {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: flex-end;
+	align-items: flex-start;
 	gap: var(--wee-gap) calc(var(--wee-space) * 8);
 }
 
@@ -1893,6 +2117,7 @@ form.ap-card:not(.ap-fieldrow) textarea {
 }
 
 .ap-prefrow__save {
+	align-self: flex-end;
 	margin: 0 0 0 auto;
 }
 
@@ -2280,4 +2505,161 @@ form.ap-card:not(.ap-fieldrow) textarea {
 	display: block;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+
+/* Settings fields in even columns: label, control, then its help (Connections). Tokens only. */
+.ap-formgrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(calc(var(--wee-space) * 48), 1fr));
+	align-items: start;
+	gap: calc(var(--wee-space) * 4);
+	margin: var(--wee-gap) 0;
+}
+
+.ap-formgrid__item {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--wee-space) * 2);
+	min-width: 0;
+}
+
+.ap-formgrid__item select,
+.ap-formgrid__item input {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+.ap-formgrid--switches {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	padding-top: var(--wee-gap);
+	border-top: 1px solid var(--wee-color-border);
+}
+
+.ap-formgrid--switches .ap-field--toggle {
+	flex: 1 1 calc(var(--wee-space) * 64);
+	min-width: 0;
+}
+
+.ap-formgrid--switches > [type="submit"] {
+	margin-inline-start: auto;
+}
+
+.ap-formgrid .ap-field--toggle {
+	margin: 0;
+}
+
+/* Picker: the drop-down keeps one column; cards it has not picked stay hidden. */
+.ap-picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--wee-space) * 3);
+	margin: var(--wee-gap) 0;
+}
+
+.ap-picker select {
+	flex: 0 1 calc(var(--wee-space) * 80);
+}
+
+.ap-admin [data-ap-pick][hidden] {
+	display: none;
+}
+
+/* Save on the right (P131): the row that ends a form, with its Save or main button, sits at the end of the card. Rows that also hold a field are left alone. Admin screens only. */
+@supports selector(:has(a)) {
+	.ap-admin form p:has(> [type="submit"].button-primary, > [type="submit"][value^="save"]):not(:has(> input:not([type="submit"]):not([type="hidden"]), > select, > textarea, > label)) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: calc(var(--wee-space) * 2);
+		margin-inline-start: auto;
+	}
+}
+
+.ap-admin form > [type="submit"].button-primary,
+.ap-admin .ap-prefrow__save > [type="submit"] {
+	display: block;
+	margin-inline-start: auto;
+}
+
+/* Compact forms (P132): in a card, fields and toggles share rows; text areas and notes keep the full row; buttons end the last row when there is room. One column on narrow screens. */
+@supports selector(:has(a)) {
+	.ap-admin :is(form.ap-card, .ap-card > form):not(.ap-fieldrow):not([hidden]):has(> p > select, > p > input:not([type="hidden"]):not([type="submit"]), > .ap-field),
+	.ap-admin .ap-fields {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--wee-space) * 60)), 1fr));
+		align-items: start;
+		column-gap: calc(var(--wee-space) * 4);
+	}
+
+	.ap-admin :is(form.ap-card, .ap-card > form, .ap-fields):not(.ap-fieldrow) > * {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+
+	.ap-admin :is(form.ap-card, .ap-card > form, .ap-fields):not(.ap-fieldrow) > :is(p:has(> select):not(.ap-pair:has(> button)), p:not(.ap-pair:has(> button)):has(> input:not([type="hidden"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"])), .ap-field:not(.ap-field--toggle):not(:has(textarea))) {
+		grid-column: auto;
+	}
+
+	/* A card with only switches keeps them in even columns; next to fields each switch has its own row. */
+	.ap-admin :is(form.ap-card, .ap-card > form, .ap-fields):not(.ap-fieldrow):not(:has(> p > select, > p > textarea, > p > input:not([type="hidden"]):not([type="submit"]))):has(> .ap-field--toggle ~ .ap-field--toggle) > .ap-field--toggle {
+		grid-column: auto;
+	}
+
+	.ap-admin :is(form.ap-card, .ap-card > form, .ap-fields):not(.ap-fieldrow) > p:has(> input[readonly]):has(> input[readonly]) {
+		grid-column: 1 / -1;
+	}
+
+	.ap-admin .ap-toggle__text {
+		max-width: calc(var(--wee-space) * 150);
+	}
+
+	.ap-admin :is(form.ap-card, .ap-card > form, .ap-fields):not(.ap-fieldrow) > .ap-field--toggle {
+		margin-block: var(--wee-space);
+	}
+
+	.ap-admin :is(form.ap-card, .ap-card > form, .ap-fields):not(.ap-fieldrow) > p:not(:has(> button, > input[type="submit"])) > :is(select, input:not([type="checkbox"]):not([type="radio"])) {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.ap-admin :is(form.ap-card, .ap-card > form):not(.ap-fieldrow) > p:has(> [type="submit"]):not(:has(> input:not([type="submit"]):not([type="hidden"]), > select, > textarea, > label)) {
+		grid-column: 1 / -1;
+		justify-self: end;
+		text-align: right;
+	}
+}
+
+@media (min-width: 960px) {
+	@supports selector(:has(a)) {
+	.ap-admin :is(form.ap-card, .ap-card > form):not(.ap-fieldrow) > .ap-fields__side {
+			grid-column: span 2;
+			align-self: center;
+		}
+	}
+}
+
+/* Card footer: the small print on the left, the buttons on the right. */
+.ap-cardfoot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: calc(var(--wee-space) * 2) calc(var(--wee-space) * 4);
+}
+
+.ap-admin .ap-cardfoot > p {
+	margin: 0;
+}
+
+.ap-cardfoot > p:first-child {
+	flex: 1 1 calc(var(--wee-space) * 80);
+}
+
+.ap-cardfoot > p:last-child {
+	margin-inline-start: auto;
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * AI Settings screens: Provider for each Module, Usage and Cost, Budget and Limits, and Settings. Providers and the overall monthly budget are on Connections.
+ * AI Settings screens: Agent Module, Usage and Cost, Budget and Limits, and Settings. Providers and the overall monthly budget are on Agents.
  * Forms save through the Settings API (options.php). Usage and Cost only reads the Activity Log table.
  *
  * @package Autopotamus
@@ -10,6 +10,7 @@ namespace Autopotamus\Core\Admin;
 
 use Autopotamus\Core\Budget;
 use Autopotamus\Core\Generator;
+use Autopotamus\Core\ImageSources;
 use Autopotamus\Core\Providers\Registry;
 use Autopotamus\Core\Runs;
 use Autopotamus\Core\Secrets;
@@ -20,14 +21,14 @@ defined( 'ABSPATH' ) || exit;
 final class AiSettingsPage {
 
 	/**
-	 * Provider for each Module.
+	 * Agent Module.
 	 */
 	public static function modules(): void {
 		settings_errors();
 		$map = Settings::get( 'module_provider' );
 		$map = is_array( $map ) ? $map : array();
 		echo '<form method="post" action="options.php" class="ap-card">';
-		Ui::card_head( __( 'Provider for each module', 'autopotamus' ) );
+		Ui::card_head( __( 'Agent Module', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
 		echo '<p class="ap-muted">' . esc_html__( 'Choose which provider a module uses. If that provider has no readable key, or its model and prices are not filled in, the default provider is used instead.', 'autopotamus' ) . '</p>';
 		foreach ( Generator::modules() as $id => $module ) {
@@ -43,8 +44,18 @@ final class AiSettingsPage {
 			/* translators: %s: provider name. */
 			echo ' <span class="ap-muted">' . esc_html( sprintf( __( 'Uses now: %s', 'autopotamus' ), $name ) ) . '</span></p>';
 		}
-		echo '<p class="ap-muted">' . esc_html__( 'Social Media and Leads will appear here when they are built. Image providers are chosen on Connections.', 'autopotamus' ) . '</p>';
-		submit_button();
+		echo '<p><label for="ap-image-source">' . esc_html__( 'Images', 'autopotamus' ) . '</label><br />';
+		echo '<select id="ap-image-source" aria-describedby="ap-image-source-help" name="' . esc_attr( Settings::OPTION ) . '[image_source]"><option value="">' . esc_html__( 'None', 'autopotamus' ) . '</option>';
+		foreach ( ImageSources::all() as $source_id => $source ) {
+			echo '<option value="' . esc_attr( (string) $source_id ) . '"' . selected( Settings::get( 'image_source' ), $source_id, false ) . '>' . esc_html( (string) ( $source['name'] ?? $source_id ) ) . '</option>';
+		}
+		echo '</select> <span class="ap-muted" id="ap-image-source-help">' . esc_html__( 'Fetched only when you press Add image, or when automatic images are on.', 'autopotamus' ) . '</span></p>';
+		echo '<p class="ap-muted">' . esc_html__( 'Social Media and Leads will appear here when they are built. API keys are added on Agents.', 'autopotamus' ) . '</p>';
+		echo '<div class="ap-formgrid ap-formgrid--switches">';
+		Ui::toggle( Settings::OPTION . '[image_webp]', (bool) Settings::get( 'image_webp' ), __( 'Convert images to WebP', 'autopotamus' ), __( 'Smaller files. If this server cannot make WebP, the original file is kept.', 'autopotamus' ) );
+		Ui::toggle( Settings::OPTION . '[image_auto]', (bool) Settings::get( 'image_auto' ), __( 'Add an image when a draft is created', 'autopotamus' ), __( 'Each AI Writer run can override this. Needs an image source and its key.', 'autopotamus' ) );
+		submit_button( '', 'primary', 'submit', false );
+		echo '</div>';
 		echo '</form>';
 	}
 
@@ -123,7 +134,7 @@ final class AiSettingsPage {
 		echo '<table class="ap-table"><tbody>';
 		echo '<tr><th scope="row">' . esc_html__( 'Spent this month (USD)', 'autopotamus' ) . '</th><td class="ap-num">' . esc_html( Budget::format( $spent ) ) . '</td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Monthly budget (USD)', 'autopotamus' ) . '</th><td class="ap-num">' . ( $cap > 0 ? esc_html( Budget::format( $cap ) ) : esc_html__( 'Not set, so AI does not run', 'autopotamus' ) ) . '</td></tr>';
-		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'The overall budget is set on Connections. Costs are estimates from the prices you entered there.', 'autopotamus' ) . '</p></div>';
+		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'The overall budget is set on Agents. Costs are estimates from the model prices set there.', 'autopotamus' ) . '</p></div>';
 
 		$caps = Settings::get( 'module_budget' );
 		$caps = is_array( $caps ) ? $caps : array();
@@ -153,8 +164,8 @@ final class AiSettingsPage {
 		echo '<form method="post" action="options.php" class="ap-card">';
 		Ui::card_head( __( 'AI settings', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
-		echo '<p><label for="ap-ai-timeout">' . esc_html__( 'Wait for a provider (seconds)', 'autopotamus' ) . '</label><br /><input type="number" min="10" max="180" step="1" class="small-text" id="ap-ai-timeout" name="' . esc_attr( Settings::OPTION . '[ai_timeout]' ) . '" value="' . esc_attr( (string) Settings::get( 'ai_timeout' ) ) . '" /></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'How long a writing request waits for the provider before it stops. Between 10 and 180. A long article may need more.', 'autopotamus' ) . '</p>';
+		echo '<p><label for="ap-ai-timeout">' . esc_html__( 'Wait for a provider (seconds)', 'autopotamus' ) . '</label><br /><input type="number" min="10" max="180" step="1" class="small-text" id="ap-ai-timeout" name="' . esc_attr( Settings::OPTION . '[ai_timeout]' ) . '" value="' . esc_attr( (string) Settings::get( 'ai_timeout' ) ) . '" />';
+		echo '<br /><span class="ap-muted">' . esc_html__( 'How long a writing request waits for the provider before it stops. Between 10 and 180. A long article may need more.', 'autopotamus' ) . '</span></p>';
 		Ui::toggle( Settings::OPTION . '[provider_fallback]', (bool) Settings::get( 'provider_fallback' ), __( 'Try another provider if one fails', 'autopotamus' ), __( 'Off by default. When on and a request to the chosen provider fails, the same request is sent to your default provider, then to any other provider you saved a key for. Each one you connected may then receive your prompt, so switch it on only if you accept that. Nothing is sent to a provider without a saved key.', 'autopotamus' ) );
 		submit_button();
 		echo '</form>';
@@ -170,7 +181,7 @@ final class AiSettingsPage {
 		) as $action => $sent ) {
 			echo '<tr><th scope="row">' . esc_html( $action ) . '</th><td>' . esc_html( $sent ) . '</td></tr>';
 		}
-		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'Only the provider you chose receives it, and only when a button is pressed or an approved request runs. Keys are stored encrypted and never shown again. Autopotamus uses API keys: the Get an API key link on Connections opens the provider\'s own page.', 'autopotamus' ) . '</p></div>';
+		echo '</tbody></table><p class="ap-muted">' . esc_html__( 'Only the provider you chose receives it, and only when a button is pressed or an approved request runs. Keys are stored encrypted and never shown again. Autopotamus uses API keys: the Get an API key link on Agents opens the provider\'s own page.', 'autopotamus' ) . '</p></div>';
 	}
 
 	/**

@@ -38,7 +38,156 @@ final class Writer {
 				'risk'     => 'medium',
 				'ai'       => true,
 			),
+			// Text written by an outside agent: no provider is called, so 'ai' is false; Pause all AI is checked in the callback.
+			'draft_save'       => array(
+				'label'    => __( 'Save a draft written by an AI agent', 'autopotamus' ),
+				'callback' => array( self::class, 'ability_save' ),
+				'preview'  => array( self::class, 'preview_save' ),
+				'risk'     => 'medium',
+				'ai'       => false,
+				'schema'   => array(
+					'type'       => 'object',
+					'required'   => array( 'title', 'content' ),
+					'properties' => array(
+						'title'   => array(
+							'type'        => 'string',
+							'description' => 'Article title, plain text.',
+						),
+						'content' => array(
+							'type'        => 'string',
+							'description' => 'Article body as HTML using only h2, h3, h4, p, ul, ol, li, strong, em and blockquote. At least 20 words. Do not repeat the title.',
+						),
+						'keyword' => array(
+							'type'        => 'string',
+							'description' => 'Optional: an active Autopotamus keyword this article targets, written exactly.',
+						),
+						'force'   => array(
+							'type'        => 'boolean',
+							'description' => 'Optional: save even if a similar post already exists.',
+						),
+					),
+				),
+			),
 		);
+	}
+
+	/**
+	 * The active keyword named in the input (keyword_id or keyword text), null when none is named.
+	 *
+	 * @param array $input keyword_id or keyword.
+	 * @return array|\WP_Error|null
+	 */
+	private static function named_keyword( array $input ) {
+		$id   = isset( $input['keyword_id'] ) ? absint( $input['keyword_id'] ) : 0;
+		$text = isset( $input['keyword'] ) ? trim( sanitize_text_field( (string) $input['keyword'] ) ) : '';
+		if ( ! $id && '' === $text ) {
+			return null;
+		}
+		$rows = $id ? array_filter( array( Keywords::get( $id ) ) ) : Keywords::page( 'active', 1, 200 );
+		foreach ( $rows as $row ) {
+			if ( 'active' === $row['status'] && ( $id || 0 === strcasecmp( $row['keyword'], $text ) ) ) {
+				return $row;
+			}
+		}
+		return new \WP_Error( 'autopotamus_writer', __( 'Choose an active keyword first.', 'autopotamus' ) );
+	}
+
+	/**
+	 * What the owner reads in the Approval Queue before saving an agent's article.
+	 *
+	 * @param array $input title, content, keyword.
+	 * @return array{before:string,after:string}
+	 */
+	public static function preview_save( array $input ): array {
+		$title = sanitize_text_field( (string) ( $input['title'] ?? '' ) );
+		$body  = wp_strip_all_tags( (string) preg_replace( '#</(h[2-4]|p|li|blockquote)>#i', "$0\n", (string) ( $input['content'] ?? '' ) ) );
+		return array(
+			'before' => '',
+			'after'  => trim( $title . "\n\n" . $body ),
+		);
+	}
+
+	/**
+	 * Ability draft_save: keep an article an outside agent wrote, as a draft. No provider is called and nothing is published.
+	 *
+	 * @param array $input title, content, keyword or keyword_id (optional), force (optional).
+	 * @return array|\WP_Error
+	 */
+	public static function ability_save( array $input ) {
+		if ( Settings::get( 'pause_ai' ) ) {
+			return new \WP_Error( 'autopotamus_paused', __( 'AI is paused. Switch off "Pause all AI" in Settings to run this.', 'autopotamus' ) );
+		}
+		$title = mb_substr( sanitize_text_field( (string) ( $input['title'] ?? '' ) ), 0, 200 );
+		$body  = trim( wp_kses( (string) ( $input['content'] ?? '' ), self::allowed_html() ) );
+		$words = count( ContentScore::words( $body ) );
+		if ( '' === $title || $words < 20 ) {
+			return new \WP_Error( 'autopotamus_writer', __( 'Send a title and an article of at least 20 words.', 'autopotamus' ) );
+		}
+		$kw = self::named_keyword( $input );
+		if ( is_wp_error( $kw ) ) {
+			return $kw;
+		}
+		if ( $kw && empty( $input['force'] ) ) {
+			$similar = self::similar_titles( $kw );
+			if ( $similar ) {
+				/* translators: %s: titles of similar posts. */
+				return new \WP_Error( 'autopotamus_similar', sprintf( __( 'A similar post already exists: %s. Send force to save it anyway.', 'autopotamus' ), '"' . implode( '", "', $similar ) . '"' ) );
+			}
+		}
+		$meta = array( self::META_AI => '1' );
+		if ( $kw ) {
+			$meta[ self::META_KEYWORD ] = $kw['keyword'];
+			$meta[ self::META_KW_ID ]   = (string) $kw['id'];
+		}
+		// wp_insert_post expects slashed text, so backslashes in the article survive.
+		$created = Versions::create_draft( wp_slash( $title ), wp_slash( $body ), $meta );
+		if ( is_wp_error( $created ) ) {
+			return $created;
+		}
+		// Marks the draft as the agent's own, with the text as saved, so publishing can tell whether a person edited it.
+		$saved = get_post( (int) $created['post_id'] );
+		update_post_meta( (int) $created['post_id'], AgentPublish::META_AGENT, Versions::post_hash( $saved ) );
+		AgentPublish::note( 'saved' );
+		/* translators: 1: article title, 2: word count. */
+		$summary = sprintf( __( 'Created the draft "%1$s" (%2$d words). It is not published.', 'autopotamus' ), mb_substr( $title, 0, 80 ), $words );
+		$seo     = $kw ? SeoAdapters::apply( (int) $created['post_id'], $kw['keyword'], $body ) : array();
+		if ( $seo ) {
+			/* translators: %s: names of SEO plugins. */
+			$summary .= ' ' . sprintf( __( 'SEO fields filled for %s.', 'autopotamus' ), implode( ', ', $seo ) );
+		}
+		$versions = array( $created['version_id'] );
+		$log      = array();
+		if ( Settings::get( 'image_auto' ) ) {
+			self::add_image( (int) $created['post_id'], $summary, $versions, $log );
+		}
+		return array(
+			'post_id'  => $created['post_id'],
+			'summary'  => $summary,
+			'versions' => $versions,
+			'log'      => $log,
+		);
+	}
+
+	/**
+	 * Add the draft's image and report it in the summary. A failure is noted, never fatal: the draft is already saved.
+	 *
+	 * @param int    $post_id  Draft id.
+	 * @param string $summary  Text for the log, extended here.
+	 * @param int[]  $versions Undo records, extended here.
+	 * @param array  $log      Log fields; the image cost is added.
+	 */
+	private static function add_image( int $post_id, string &$summary, array &$versions, array &$log ): void {
+		$added = Images::ability_fetch( array( 'post_id' => $post_id ) );
+		if ( is_wp_error( $added ) ) {
+			/* translators: %s: reason. */
+			$summary .= ' ' . sprintf( __( 'No image added: %s', 'autopotamus' ), $added->get_error_message() );
+			return;
+		}
+		$summary .= ' ' . $added['summary'];
+		if ( isset( $added['log']['cost_micro'] ) ) {
+			$log['cost_micro'] = ( $log['cost_micro'] ?? 0 ) + (int) $added['log']['cost_micro'];
+		}
+		$versions = array_merge( $versions, $added['versions'] );
 	}
 
 	/**
@@ -113,9 +262,10 @@ final class Writer {
 		}
 		$pending = array();
 		foreach ( Approvals::page( 'pending', 1, 200 ) as $request ) {
-			if ( 'generate_article' === $request['ability'] ) {
+			if ( in_array( $request['ability'], array( 'generate_article', 'draft_save' ), true ) ) {
 				$input     = json_decode( (string) $request['input'], true );
-				$pending[] = is_array( $input ) ? (int) ( $input['keyword_id'] ?? 0 ) : 0;
+				$named     = is_array( $input ) ? self::named_keyword( $input ) : null;
+				$pending[] = is_array( $named ) ? (int) $named['id'] : 0;
 			}
 		}
 		return array( $used, $pending );
@@ -262,15 +412,7 @@ final class Writer {
 		}
 		$image = isset( $input['image'] ) ? (string) $input['image'] : '';
 		if ( '1' === $image || ( '' === $image && Settings::get( 'image_auto' ) ) ) {
-			$added = Images::ability_fetch( array( 'post_id' => $created['post_id'] ) );
-			if ( is_wp_error( $added ) ) {
-				/* translators: %s: reason. */
-				$summary .= ' ' . sprintf( __( 'No image added: %s', 'autopotamus' ), $added->get_error_message() );
-			} else {
-				$summary .= ' ' . $added['summary'];
-				$log['cost_micro'] += isset( $added['log']['cost_micro'] ) ? (int) $added['log']['cost_micro'] : 0;
-				$versions = array_merge( $versions, $added['versions'] );
-			}
+			self::add_image( (int) $created['post_id'], $summary, $versions, $log );
 		}
 		return array(
 			'post_id'  => $created['post_id'],

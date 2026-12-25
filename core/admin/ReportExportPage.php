@@ -66,7 +66,7 @@ final class ReportExportPage {
 			echo '<option value="' . esc_attr( (string) $period ) . '"' . selected( 30, $period, false ) . '>' . esc_html( sprintf( _n( 'Last %d day', 'Last %d days', $period, 'autopotamus' ), $period ) ) . '</option>';
 		}
 		echo '</select></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'A report holds totals only: no email addresses and no names. To export your contacts, use Leads, Import and Export. Article performance always shows the latest 28 days from your Search Console and ignores the period.', 'autopotamus' ) . '</p>';
+		echo '<p class="ap-muted">' . esc_html__( 'A report holds totals only: no email addresses and no names. To export your leads, use Leads, Import and Export. Article performance always shows the latest 28 days from your Search Console and ignores the period.', 'autopotamus' ) . '</p>';
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Download CSV', 'autopotamus' ) . '</button></p></form></div>';
 	}
 }

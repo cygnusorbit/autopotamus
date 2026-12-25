@@ -20,11 +20,14 @@ final class Ui {
 	 * @param string $variant Badge look: ok, bad, warn or info.
 	 * @param string $url     Optional address; when set the title is a link.
 	 */
-	public static function card_head( string $title, string $badge = '', string $variant = 'info', string $url = '' ): void {
+	public static function card_head( string $title, string $badge = '', string $variant = 'info', string $url = '', string $tools = '' ): void {
 		$variant = in_array( $variant, array( 'ok', 'bad', 'warn', 'info' ), true ) ? $variant : 'info';
 		echo '<div class="ap-card__head"><h2 class="ap-card__title">' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) ) . '</h2>';
 		if ( '' !== $badge ) {
 			echo '<span class="ap-badge ap-badge--' . esc_attr( $variant ) . '">' . esc_html( $badge ) . '</span>';
+		}
+		if ( '' !== $tools ) {
+			echo '<span class="ap-card__tools">' . wp_kses_post( $tools ) . '</span>';
 		}
 		echo '</div>';
 	}

@@ -146,7 +146,7 @@ abstract class Base implements Provider {
 		}
 		if ( in_array( $code, array( 400, 401, 403 ), true ) ) {
 			/* translators: %s: provider name. */
-			return array( 'ok' => false, 'message' => sprintf( __( '%s did not accept the key.', 'autopotamus' ), $this->name() ) );
+			return array( 'ok' => false, 'rejected' => true, 'message' => sprintf( __( '%s did not accept the key.', 'autopotamus' ), $this->name() ) );
 		}
 		/* translators: 1: provider name, 2: HTTP status number. */
 		return array( 'ok' => false, 'message' => sprintf( __( '%1$s answered with HTTP %2$d, so the key could not be checked.', 'autopotamus' ), $this->name(), $code ) );

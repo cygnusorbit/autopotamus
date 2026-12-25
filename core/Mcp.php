@@ -112,9 +112,9 @@ final class Mcp {
 				array(
 					'label'               => $def['label'],
 					/* translators: 1: action name, 2: risk level (low, medium or high). */
-					'description'         => sprintf( __( 'Autopotamus: %1$s. Risk: %2$s. Medium and high risk requests wait for the site owner to approve them.', 'autopotamus' ), $def['label'], $def['risk'] ),
+					'description'         => sprintf( __( 'Autopotamus: %1$s. Risk: %2$s. Medium and high risk requests wait for the site owner to approve them, unless the owner let agents publish their own drafts under set conditions.', 'autopotamus' ), $def['label'], $def['risk'] ),
 					'category'            => self::CATEGORY,
-					'input_schema'        => array(
+					'input_schema'        => $def['schema'] ?? array(
 						'type'                 => 'object',
 						'additionalProperties' => true,
 					),

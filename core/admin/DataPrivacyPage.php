@@ -24,8 +24,8 @@ final class DataPrivacyPage {
 		echo '<form method="post" action="options.php" class="ap-card">';
 		Ui::card_head( __( 'Keep and delete', 'autopotamus' ) );
 		settings_fields( Settings::GROUP );
-		echo '<p><label for="ap-runs-days">' . esc_html__( 'Keep the Activity Log for this many days', 'autopotamus' ) . '</label><br /><input type="number" min="0" max="3650" step="1" class="small-text" id="ap-runs-days" name="' . esc_attr( Settings::OPTION . '[runs_retention_days]' ) . '" value="' . esc_attr( (string) Settings::get( 'runs_retention_days' ) ) . '" /></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'Older rows are removed once a day. 0 keeps everything. Saved versions for Undo are not affected.', 'autopotamus' ) . '</p>';
+		echo '<p><label for="ap-runs-days">' . esc_html__( 'Keep the Activity Log for this many days', 'autopotamus' ) . '</label><br /><input type="number" min="0" max="3650" step="1" class="small-text" id="ap-runs-days" name="' . esc_attr( Settings::OPTION . '[runs_retention_days]' ) . '" value="' . esc_attr( (string) Settings::get( 'runs_retention_days' ) ) . '" />';
+		echo '<br /><span class="ap-muted">' . esc_html__( 'Older rows are removed once a day. 0 keeps everything. Saved versions for Undo are not affected.', 'autopotamus' ) . '</span></p>';
 		Ui::toggle(
 			Settings::OPTION . '[delete_data]',
 			(bool) Settings::get( 'delete_data' ),
@@ -47,7 +47,7 @@ final class DataPrivacyPage {
 
 		echo '<div class="ap-card">';
 		Ui::card_head( __( 'Personal data requests', 'autopotamus' ), '', 'info' );
-		echo '<p>' . esc_html__( 'A person who asks for their data or asks you to erase it is handled with the WordPress tools. They find and remove a contact by email address.', 'autopotamus' ) . '</p>';
+		echo '<p>' . esc_html__( 'A person who asks for their data or asks you to erase it is handled with the WordPress tools. They find and remove a lead by email address.', 'autopotamus' ) . '</p>';
 		echo '<p><a href="' . esc_url( admin_url( 'export-personal-data.php' ) ) . '">' . esc_html__( 'Export personal data', 'autopotamus' ) . '</a> &middot; <a href="' . esc_url( admin_url( 'erase-personal-data.php' ) ) . '">' . esc_html__( 'Erase personal data', 'autopotamus' ) . '</a></p></div>';
 	}
 }

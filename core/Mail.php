@@ -234,12 +234,12 @@ final class Mail {
 	public static function audience_label( string $audience ): string {
 		if ( preg_match( '/^(list|tag):(\d+)$/', $audience, $m ) ) {
 			$term = Terms::get( (int) $m[2] );
-			return $term ? ( 'list' === $m[1] ? __( 'List: ', 'autopotamus' ) : __( 'Tag: ', 'autopotamus' ) ) . $term['name'] : __( 'All subscribed contacts', 'autopotamus' );
+			return $term ? ( 'list' === $m[1] ? __( 'List: ', 'autopotamus' ) : __( 'Tag: ', 'autopotamus' ) ) . $term['name'] : __( 'All subscribed leads', 'autopotamus' );
 		}
 		if ( preg_match( '/^seg:(s[a-f0-9]{8})$/', $audience, $m ) && isset( Segments::all()[ $m[1] ] ) ) {
 			return __( 'Segment: ', 'autopotamus' ) . Segments::all()[ $m[1] ]['name'];
 		}
-		return __( 'All subscribed contacts', 'autopotamus' );
+		return __( 'All subscribed leads', 'autopotamus' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * SEO Manager > Competitor Check: compare up to 3 pages you type with one of your own posts. Uses admin-post with a nonce and the admin capability.
+ * SEO Manager > Competitor Check: compare the pages you type with one of your own posts. Uses admin-post with a nonce and the admin capability.
  *
  * @package Autopotamus
  */
@@ -14,7 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class CompetitorPage {
 
-	public const ACTION = 'autopotamus_competitor';
+	public const ACTION       = 'autopotamus_competitor';
+	public const START_FIELDS = 3; // Address boxes shown at first; [+] adds more.
 
 	/**
 	 * Hook registration.
@@ -38,7 +39,7 @@ final class CompetitorPage {
 		if ( ! Caps::can( 'admin' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'autopotamus' ), '', array( 'response' => 403 ) );
 		}
-		$raw   = isset( $_POST['url'] ) && is_array( $_POST['url'] ) ? array_slice( wp_unslash( $_POST['url'] ), 0, CompetitorCheck::MAX_PAGES ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each address is cleaned by esc_url_raw below.
+		$raw   = isset( $_POST['url'] ) && is_array( $_POST['url'] ) ? wp_unslash( $_POST['url'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each address is cleaned by esc_url_raw below.
 		$urls  = array();
 		foreach ( $raw as $u ) {
 			$u = is_string( $u ) ? trim( $u ) : '';
@@ -46,16 +47,13 @@ final class CompetitorPage {
 				$urls[] = $u;
 			}
 		}
+		$urls = array_values( array_unique( $urls ) );
 		if ( ! $urls ) {
 			Notices::flash( 'error', __( 'Type at least one competitor page address.', 'autopotamus' ) );
 			wp_safe_redirect( Menu::url( 'seo_competitor' ) );
 			exit;
 		}
-		$pages = array();
-		foreach ( $urls as $u ) {
-			$res     = CompetitorCheck::fetch( $u );
-			$pages[] = is_wp_error( $res ) ? array( 'url' => esc_url_raw( $u ), 'error' => $res->get_error_message() ) : $res;
-		}
+		$pages    = CompetitorCheck::fetch_all( $urls );
 		$own      = null;
 		$own_text = '';
 		$post_id  = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
@@ -70,6 +68,8 @@ final class CompetitorPage {
 		set_transient(
 			self::key(),
 			array(
+				'urls'  => array_map( 'esc_url_raw', $urls ),
+				'post'  => $post_id,
 				'own'   => $own,
 				'pages' => $pages,
 				'gaps'  => $own ? CompetitorCheck::gaps( $own_text, $good ) : array(),
@@ -102,23 +102,30 @@ final class CompetitorPage {
 	public static function render(): void {
 		Notices::show();
 		$posts = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 100, 'orderby' => 'date', 'order' => 'DESC' ) );
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-		Ui::card_head( __( 'Pages to compare', 'autopotamus' ), '3', 'info' );
+		$stored = get_transient( self::key() );
+		$typed  = is_array( $stored ) && ! empty( $stored['urls'] ) ? array_values( (array) $stored['urls'] ) : array();
+		$chosen = is_array( $stored ) ? (int) ( $stored['post'] ?? 0 ) : 0;
+		echo '<form method="post" data-ap-repeat action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+		Ui::card_head( __( 'Pages to compare', 'autopotamus' ) );
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
 		wp_nonce_field( self::ACTION );
 		echo '<p><label for="ap-comp-post">' . esc_html__( 'Your post (optional)', 'autopotamus' ) . '</label><br /><select id="ap-comp-post" name="post_id"><option value="0">' . esc_html__( 'None', 'autopotamus' ) . '</option>';
 		foreach ( $posts as $p ) {
-			echo '<option value="' . esc_attr( (string) $p->ID ) . '">' . esc_html( get_the_title( $p ) ) . '</option>';
+			echo '<option value="' . esc_attr( (string) $p->ID ) . '"' . selected( $chosen, $p->ID, false ) . '>' . esc_html( get_the_title( $p ) ) . '</option>';
 		}
 		echo '</select></p>';
-		for ( $i = 1; $i <= CompetitorCheck::MAX_PAGES; $i++ ) {
-			/* translators: %d: number. */
-			echo '<p><label for="ap-comp-url-' . esc_attr( (string) $i ) . '">' . esc_html( sprintf( __( 'Competitor page %d', 'autopotamus' ), $i ) ) . '</label><br /><input type="url" class="regular-text" maxlength="500" id="ap-comp-url-' . esc_attr( (string) $i ) . '" name="url[]" placeholder="https://" /></p>';
+		/* translators: %d: number. */
+		$label = __( 'Competitor page %d', 'autopotamus' );
+		$count = max( self::START_FIELDS, count( $typed ) );
+		for ( $i = 1; $i <= $count; $i++ ) {
+			$id = 'ap-comp-url-' . $i;
+			echo '<p class="ap-pair" data-ap-repeat-row><label for="' . esc_attr( $id ) . '" data-ap-label="' . esc_attr( $label ) . '">' . esc_html( sprintf( $label, $i ) ) . '</label>';
+			echo '<input type="url" maxlength="500" id="' . esc_attr( $id ) . '" name="url[]" value="' . esc_attr( $typed[ $i - 1 ] ?? '' ) . '" placeholder="https://" />';
+			echo '<button type="button" class="button" data-ap-remove hidden aria-label="' . esc_attr__( 'Remove this address', 'autopotamus' ) . '">&times;</button></p>';
 		}
 		echo '<p class="ap-muted">' . esc_html__( 'When you press the button, your server requests each address once, from your site and not from your visitors. Nothing from your site is sent. Pages that block requests will show an error. Search results are not used: you choose the pages.', 'autopotamus' ) . '</p>';
-		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Check pages', 'autopotamus' ) . '</button></p></form>';
+		echo '<p><button type="button" class="button" data-ap-add hidden>+ ' . esc_html__( 'Add competitor', 'autopotamus' ) . '</button> <button type="submit" class="button button-primary">' . esc_html__( 'Check pages', 'autopotamus' ) . '</button></p></form>';
 
-		$stored = get_transient( self::key() );
 		if ( ! is_array( $stored ) || empty( $stored['pages'] ) ) {
 			return;
 		}

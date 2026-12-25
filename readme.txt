@@ -3,7 +3,7 @@ Tags: seo, ai, content, keywords, leads
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.0.7
+Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,34 +11,35 @@ AI-powered plugin that plans, writes and measures toward your keywords and leads
 
 == Description ==
 
-Autopotamus is in early development. It works with your own accounts and keys, and nothing is published without your approval.
+Autopotamus is in early development. It works with your own accounts and keys, and nothing is published without your approval unless you switch on publishing by agents or publishing by Autopilot, and set the conditions.
 
 What is built so far:
 
-* Content Generation: AI Writer with an Approval Queue, templates, bulk and scheduled requests, refresh proposals, and images from Pixabay or your own OpenAI account.
+* Content Generation: AI Writer with an Approval Queue, templates, bulk and scheduled requests, refresh proposals, and images from Pixabay or your own OpenAI or Google Gemini account.
 * SEO Manager: keyword research and vault, topic map, content calendar, link ideas and orphaned posts, on-page audit, content health, SEO plugin adapters (Yoast SEO, Rank Math, SEOPress), and optional Search Console rank tracking and ranking health.
 * Revenue Manager: offers, affiliate network disclosures, advert groups and slots, and your own AdSense code with a policy check.
-* AI Settings: your own provider keys (stored encrypted), a provider for each module, usage and cost, and a monthly budget cap.
+* AI Settings: your own provider keys (stored encrypted), an Agent Module screen to set the provider per module, usage and cost, and a monthly budget cap.
 * Dashboard, Weekly Review and Autopilot with a careful mode.
 
 Planned: Leads, Social Media, a competitor check, and more settings. Autopotamus does not promise rankings, earnings or lead volumes.
 
 == External services ==
 
-Autopotamus uses no hosted service of its own. It makes external calls only when you press a button, and only to a provider you set up yourself. "Test connection" on the Connections screen sends a request to list models. "Generate test text" on the Activity Log screen sends the prompt you typed and the model name you entered to your default provider. Both send your API key in the request header. The providers:
+Autopotamus uses no hosted service of its own. It makes external calls only when you press a button, or on the schedule you switch on (Autopilot, bulk and scheduled requests), or when an AI agent you allowed saves a draft and automatic images are on, and only to a provider you set up yourself. "Test connection" on the Agents screen sends a request to list models. "Generate test text" on the Activity Log screen sends the prompt you typed and the model name you entered to your default provider. Both send your API key in the request header. The providers:
 
 * OpenAI (api.openai.com): sends a request to list models, with your API key in the request header. Terms: https://openai.com/policies/
 * Anthropic (api.anthropic.com): sends a request to list models, with your API key in the request header. Terms: https://www.anthropic.com/legal/
 * Google Gemini (generativelanguage.googleapis.com): sends a request to list models, with your API key in the request header. Terms: https://policies.google.com/terms
-* OpenAI image generation (api.openai.com/v1/images/generations): only when you choose the image source "AI-generated (OpenAI)" and press "Add image" on a draft in the Approval Queue, or write a draft with the image option on. One request is sent with your API key in the request header, the image model name you entered and a prompt built from the draft's title. The picture comes back in the reply and is saved to your Media Library. Terms: https://openai.com/policies/
-* Pixabay (pixabay.com): "Test connection" on the Connections screen sends one small search for the word "coffee", with your API key in the web address of the request (Pixabay requires this). When you press "Add image" on a draft in the Approval Queue, one search for the draft's keyword is sent to Pixabay (key in the web address, as Pixabay requires), the result is cached for 24 hours, and one image is downloaded from Pixabay's servers to your Media Library. Nothing is sent about visitors. Terms: https://pixabay.com/service/terms/
+* OpenAI image generation (api.openai.com/v1/images/generations): only when you choose the image source "AI-generated (OpenAI)" and press "Add image" on a draft in the Approval Queue, or write a draft with the image option on. One request is sent with your API key in the request header, the image model name (the one shipped with the plugin, or your own) and a prompt built from the draft's title. The picture comes back in the reply and is saved to your Media Library. Terms: https://openai.com/policies/
+* Google Gemini image generation (generativelanguage.googleapis.com): only when you choose the image source "AI-generated (Google Gemini)" and press "Add image" on a draft in the Approval Queue, or a draft is created with the image option on. One request is sent with your API key in the request header, the image model name in the address and a prompt built from the draft's title. The picture comes back in the reply and is saved to your Media Library. Terms: https://policies.google.com/terms and https://ai.google.dev/gemini-api/terms
+* Pixabay (pixabay.com): "Test connection" on the Agents screen sends one small search for the word "coffee", with your API key in the web address of the request (Pixabay requires this). When you press "Add image" on a draft in the Approval Queue, one search for the draft's keyword is sent to Pixabay (key in the web address, as Pixabay requires), the result is cached for 24 hours, and one image is downloaded from Pixabay's servers to your Media Library. The same happens when a draft is created and "Add an image when a draft is created" is on. Nothing is sent about visitors. Terms: https://pixabay.com/service/terms/
 
 * Google AdSense earnings (oauth2.googleapis.com, accounts.google.com and adsense.googleapis.com): only when you create your own Google OAuth client on the Earnings screen, click Connect and allow read-only access. Once a day (only while Sync every day is on) and when you press Sync now, the plugin trades its stored refresh token for an access token and asks for the daily estimated earnings of the last 31 days and your AdSense account name. It sends no visitor data and no post content. Switch the daily sync off or press Disconnect and nothing more is sent; Disconnect also deletes the client secret and the tokens. Google's terms: https://policies.google.com/terms and privacy policy: https://policies.google.com/privacy
 * Google Search Console (oauth2.googleapis.com and www.googleapis.com): only when you paste your own service-account key on the SEO Settings screen, enter your property and switch Search Console on. Once a day (and when you press Fetch now) the plugin sends Google a signed sign-in request made from your key, then asks for the search queries and the page addresses your site got in the last 56 days (read-only). It sends no visitor data and no post content. Switch it off or press Disconnect and nothing more is sent; Disconnect also deletes the key, the stored positions and the stored page figures. Google's terms: https://policies.google.com/terms and privacy policy: https://policies.google.com/privacy
 * Google AdSense (pagead2.googlesyndication.com): only when you paste your own AdSense code into a unit on the AdSense screen and switch AdSense on. The plugin itself sends nothing to Google. The code you saved is printed on your single posts, so your visitors' browsers load Google's script and Google may set cookies, as described in Google's terms. Where the law requires consent (for example in the EEA, UK and Switzerland) you need a consent tool. Terms: https://policies.google.com/terms
 * Pages you type in Competitor Check (any website): only when you press "Check pages" on SEO Manager, Competitor Check, the plugin requests each address you typed, once, from your server (not from your visitors' browsers), with a plain request that names the plugin and your site address. Requests to private network addresses (other than your own site) are refused. Nothing from your site is sent in the request. The pages' text is read and counted on your site and only the figures and headings are kept, for one hour, for you only. Each website's own terms apply.
 
-No visitor data is sent by this version. The text sent is the prompt you type on the Activity Log screen and, when you press "Suggest keywords" on the Keywords and Topics screen, a short prompt built from your niche, target country, language, audience, main outcome and the seed word you typed. When you press "Generate draft" on the AI Writer screen, two prompts go to your default provider: one built from your Site Profile (niche, country, language, audience, tone, reading level, words to avoid), the keyword and its intent, and one that adds the outline the AI wrote. The reply is saved as a draft in your own database and is never published. Your keyword list stays in your own database. The Activity Log stores no prompts or replies, only which ability ran, the provider, token counts and the estimated cost. AI features do not run until you set a monthly budget. A separate table keeps the before and after text of changes the plugin makes, so you can undo them. It stays in your own database and is deleted after 90 days. Requests that need approval and come from outside the admin screens (REST, MCP or scheduled jobs) are kept in a queue table in your database, with the input they were sent, for 90 days. Keys are stored encrypted in your database and are never shown again. When features that connect to other outside services are added (image APIs, Search Console, Affigato), each one will be off until you opt in and will be listed here with what is sent and where.
+No visitor data is sent by this version. The text sent is the prompt you type on the Activity Log screen and, when you press "Suggest keywords" on the Keyword Research screen, a short prompt to the provider set for SEO Manager: the seed word, target country and language if you typed a seed word, otherwise your niche, audience, main outcome, target country and language. When you press "Generate draft" on the AI Writer screen, two prompts go to your default provider: one built from your Site Profile (niche, country, language, audience, tone, reading level, words to avoid), the keyword and its intent, and one that adds the outline the AI wrote. The reply is saved as a draft in your own database and is never published. Your keyword list stays in your own database. The Activity Log stores no prompts or replies, only which ability ran, the provider, token counts and the estimated cost. AI features do not run until you set a monthly budget. A separate table keeps the before and after text of changes the plugin makes, so you can undo them. It stays in your own database and is deleted after 90 days. Requests that need approval and come from outside the admin screens (REST, MCP or scheduled jobs) are kept in a queue table in your database, with the input they were sent, for 90 days. Keys are stored encrypted in your database and are never shown again. When features that connect to other outside services are added (image APIs, Search Console, Affigato), each one will be off until you opt in and will be listed here with what is sent and where.
 
 Lead capture: when you switch on the sign-up form, visitors' email addresses (and a name if you ask for it) are saved in your own WordPress database only. They are sent to no outside service and the plugin sets no tracking cookie. You choose how long they are kept in Leads Settings, and you are responsible for your own privacy notice and email laws.
 
@@ -61,6 +62,43 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 2. Activate it through the Plugins screen.
 
 == Changelog ==
+
+= 0.1.0 =
+* Leads: Custom Fields adds a field in a popup, and every screen now says leads instead of contacts.
+* Leads: Import from ZapPopPop follows Form Matching and converts popup dates such as 31/01/2027.
+* Leads: Lead Inbox and Contacts are now one set of leads inside the Lists screen. Click a list to see its leads; one popup shows and changes a lead. Old links open Lists.
+* Leads: Lists, Tags and Segments show plain rows. Adding, editing and saving a segment open a popup.
+* Fixed: a popup drop-down with more than 20 choices, or very long ones, is now kept as a text field so no answer is lost. A choice named 0 is kept.
+* Import from ZapPopPop now brings the article, campaign, device and consent wording and time, when ZapPopPop saved them.
+* Leads: popup plugins on your site can send sign-ups to your contacts and lists. Form Matching says where each popup field goes. Nothing is sent outside your site.
+* Leads: Import from ZapPopPop brings its saved sign-ups into your contacts, lists and tags, after you check the counts.
+* Leads Analytics: popup views, sign-ups and sign-up rate from ZapPopPop, and popup views per article. Only counts are stored.
+* Competitor Check: add as many competitor pages as you like with the Add competitor button. Your addresses stay filled in after a check.
+* Topic Map: State and Action have their own columns, so rows line up.
+* One form layout on every screen: switches one per row beside fields, buttons at the bottom right. The Activity Log now shows the log first.
+* Date fields match the other fields; amount and currency, and the contact search and list, sit on one row.
+* Form buttons now sit at the right, and the Suggest keywords note is above its fields.
+* Keyword Vault: each keyword is one row, with its stage under the keyword.
+* Keyword Vault is now the right half of Keyword Research, and Add keyword opens in a popup.
+* Fixed: keyword suggestions follow your seed word instead of your site niche.
+* Fixed: short AI replies could be cut off by a low token limit.
+* Image source and the two image switches moved from Agents to Agent Module.
+* Fixed: choosing an AI image source stopped the screen with a fatal error.
+* Images: Google Gemini can now make featured images with your saved Gemini key. The image model and estimated price are filled in for both Gemini and OpenAI.
+* The Connections screen is now called Agents, and "Provider for each Module" is now "Agent Module".
+* Connections: each card shows whether its key passed the last connection test, and when.
+* Compact forms: fields and switches share rows on every screen, with shorter provider cards.
+* Connections: pick a provider from one drop-down to see its card. A saved key shows as dots and its last 4 characters.
+* Save and other main form buttons now sit on the right on every Autopotamus screen.
+* Connections: the settings card is laid out in even columns, with each explanation under its own field and Save on the same row as the switches.
+* Connections: only the API key is needed. The model and its estimated price are filled in from a list shipped with the plugin; both can be changed under Advanced. Gemini thinking tokens are now counted in the cost.
+* Connections: one card per provider with its model, prices and key and one Save button, laid out in a grid.
+* Autopilot: new switch "Publish drafts that meet your conditions" (off by default, needs Balanced). Publishing uses the same conditions and weekly limit as publishing by agents.
+* Publishing conditions: new "Needs a length within your word range", on by default.
+* A draft saved by an AI agent now gets an image too when "Add an image when a draft is created" is on.
+* MCP and Abilities: new switch "Agent may approve and publish" (off by default). When on, your agent can publish an article it wrote itself, without the Approval Queue, only if it meets your conditions: a weekly limit (7), a lowest Content Score (80), a keyword from your list and no similar post. A draft you edited or unpublished is never published by an agent. Undo on the Activity Log turns a published article back into a draft.
+* MCP and Abilities: new action "Save a draft written by an AI agent" (REST and MCP, off for agents until you switch it on). The agent writes the article with its own AI, so no provider key or budget is used. This action only creates a draft. The request waits in the Approval Queue unless you switched on publishing by agents.
+* Thai: part of the translation ships with the plugin (menu, Dashboard, Setup Wizard, module overview screens, Modules, Languages, Content Generation, SEO Manager and Leads). Other screens are still in English.
 
 = 0.0.7 =
 * Screens: titles and labels stay on one line (table row labels and headers, card titles, tile labels).
@@ -131,7 +169,7 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 * Settings, Modules: when an add-on plugin brings modules of its own, they are listed under "Add-on modules" with a Toggle-Slide each, off by default.
 * Settings, Modules: Toggle-Slide switches to turn Social Media, Revenue Manager, SEO Manager, Autopilot and Leads on or off. Everything is on by default. Off hides the module's screens and stops its public or scheduled work; nothing is deleted, so switching it on again restores it. Leads keeps its email send queue and unsubscribe page working while off.
 * Settings, MCP and Abilities: lists what AI agents could ask Autopotamus to do. Every action is private until you switch it on. An agent connects through the free WordPress MCP Adapter plugin (not installed by Autopotamus) and always acts as the signed-in user, so it can never do more than that user may. Medium and high risk actions wait in the Approval Queue for you. Nothing is sent anywhere by Autopotamus itself.
-* SEO Manager, Competitor Check: type up to 3 competitor page addresses (and optionally pick one of your own posts) and compare word count, headings, images, links and FAQ markup, with a list of competitor headings your post does not seem to cover. It reads only the pages you type, one request each, when you press the button.
+* SEO Manager, Competitor Check: type competitor page addresses, as many as you like, (and optionally pick one of your own posts) and compare word count, headings, images, links and FAQ markup, with a list of competitor headings your post does not seem to cover. It reads only the pages you type, one request each, when you press the button.
 * Revenue Manager, Affigato Offers: if the Affigato plugin is active on the same site, lists its Creatives (banners and text links) and copies the ones you choose into your Offers as Own offers, with the destination address unchanged. Nothing is sent anywhere and Autopotamus works without Affigato.
 * Plugin Check clean-up: removed strip_tags() and suppress_filters, sanitised the keyword filter in On-Page Audit, documented the nonce checks on form screens, and shortened the readme short description and upgrade notice to the allowed length.
 * Revenue Manager, Advert report: an optional switch in Revenue Settings (OFF by default) counts how often each advert is seen and clicked. A small script on pages that show an advert sends daily totals to your own site only. No cookies, no IP addresses, no personal data and no outside service. The counts show in Advert Manager, Report.
@@ -230,6 +268,9 @@ If you connect an X account in Social Media, Accounts, Autopotamus contacts api.
 * SEO Adapters: new AI drafts get the focus keyword and a meta description filled in for Yoast SEO, Rank Math or SEOPress when one is active. Existing values are never changed. A switch in the SEO Adapters screen turns it off. Nothing is sent anywhere and no AI is used.
 
 == Upgrade Notice ==
+
+= 0.1.0 =
+Leads is now one place: your lists, with leads inside. Popup plugins can send sign-ups to your lists. Your data is kept.
 
 = 0.0.7 =
 A layout fix: titles and labels no longer wrap onto two lines. No settings change.

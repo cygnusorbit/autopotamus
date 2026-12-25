@@ -19,7 +19,7 @@ final class DataTools {
 	private const NOT_EXPORTED = array( 'autopilot_user', 'weekly_email_to' );
 
 	/** Settings that act on the public site or send email: an import never switches them on. */
-	private const NEVER_SWITCHED_ON = array( 'autopilot_on', 'weekly_email_on', 'rev_adverts_on', 'rev_track_on', 'rev_engine_on', 'rev_adsense_on', 'leads_form_on' );
+	private const NEVER_SWITCHED_ON = array( 'autopilot_on', 'autopilot_publish', 'weekly_email_on', 'rev_adverts_on', 'rev_track_on', 'rev_engine_on', 'rev_adsense_on', 'leads_form_on' );
 
 	/**
 	 * Tables Autopotamus keeps, by table key.
@@ -33,7 +33,7 @@ final class DataTools {
 			'approvals' => __( 'Approval Queue', 'autopotamus' ),
 			'keywords'  => __( 'Keywords', 'autopotamus' ),
 			'offers'    => __( 'Offers', 'autopotamus' ),
-			'leads'     => __( 'Leads and contacts', 'autopotamus' ),
+			'leads'     => __( 'Leads', 'autopotamus' ),
 			'terms'     => __( 'Lists and tags', 'autopotamus' ),
 			'term_map'  => __( 'List and tag links', 'autopotamus' ),
 			'mail'      => __( 'Email templates and campaigns', 'autopotamus' ),

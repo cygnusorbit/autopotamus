@@ -114,33 +114,13 @@ final class ActivityLogPage {
 	 */
 	public static function render(): void {
 		Notices::show();
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_GENERATE ) . '" />';
-		wp_nonce_field( self::ACTION_GENERATE );
-		echo '<p><label for="ap-prompt">' . esc_html__( 'Prompt', 'autopotamus' ) . '</label><br />';
-		echo '<textarea id="ap-prompt" name="prompt" rows="3" maxlength="2000" class="large-text"></textarea></p>';
-		echo '<p class="ap-muted">' . esc_html__( 'Pressing the button sends this prompt and the model name to your default provider, once.', 'autopotamus' ) . '</p>';
-		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Generate test text', 'autopotamus' ) . '</button></p>';
-		/* translators: 1: money spent this month, 2: monthly budget (USD). */
-		echo '<p class="ap-muted">' . esc_html( sprintf( __( 'Recorded cost this month: $%1$s of $%2$s.', 'autopotamus' ), Budget::format( Budget::spent_micro() ), Budget::format( Budget::cap_micro() ) ) ) . '</p></form>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
-		wp_nonce_field( self::ACTION );
-		echo '<button type="submit" class="button">' . esc_html__( 'Run a test ability', 'autopotamus' ) . '</button></form>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
-		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_EDIT ) . '" />';
-		wp_nonce_field( self::ACTION_EDIT );
-		echo '<p><label for="ap-scratch">' . esc_html__( 'Scratch value', 'autopotamus' ) . '</label><br />';
-		echo '<input type="text" id="ap-scratch" name="value" class="regular-text" maxlength="200" /></p>';
-		/* translators: %s: the current scratch value. */
-		echo '<p class="ap-muted">' . esc_html( sprintf( __( 'Current scratch value: %s', 'autopotamus' ), (string) get_option( 'autopotamus_scratch', '' ) ) ) . '</p>';
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Make a test change', 'autopotamus' ) . '</button></p></form>';
 
 		$page  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only paging.
 		$total = Runs::total();
 		$rows  = Runs::page( $page, self::PER_PAGE );
 		if ( ! $rows ) {
 			echo '<p class="ap-muted">' . esc_html__( 'Nothing has run yet.', 'autopotamus' ) . '</p>';
+			self::test_forms();
 			return;
 		}
 		$versions = Versions::by_runs( wp_list_pluck( $rows, 'id' ) );
@@ -199,5 +179,33 @@ final class ActivityLogPage {
 		if ( $links ) {
 			echo '<p class="ap-pagination">' . wp_kses_post( $links ) . '</p>';
 		}
+		self::test_forms();
+	}
+
+	/**
+	 * The test forms, shown under the log.
+	 */
+	private static function test_forms(): void {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_GENERATE ) . '" />';
+		wp_nonce_field( self::ACTION_GENERATE );
+		echo '<p><label for="ap-prompt">' . esc_html__( 'Prompt', 'autopotamus' ) . '</label><br />';
+		echo '<textarea id="ap-prompt" name="prompt" rows="3" maxlength="2000" class="large-text"></textarea></p>';
+		echo '<p class="ap-muted">' . esc_html__( 'Pressing the button sends this prompt and the model name to your default provider, once.', 'autopotamus' ) . '</p>';
+		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Generate test text', 'autopotamus' ) . '</button></p>';
+		/* translators: 1: money spent this month, 2: monthly budget (USD). */
+		echo '<p class="ap-muted">' . esc_html( sprintf( __( 'Recorded cost this month: $%1$s of $%2$s.', 'autopotamus' ), Budget::format( Budget::spent_micro() ), Budget::format( Budget::cap_micro() ) ) ) . '</p></form>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
+		wp_nonce_field( self::ACTION );
+		echo '<button type="submit" class="button">' . esc_html__( 'Run a test ability', 'autopotamus' ) . '</button></form>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ap-card">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_EDIT ) . '" />';
+		wp_nonce_field( self::ACTION_EDIT );
+		echo '<p><label for="ap-scratch">' . esc_html__( 'Scratch value', 'autopotamus' ) . '</label><br />';
+		echo '<input type="text" id="ap-scratch" name="value" class="regular-text" maxlength="200" /></p>';
+		/* translators: %s: the current scratch value. */
+		echo '<p class="ap-muted">' . esc_html( sprintf( __( 'Current scratch value: %s', 'autopotamus' ), (string) get_option( 'autopotamus_scratch', '' ) ) ) . '</p>';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Make a test change', 'autopotamus' ) . '</button></p></form>';
 	}
 }

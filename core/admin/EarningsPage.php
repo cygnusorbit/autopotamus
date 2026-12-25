@@ -125,7 +125,7 @@ final class EarningsPage {
 			echo '<option value="' . esc_attr( $id ) . '"' . selected( (string) $row['source'], $id, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select></p>';
-		echo '<p><label for="ap-earn-amount">' . esc_html__( 'Amount', 'autopotamus' ) . '</label><br /><input type="text" inputmode="decimal" id="ap-earn-amount" name="amount" size="12" value="' . esc_attr( $edit > 0 ? ( $amount < 0 ? '-' : '' ) . number_format( abs( $amount ) / 100, 2, '.', '' ) : '' ) . '" /> ';
+		echo '<p class="ap-pair"><label for="ap-earn-amount">' . esc_html__( 'Amount', 'autopotamus' ) . '</label><br /><input type="text" inputmode="decimal" id="ap-earn-amount" name="amount" size="12" value="' . esc_attr( $edit > 0 ? ( $amount < 0 ? '-' : '' ) . number_format( abs( $amount ) / 100, 2, '.', '' ) : '' ) . '" /> ';
 		echo '<label class="screen-reader-text" for="ap-earn-currency">' . esc_html__( 'Currency', 'autopotamus' ) . '</label><input type="text" id="ap-earn-currency" name="currency" size="4" maxlength="3" value="' . esc_attr( (string) $row['currency'] ) . '" /></p>';
 		echo '<p class="ap-muted">' . esc_html__( 'Type 12.50 for twelve and a half. Use a minus sign for a refund. The currency is three letters, for example USD or EUR. Currencies are never mixed or converted.', 'autopotamus' ) . '</p>';
 		echo '<p><label for="ap-earn-post">' . esc_html__( 'Article (optional)', 'autopotamus' ) . '</label><br /><select id="ap-earn-post" name="post_id"><option value="0">' . esc_html__( 'Not tied to one article', 'autopotamus' ) . '</option>';

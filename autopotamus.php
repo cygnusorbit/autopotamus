@@ -2,13 +2,14 @@
 /**
  * Plugin Name:       Autopotamus
  * Description:       AI-powered self SEO ranking plugin: automated niche articles, competitor analysis, images and lead capture.
- * Version:           0.0.7
+ * Version:           0.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            1Hotdesigns
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       autopotamus
+ * Domain Path:       /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,7 +20,7 @@ if ( defined( 'AUTOPOTAMUS_VERSION' ) ) {
 	return;
 }
 
-define( 'AUTOPOTAMUS_VERSION', '0.0.7' );
+define( 'AUTOPOTAMUS_VERSION', '0.1.0' );
 define( 'AUTOPOTAMUS_API_VERSION', 1 );
 define( 'AUTOPOTAMUS_FILE', __FILE__ );
 define( 'AUTOPOTAMUS_DIR', plugin_dir_path( __FILE__ ) );
@@ -37,6 +38,15 @@ if ( version_compare( PHP_VERSION, '8.1', '<' ) ) {
 
 require_once AUTOPOTAMUS_DIR . 'core/Autoloader.php';
 \Autopotamus\Core\Autoloader::register( AUTOPOTAMUS_DIR );
+
+// Bundled translations (languages/). Priority 0: modules start at init 5.
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'autopotamus', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	},
+	0
+);
 
 register_activation_hook( __FILE__, array( '\Autopotamus\Core\Plugin', 'activate' ) );
 add_action( 'plugins_loaded', array( '\Autopotamus\Core\Plugin', 'boot' ), 5 );

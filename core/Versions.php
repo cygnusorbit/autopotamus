@@ -271,6 +271,64 @@ final class Versions {
 	}
 
 	/**
+	 * Record that a draft was published, so it can be turned back into a draft.
+	 *
+	 * @param \WP_Post $post Post after publishing.
+	 * @return int|\WP_Error Version id.
+	 */
+	public static function record_publish( \WP_Post $post ) {
+		global $wpdb;
+		$ok = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- own table.
+			Db::table( 'versions' ),
+			array(
+				'created_at'   => gmdate( 'Y-m-d H:i:s' ),
+				'user_id'      => get_current_user_id(),
+				'object_type'  => 'post',
+				'object_id'    => (string) $post->ID,
+				'field'        => 'publish',
+				'before_value' => 'draft',
+				'after_value'  => self::post_hash( $post ),
+				'status'       => 'applied',
+			),
+			array( '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s' )
+		);
+		if ( ! $ok ) {
+			return new \WP_Error( 'autopotamus_version_record', __( 'The change could not be recorded, so Undo is not available for it.', 'autopotamus' ) );
+		}
+		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Undo a publish: back to draft, unless the post was edited since or is no longer published.
+	 *
+	 * @param int   $id  Version id.
+	 * @param array $row Version row.
+	 * @return true|\WP_Error
+	 */
+	private static function undo_publish( int $id, array $row ) {
+		global $wpdb;
+		$post = get_post( (int) $row['object_id'] );
+		if ( ! $post || 'publish' !== $post->post_status ) {
+			return new \WP_Error( 'autopotamus_undo_gone', __( 'That post is no longer published.', 'autopotamus' ) );
+		}
+		if ( self::post_hash( $post ) !== $row['after_value'] ) {
+			return new \WP_Error( 'autopotamus_undo_conflict', __( 'The post was edited after it was published, so it was left as it is.', 'autopotamus' ) );
+		}
+		$done = wp_update_post(
+			array(
+				'ID'          => $post->ID,
+				'post_status' => 'draft',
+			),
+			true
+		);
+		if ( is_wp_error( $done ) || ! $done ) {
+			return new \WP_Error( 'autopotamus_undo_write', __( 'The post could not be turned back into a draft.', 'autopotamus' ) );
+		}
+		$wpdb->update( Db::table( 'versions' ), array( 'status' => 'undone', 'undone_at' => gmdate( 'Y-m-d H:i:s' ) ), array( 'id' => $id ), array( '%s', '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
+		return true;
+	}
+
+	/**
 	 * Undo an applied refresh: put the old title and content back, unless the post was edited since or is gone.
 	 *
 	 * @param int   $id  Version id.
@@ -361,6 +419,9 @@ final class Versions {
 		}
 		if ( 'post' === $row['object_type'] && 'image' === $row['field'] ) {
 			return self::undo_image( $id, $row );
+		}
+		if ( 'post' === $row['object_type'] && 'publish' === $row['field'] ) {
+			return self::undo_publish( $id, $row );
 		}
 		if ( 'post' === $row['object_type'] && 'refresh' === $row['field'] ) {
 			return self::undo_refresh( $id, $row );

@@ -38,6 +38,8 @@ final class HistoryPage {
 		$kind   = array(
 			'generate_article' => __( 'Article', 'autopotamus' ),
 			'refresh_propose'  => __( 'Refresh', 'autopotamus' ),
+			'draft_save'       => __( 'Agent article', 'autopotamus' ),
+			'draft_publish'    => __( 'Agent publish', 'autopotamus' ),
 		);
 		echo '<table class="ap-table"><thead><tr>';
 		foreach ( array( __( 'Time (UTC)', 'autopotamus' ), __( 'Type', 'autopotamus' ), __( 'Status', 'autopotamus' ), __( 'What happened', 'autopotamus' ), __( 'Provider', 'autopotamus' ), __( 'Tokens', 'autopotamus' ), __( 'Cost (USD)', 'autopotamus' ) ) as $head ) {

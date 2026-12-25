@@ -52,11 +52,11 @@ final class Transfer {
 			}
 		}
 		if ( count( $table ) < 2 ) {
-			return new \WP_Error( 'empty', __( 'The file needs a header line and at least one contact.', 'autopotamus' ) );
+			return new \WP_Error( 'empty', __( 'The file needs a header line and at least one lead.', 'autopotamus' ) );
 		}
 		if ( count( $table ) - 1 > self::MAX_ROWS ) {
 			/* translators: %s: number of rows. */
-			return new \WP_Error( 'rows', sprintf( __( 'The file has more than %s contacts. Split it into smaller files.', 'autopotamus' ), number_format_i18n( self::MAX_ROWS ) ) );
+			return new \WP_Error( 'rows', sprintf( __( 'The file has more than %s leads. Split it into smaller files.', 'autopotamus' ), number_format_i18n( self::MAX_ROWS ) ) );
 		}
 		$heads = array_map( array( self::class, 'head' ), array_shift( $table ) );
 		if ( ! in_array( 'email', $heads, true ) ) {
@@ -123,6 +123,7 @@ final class Transfer {
 		$counts = array( 'total' => count( $rows ), 'invalid' => 0, 'test' => 0, 'repeated' => 0, 'existing' => 0, 'valid' => 0 );
 		$seen   = array();
 		$clean  = array();
+		$listed = array();
 		$defs   = LeadFields::all();
 		foreach ( $rows as $row ) {
 			$email = Leads::clean_email( (string) ( $row['email'] ?? '' ) );
@@ -152,19 +153,26 @@ final class Transfer {
 					}
 				}
 			}
-			$clean[] = array( 'email' => $email, 'name' => Leads::cut( sanitize_text_field( $name ), Leads::NAME_MAX ), 'fields' => LeadFields::clean_values( $raw ) );
+			$item    = array( 'email' => $email, 'name' => Leads::cut( sanitize_text_field( $name ), Leads::NAME_MAX ), 'fields' => LeadFields::clean_values( $raw ), 'pending' => 'pending' === ( $row['_zpp_status'] ?? '' ) );
+			foreach ( ZapPopPop::RECORD as $key ) {
+				if ( isset( $row[ '_zpp_' . $key ] ) ) {
+					$item['record'][ $key ] = $row[ '_zpp_' . $key ];
+				}
+			}
+			$clean[] = $item;
 		}
 		$existing = Leads::existing_emails( wp_list_pluck( $clean, 'email' ) );
 		$valid    = array();
 		foreach ( $clean as $item ) {
 			if ( isset( $existing[ $item['email'] ] ) ) {
 				++$counts['existing'];
+				$listed[] = $item;
 			} else {
 				$valid[] = $item;
 			}
 		}
 		$counts['valid'] = count( $valid );
-		return array( 'valid' => $valid, 'counts' => $counts );
+		return array( 'valid' => $valid, 'counts' => $counts, 'listed' => $listed );
 	}
 
 	/**
@@ -172,10 +180,11 @@ final class Transfer {
 	 *
 	 * @param array $valid  Good rows.
 	 * @param array $counts Counts from check().
-	 * @param string $source csv or users.
+	 * @param string $source csv, users or zappoppop.
+	 * @param array  $listed Rows whose address is on the list already.
 	 */
-	public static function stage( array $valid, array $counts, string $source ): void {
-		set_transient( self::key(), array( 'valid' => $valid, 'counts' => $counts, 'source' => $source ), HOUR_IN_SECONDS );
+	public static function stage( array $valid, array $counts, string $source, array $listed = array() ): void {
+		set_transient( self::key(), array( 'valid' => $valid, 'counts' => $counts, 'source' => $source, 'listed' => $listed ), HOUR_IN_SECONDS );
 	}
 
 	/**
@@ -196,15 +205,15 @@ final class Transfer {
 	}
 
 	/**
-	 * Add the staged rows. Returns counts: added, skipped (appeared on the list since the check), failed.
+	 * Add the staged rows. Returns counts: added, skipped (appeared on the list since the check), failed, listed (known contacts put in the chosen list or tag; ZapPopPop only).
 	 *
 	 * @param string $sub_status Status for every imported contact (pending or subscribed).
 	 * @param int    $list_id    List to put them in, or 0.
 	 * @param int    $tag_id     Tag to put them in, or 0.
-	 * @return array{added:int,skipped:int,failed:int}
+	 * @return array{added:int,skipped:int,failed:int,listed:int}
 	 */
 	public static function run( string $sub_status, int $list_id, int $tag_id ): array {
-		$out    = array( 'added' => 0, 'skipped' => 0, 'failed' => 0 );
+		$out    = array( 'added' => 0, 'skipped' => 0, 'failed' => 0, 'listed' => 0 );
 		$staged = self::staged();
 		if ( null === $staged ) {
 			return $out;
@@ -214,10 +223,20 @@ final class Transfer {
 			/* translators: 1: date, 2: where the contacts came from. */
 			__( 'Imported by the site owner on %1$s (%2$s). No sign-up form.', 'autopotamus' ),
 			gmdate( 'Y-m-d' ),
-			'users' === $staged['source'] ? __( 'WordPress users', 'autopotamus' ) : __( 'CSV file', 'autopotamus' )
+			'users' === $staged['source'] ? __( 'WordPress users', 'autopotamus' ) : ( 'zappoppop' === $staged['source'] ? __( 'ZapPopPop sign-ups', 'autopotamus' ) : __( 'CSV file', 'autopotamus' ) )
 		);
 		foreach ( $staged['valid'] as $item ) {
-			$res = Leads::add( array( 'email' => $item['email'], 'name' => $item['name'], 'sub_status' => $sub_status, 'owner' => true, 'consent_text' => $label ) );
+			$data   = array( 'email' => $item['email'], 'name' => $item['name'], 'sub_status' => empty( $item['pending'] ) ? $sub_status : 'pending', 'owner' => true, 'consent_text' => $label );
+			$record = $item['record'] ?? array();
+			if ( $record ) {
+				$data = array_merge( $data, Leads::source_post( absint( $record['post_id'] ?? 0 ) ), array_intersect_key( $record, array_flip( array( 'utm_source', 'utm_medium', 'utm_campaign', 'device' ) ) ) );
+			}
+			// A consent counts only with both its wording and its time.
+			if ( ! empty( $record['consent_text'] ) && '' !== Leads::utc_time( (string) ( $record['consent_at'] ?? '' ) ) ) {
+				$data['consent_text'] = $record['consent_text'];
+				$data['consent_at']   = $record['consent_at'];
+			}
+			$res = Leads::add( $data );
 			if ( is_wp_error( $res ) ) {
 				'exists' === $res->get_error_code() ? ++$out['skipped'] : ++$out['failed'];
 				continue;
@@ -233,6 +252,22 @@ final class Transfer {
 				Leads::set_fields( $id, $item['fields'] );
 			}
 			++$out['added'];
+		}
+		if ( 'zappoppop' === $staged['source'] && ( $list_id > 0 || $tag_id > 0 ) ) {
+			foreach ( $staged['listed'] ?? array() as $item ) {
+				$lead = Leads::find_by_email( $item['email'] );
+				if ( null === $lead ) {
+					continue;
+				}
+				$id = (int) $lead['id'];
+				if ( $list_id > 0 ) {
+					Terms::set_for_lead( $id, 'list', array_merge( Terms::ids_for_lead( $id, 'list' ), array( $list_id ) ) );
+				}
+				if ( $tag_id > 0 ) {
+					Terms::set_for_lead( $id, 'tag', array_merge( Terms::ids_for_lead( $id, 'tag' ), array( $tag_id ) ) );
+				}
+				++$out['listed'];
+			}
 		}
 		self::clear();
 		return $out;

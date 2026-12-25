@@ -27,6 +27,7 @@ final class Plugin {
 		Keywords::init();
 		Earnings::init();
 		Writer::init();
+		AgentPublish::init();
 		Refresh::init();
 		Drafts::init();
 		Images::init();
@@ -62,7 +63,9 @@ final class Plugin {
 		}
 		if ( CoreModules::is_on( 'leads' ) ) {
 			LeadForm::init();
+			ZapPopPop::init();
 		}
+		FormMatch::init();
 		WeeklyEmail::init();
 		Rest::init();
 		Mcp::init();
@@ -82,10 +85,10 @@ final class Plugin {
 			Admin\AdSensePage::init();
 			Admin\ContentCalendarPage::init();
 			Admin\SearchConsolePage::init();
-			Admin\LeadInboxPage::init();
-			Admin\ContactsPage::init();
+			Admin\LeadsView::init();
 			Admin\TermsPage::init();
 			Admin\FieldsPage::init();
+			Admin\FormMatchPage::init();
 			Admin\ImportPage::init();
 			Admin\MailTemplatesPage::init();
 			Admin\SendingPage::init();

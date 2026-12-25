@@ -41,6 +41,7 @@ final class Abilities {
 				'ai'       => ! empty( $def['ai'] ),
 				'area'     => isset( $def['area'] ) && is_string( $def['area'] ) ? $def['area'] : 'admin',
 				'preview'  => isset( $def['preview'] ) && is_callable( $def['preview'] ) ? $def['preview'] : null,
+				'schema'   => isset( $def['schema'] ) && is_array( $def['schema'] ) ? $def['schema'] : null,
 			);
 		}
 		return $out;
@@ -226,7 +227,7 @@ final class Abilities {
 			Runs::record( $base + array( 'status' => 'denied', 'summary' => 'AI is paused' ) );
 			return new \WP_Error( 'autopotamus_paused', __( 'AI is paused. Switch off "Pause all AI" in Settings to run this.', 'autopotamus' ) );
 		}
-		if ( 'low' !== $def['risk'] && ! $approved && 'admin' !== $source && ! Autopilot::runs_directly( $id, $source ) ) {
+		if ( 'low' !== $def['risk'] && ! $approved && 'admin' !== $source && ! Autopilot::runs_directly( $id, $source ) && ! AgentPublish::runs_directly( $id, $source ) ) {
 			$preview = array();
 			if ( $def['preview'] ) {
 				try {

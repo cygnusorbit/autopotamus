@@ -66,8 +66,8 @@ final class WriterPage {
 	private static function render_checklist( bool $has_keyword ): void {
 		$steps = array(
 			array( __( 'Add a keyword', 'autopotamus' ), __( 'The phrase you want a post to rank for.', 'autopotamus' ), $has_keyword, 'keywords', __( 'Open Keyword Research', 'autopotamus' ) ),
-			array( __( 'Connect an AI provider', 'autopotamus' ), __( 'Choose a provider and save its key, model and prices.', 'autopotamus' ), Generator::usable( Generator::provider_for( 'content' ) ), 'connections', __( 'Open Connections', 'autopotamus' ) ),
-			array( __( 'Set a monthly budget', 'autopotamus' ), __( 'AI does not run without one.', 'autopotamus' ), Budget::cap_micro() > 0, 'connections', __( 'Open Connections', 'autopotamus' ) ),
+			array( __( 'Connect an AI provider', 'autopotamus' ), __( 'Choose a provider and save its key.', 'autopotamus' ), Generator::usable( Generator::provider_for( 'content' ) ), 'connections', __( 'Open Agents', 'autopotamus' ) ),
+			array( __( 'Set a monthly budget', 'autopotamus' ), __( 'AI does not run without one.', 'autopotamus' ), Budget::cap_micro() > 0, 'connections', __( 'Open Agents', 'autopotamus' ) ),
 			array( __( 'Set the word limits', 'autopotamus' ), __( 'The least and most words an article may have, under Content rules in the Setup Wizard.', 'autopotamus' ), (int) SiteProfile::get( 'word_min' ) > 0 && (int) SiteProfile::get( 'word_max' ) > 0, 'wizard', __( 'Open Setup Wizard', 'autopotamus' ) ),
 		);
 		$done = 0;

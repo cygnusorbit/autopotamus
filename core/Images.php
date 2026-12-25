@@ -1,12 +1,14 @@
 <?php
 /**
- * Images: ability fetch_image adds one licensed Pixabay image, or one AI-generated image (OpenAI), to an AI draft. Never publishes anything.
+ * Images: ability fetch_image adds one licensed Pixabay image, or one AI-generated image (OpenAI or Google Gemini), to an AI draft. Never publishes anything.
  * The image is downloaded to the Media Library (Pixabay forbids permanent hotlinking) and becomes the featured image.
  *
  * @package Autopotamus
  */
 
 namespace Autopotamus\Core;
+
+use Autopotamus\Core\Admin\ConnectionsPage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -61,10 +63,41 @@ final class Images {
 	 */
 	public static function ready(): bool {
 		$id = (string) Settings::get( 'image_source' );
-		if ( 'ai_openai' === $id ) {
-			return null !== Secrets::get( ConnectionsPage::secret_id( 'openai' ) ) && '' !== (string) Settings::get( 'ai_image_model' ) && '' !== (string) Settings::get( 'ai_image_price' );
+		$ai = self::ai_config( $id );
+		if ( $ai ) {
+			return null !== Secrets::get( ConnectionsPage::secret_id( $ai['provider'] ) );
 		}
 		return 'pixabay' === $id && 'ok' === Secrets::status( ImageSources::secret_id( $id ) );
+	}
+
+	/**
+	 * The model, price and quality used by an AI image source: the owner's own values, else the ones shipped with the plugin. Null if the source is not AI or a custom model has no price.
+	 *
+	 * @param string $source Image source id.
+	 * @return array{provider:string,name:string,model:string,price:string,quality:string}|null
+	 */
+	public static function ai_config( string $source ): ?array {
+		$ids = array(
+			'ai_openai' => array( 'openai', 'OpenAI', 'ai_image' ),
+			'ai_gemini' => array( 'gemini', 'Google Gemini', 'gemini_image' ),
+		);
+		if ( ! isset( $ids[ $source ] ) ) {
+			return null;
+		}
+		list( $provider, $name, $key ) = $ids[ $source ];
+		$default = ModelDefaults::images()[ $provider ] ?? array( 'model' => '', 'price' => '', 'quality' => '' );
+		$model   = (string) Settings::get( $key . '_model' );
+		$model   = '' !== $model ? $model : $default['model'];
+		$is_default = $model === $default['model'];
+		$price   = (string) Settings::get( $key . '_price' );
+		$price   = '' === $price && $is_default ? $default['price'] : $price;
+		return '' === $model || '' === $price ? null : array(
+			'provider' => $provider,
+			'name'     => $name,
+			'model'    => $model,
+			'price'    => $price,
+			'quality'  => $is_default ? $default['quality'] : '',
+		);
 	}
 
 	/**
@@ -247,10 +280,11 @@ final class Images {
 			return new \WP_Error( 'autopotamus_image', __( 'This draft already has a featured image.', 'autopotamus' ) );
 		}
 		if ( ! self::ready() ) {
-			return new \WP_Error( 'autopotamus_image', __( 'Choose an image source and save its key on the Connections screen first.', 'autopotamus' ) );
+			return new \WP_Error( 'autopotamus_image', __( 'Choose an image source on Agent Module and save its key on Agents first.', 'autopotamus' ) );
 		}
-		if ( 'ai_openai' === (string) Settings::get( 'image_source' ) ) {
-			return self::generate_ai( $post );
+		$source = (string) Settings::get( 'image_source' );
+		if ( self::ai_config( $source ) ) {
+			return self::generate_ai( $post, $source );
 		}
 		$keyword = (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true );
 		$key     = Secrets::get( ImageSources::secret_id( 'pixabay' ) );
@@ -360,54 +394,63 @@ final class Images {
 	}
 
 	/**
-	 * Make one landscape image for a draft with OpenAI and save it as the featured image. Sends the article title to OpenAI. Costs the price per image the owner entered.
+	 * Make one landscape image for a draft with OpenAI or Google Gemini and save it as the featured image. Sends the article title to that provider. Costs the estimated price per image.
 	 *
-	 * @param \WP_Post $post Draft.
+	 * @param \WP_Post $post   Draft.
+	 * @param string   $source Image source id.
 	 * @return array|\WP_Error
 	 */
-	private static function generate_ai( \WP_Post $post ) {
+	private static function generate_ai( \WP_Post $post, string $source ) {
 		$guard = Generator::check_budget( 'content' );
 		if ( $guard ) {
 			return $guard;
 		}
-		$key   = Secrets::get( ConnectionsPage::secret_id( 'openai' ) );
-		$model = (string) Settings::get( 'ai_image_model' );
-		$price = (string) Settings::get( 'ai_image_price' );
-		if ( null === $key || '' === $model || '' === $price ) {
-			return new \WP_Error( 'autopotamus_image', __( 'Save your OpenAI key on Connections and enter the image model and the price per image on the Images screen first.', 'autopotamus' ) );
+		$ai  = self::ai_config( $source );
+		$key = $ai ? Secrets::get( ConnectionsPage::secret_id( $ai['provider'] ) ) : null;
+		if ( null === $key ) {
+			return new \WP_Error( 'autopotamus_image', __( 'Save the key for your image source on the Agents screen first.', 'autopotamus' ) );
+		}
+		$prompt  = sprintf( 'A clean, realistic landscape featured image for a blog article titled "%s". No text, no watermarks, no logos.', mb_substr( wp_strip_all_tags( $post->post_title ), 0, 150 ) );
+		$headers = array( 'Content-Type' => 'application/json' );
+		if ( 'gemini' === $ai['provider'] ) {
+			$url                       = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $ai['model'] ) . ':generateContent';
+			$headers['x-goog-api-key'] = $key;
+			$body                      = array(
+				'contents'         => array( array( 'parts' => array( array( 'text' => $prompt ) ) ) ),
+				'generationConfig' => array( 'imageConfig' => array( 'aspectRatio' => '16:9' ) ),
+			);
+		} else {
+			$url                      = 'https://api.openai.com/v1/images/generations';
+			$headers['Authorization'] = 'Bearer ' . $key;
+			$body                     = array(
+				'model'  => $ai['model'],
+				'prompt' => $prompt,
+				'n'      => 1,
+				'size'   => '1536x1024',
+			) + ( '' !== $ai['quality'] ? array( 'quality' => $ai['quality'] ) : array() );
 		}
 		$response = wp_remote_post(
-			'https://api.openai.com/v1/images/generations',
+			$url,
 			array(
 				'timeout'     => max( 60, (int) Settings::get( 'ai_timeout' ) ),
 				'redirection' => 0,
-				'headers'     => array(
-					'Authorization' => 'Bearer ' . $key,
-					'Content-Type'  => 'application/json',
-				),
-				'body'        => wp_json_encode(
-					array(
-						'model'  => $model,
-						'prompt' => sprintf( 'A clean, realistic landscape featured image for a blog article titled "%s". No text, no watermarks, no logos.', mb_substr( wp_strip_all_tags( $post->post_title ), 0, 150 ) ),
-						'n'      => 1,
-						'size'   => '1536x1024',
-					)
-				),
+				'headers'     => $headers,
+				'body'        => wp_json_encode( $body ),
 			)
 		);
 		if ( is_wp_error( $response ) ) {
-			/* translators: %s: error text from WordPress. */
-			return new \WP_Error( 'autopotamus_image', sprintf( __( 'Could not reach OpenAI: %s', 'autopotamus' ), $response->get_error_message() ) );
+			/* translators: 1: provider name, 2: error text from WordPress. */
+			return new \WP_Error( 'autopotamus_image', sprintf( __( 'Could not reach %1$s: %2$s', 'autopotamus' ), $ai['name'], $response->get_error_message() ) );
 		}
-		$picture = ImageSources::interpret_ai_image( (int) wp_remote_retrieve_response_code( $response ), (string) wp_remote_retrieve_body( $response ) );
+		$picture = ImageSources::interpret_ai_image( (int) wp_remote_retrieve_response_code( $response ), (string) wp_remote_retrieve_body( $response ), $source );
 		if ( ! $picture['ok'] ) {
 			return new \WP_Error( 'autopotamus_image', $picture['message'] );
 		}
 		$cost = array(
-			'provider'   => 'openai',
+			'provider'   => $ai['provider'],
 			'tokens_in'  => 0,
 			'tokens_out' => 0,
-			'cost_micro' => (int) round( (float) $price * 1000000 ),
+			'cost_micro' => (int) round( (float) $ai['price'] * 1000000 ),
 		);
 		if ( ! function_exists( 'wp_tempnam' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -418,10 +461,10 @@ final class Images {
 		}
 		$tmp = wp_tempnam( 'ai-image.' . $picture['ext'] );
 		if ( ! $wp_filesystem || ! $tmp || ! $wp_filesystem->put_contents( $tmp, $picture['data'] ) ) {
-			return new \WP_Error( 'autopotamus_image', __( 'The picture could not be saved on this server. The image was still charged by OpenAI.', 'autopotamus' ), array( 'log' => $cost ) );
+			return new \WP_Error( 'autopotamus_image', __( 'The picture could not be saved on this server. The image was still charged by your provider.', 'autopotamus' ), array( 'log' => $cost ) );
 		}
 		$keyword  = (string) get_post_meta( $post->ID, Writer::META_KEYWORD, true );
-		$attached = self::attach( $post, $tmp, $picture['ext'], 'ai-' . $post->ID . '-' . time(), '' !== $keyword ? $keyword : $post->post_title, array( self::META_SOURCE => 'ai_openai' ) );
+		$attached = self::attach( $post, $tmp, $picture['ext'], 'ai-' . $post->ID . '-' . time(), '' !== $keyword ? $keyword : $post->post_title, array( self::META_SOURCE => $source ) );
 		if ( is_wp_error( $attached ) ) {
 			return new \WP_Error( $attached->get_error_code(), $attached->get_error_message(), array( 'log' => $cost ) );
 		}
@@ -442,13 +485,13 @@ final class Images {
 	public static function credit_html( int $post_id ): string {
 		$thumb = (int) get_post_thumbnail_id( $post_id );
 		$source = (string) get_post_meta( $thumb, self::META_SOURCE, true );
-		if ( $thumb < 1 || ! in_array( $source, array( 'pixabay', 'ai_openai' ), true ) ) {
+		if ( $thumb < 1 || ! in_array( $source, array( 'pixabay', 'ai_openai', 'ai_gemini' ), true ) ) {
 			return '';
 		}
 		$page = (string) get_post_meta( $thumb, self::META_PAGE, true );
 		$user = (string) get_post_meta( $thumb, self::META_USER, true );
 		$img  = (string) wp_get_attachment_image( $thumb, array( 64, 64 ), false, array( 'style' => 'display:block;margin-top:6px;height:auto;max-width:64px;' ) );
-		if ( 'ai_openai' === $source ) {
+		if ( 'pixabay' !== $source ) {
 			return $img . '<small>' . esc_html__( 'AI-generated image', 'autopotamus' ) . '</small>';
 		}
 		/* translators: %s: photographer name. */
